@@ -1,0 +1,3108 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cryingg.home — Free iPhone, Android & iPad Wallpaper Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F5F1EB',
+            creamDark: '#EBE4DA',
+            babyBlue: '#B8D0E8',
+            babyBlueLight: '#D3E3F3',
+            espresso: '#543A28',
+            espressoDark: '#3E2A1C',
+            sand: '#DEC8B0',
+            butter: '#F6F3D4',
+            blush: '#EBD9D8',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Prompt"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Prompt"', 'sans-serif'],
+            script: ['"Pinyon Script"', 'cursive'],
+            thai: ['"Prompt"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ===== ปุ่มนูนมินิมอลในสตูดิโอ ===== */
+    #studio button, #studio label.cursor-pointer {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 2px 0 rgba(84,58,40,.16), 0 5px 12px rgba(84,58,40,.10);
+      transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+    }
+    #studio button:hover:not(:disabled), #studio label.cursor-pointer:hover {
+      transform: translateY(-1px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 3px 0 rgba(84,58,40,.16), 0 9px 18px rgba(84,58,40,.14);
+    }
+    #studio button:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: inset 0 1px 2px rgba(84,58,40,.18), 0 1px 2px rgba(84,58,40,.10);
+    }
+    #studio button:disabled { box-shadow: none; }
+    #studio .lyr-btn { border-color: rgba(84,58,40,.18); }
+    #studio select, #studio input[type="text"] { box-shadow: inset 0 1px 2px rgba(84,58,40,.08); }
+    @media (pointer: coarse) {
+      #studio button:not([title]), #studio select, #studio input[type="text"] { min-height: 40px; }
+      #selectedToolbar button { min-height: 40px; }
+    }
+    @media (max-width: 767px) {
+      #studio h3 { font-size: 13px; }
+      #selectedToolbar { gap: .5rem; }
+    }
+    /* ===== ลดขนาดตัวอักษรเฉพาะสตูดิโอ (ปรับ --k ได้: ยิ่งน้อยยิ่งเล็ก) ===== */
+    #studio { --k: 0.84; }
+    #studio :is(#studioHead, #studioRight, #studioLeft > :not(#deviceStage)) [class~="text-xs"] { font-size: calc(12px * var(--k) * var(--site-font-scale)) !important; }
+    #studio :is(#studioHead, #studioRight, #studioLeft > :not(#deviceStage)) [class~="text-sm"] { font-size: calc(14px * var(--k) * var(--site-font-scale)) !important; }
+    #studio :is(#studioHead, #studioRight, #studioLeft > :not(#deviceStage)) [class~="text-base"] { font-size: calc(16px * var(--k) * var(--site-font-scale)) !important; }
+    #studio :is(#studioHead, #studioRight, #studioLeft > :not(#deviceStage)) [class~="text-lg"] { font-size: calc(18px * var(--k) * var(--site-font-scale)) !important; }
+    #studio :is(#studioHead, #studioRight, #studioLeft > :not(#deviceStage)) [class~="text-2xl"] { font-size: calc(24px * var(--k) * var(--site-font-scale)) !important; }
+    #studio :is(#studioHead, #studioRight, #studioLeft > :not(#deviceStage)) [class~="text-3xl"] { font-size: calc(30px * var(--k) * var(--site-font-scale)) !important; }
+    #studio :is(#studioHead, #studioRight, #studioLeft > :not(#deviceStage)) [class~="text-[12px]"] { font-size: calc(12px * var(--k) * var(--site-font-scale)) !important; }
+    #studio :is(#studioHead, #studioRight, #studioLeft > :not(#deviceStage)) [class~="text-[13px]"] { font-size: calc(13px * var(--k) * var(--site-font-scale)) !important; }
+    @media (min-width: 640px) {
+      #studio :is(#studioHead, #studioRight, #studioLeft > :not(#deviceStage)) [class~="sm:text-4xl"] { font-size: calc(36px * var(--k) * var(--site-font-scale)) !important; }
+      #studio :is(#studioHead, #studioRight, #studioLeft > :not(#deviceStage)) [class~="sm:text-base"] { font-size: calc(16px * var(--k) * var(--site-font-scale)) !important; }
+      #studio :is(#studioHead, #studioRight, #studioLeft > :not(#deviceStage)) [class~="sm:text-sm"] { font-size: calc(14px * var(--k) * var(--site-font-scale)) !important; }
+    }
+    /* ===== ตัวเครื่องจำลองสมจริง ===== */
+    #deviceStage { background: radial-gradient(120% 80% at 50% 0%, #fbf8f3 0%, #ece4d8 100%); }
+    #deviceBezel {
+      background: linear-gradient(150deg, #3a3a3f 0%, #121214 38%, #26262a 100%) !important;
+      border: 1.5px solid #6b6b72; padding: 8px !important;
+      box-shadow: 0 0 0 1px #0a0a0b, inset 0 0 0 2px #060607, inset 0 1px 0 rgba(255,255,255,.25),
+                  0 28px 40px -10px rgba(40,26,14,.45), 0 10px 16px rgba(40,26,14,.22);
+    }
+    #deviceBezel[data-kind="android"] { padding: 6px !important; }
+    #deviceBezel[data-kind="ipad"] { padding: 12px !important; }
+    #deviceBezel::before, #deviceBezel::after { content: ''; position: absolute; background: linear-gradient(90deg,#55555b,#2a2a2e); }
+    #deviceBezel::before { right: -3px; top: 24%; width: 3px; height: 11%; border-radius: 0 2px 2px 0; }
+    #deviceBezel::after  { left: -3px; top: 17%; width: 3px; height: 6%; border-radius: 2px 0 0 2px; box-shadow: 0 34px 0 #3d3d42; }
+    #deviceBezel[data-kind="ipad"]::before { right: 16%; top: -3px; width: 9%; height: 3px; border-radius: 2px 2px 0 0; background: linear-gradient(0deg,#55555b,#2a2a2e); }
+    #deviceBezel[data-kind="ipad"]::after  { left: auto; right: -3px; top: 11%; width: 3px; height: 13%; border-radius: 0 2px 2px 0; box-shadow: none; }
+    #canvasWrapper { box-shadow: inset 0 0 0 1px rgba(0,0,0,.6); }
+    #canvasWrapper::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 5;
+      background: linear-gradient(115deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 34%, rgba(255,255,255,0) 70%, rgba(255,255,255,.05) 100%); }
+    #statusBar { text-shadow: 0 0 4px rgba(255,255,255,.35); }
+    /* ===== มือถือ (<768px): เรียงตั้ง ภาพจำลองเต็มกว้าง + แท็บเครื่องมือ + ปุ่มดาวน์โหลดลอยล่าง (คอม/ไอแพดไม่เปลี่ยน) ===== */
+    @media (min-width: 768px) { #phoneTabs { display: none !important; } #phoneTabs + div { margin-top: 0 !important; } }
+    @media (max-width: 767px) {
+      #studio { --k: 0.95; }
+      #studioGrid { display: flex !important; flex-direction: column; gap: 10px !important; }
+      #studioLeft, #studioRight { display: contents !important; }
+      #studioLeft > div:nth-child(1) { order: 1; margin: 0 !important; }
+      #deviceStage { order: 2; border-radius: 24px; }
+      #studioLeft > div:nth-child(3) { order: 2; justify-content: center; }
+      #layerPanel { order: 3; margin-top: 0 !important; }
+      #phoneTabs { order: 4; }
+      #phoneTabs button { font-size: 13px; padding: 9px 2px; border-radius: 12px; font-weight: 500; color: #000; background: #fff; }
+      #studioRight[data-tab="templates"] #phoneTabs [data-tabbtn="templates"],
+      #studioRight[data-tab="bg"] #phoneTabs [data-tabbtn="bg"],
+      #studioRight[data-tab="stickers"] #phoneTabs [data-tabbtn="stickers"],
+      #studioRight[data-tab="text"] #phoneTabs [data-tabbtn="text"] { background: #543A28; color: #fff; }
+      #studioRight > [data-panel] { order: 5; margin: 0 !important; }
+      #studioRight[data-tab="templates"] > [data-panel]:not([data-panel="templates"]):not([data-panel="text"]),
+      #studioRight[data-tab="bg"] > [data-panel]:not([data-panel="bg"]):not([data-panel="text"]),
+      #studioRight[data-tab="stickers"] > [data-panel]:not([data-panel="stickers"]):not([data-panel="text"]) { display: none; }
+      #studioRight:not([data-tab="text"]) .txt-only { display: none; }
+      #studioRight:not([data-tab="text"]) > [data-panel="text"]:has(#selectedToolbar.hidden) { display: none; }
+      #studioRight:not([data-tab="text"]) #selectedToolbar { padding-top: 0; border-top: 0; }
+      #stickerButtonsGrid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 6px !important; }
+      #stickerButtonsGrid .sticker-tile { padding: 6px !important; border-radius: 12px !important; }
+      #studioLeft > button { order: 6; position: sticky; bottom: 10px; z-index: 30; margin: 0 !important; padding-top: 13px; padding-bottom: 13px;
+        box-shadow: 0 10px 24px rgba(62,42,28,.35), 0 2px 0 rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.22) !important; }
+      #deviceModelSelect { min-width: 0 !important; width: 100%; }
+    }
+    .sticker-tile svg { width: 100% !important; height: 100% !important; }
+    .lyr-btn { width: 36px; height: 32px; border-radius: 10px; background: #fff; border: 1px solid rgba(84,58,40,.15); font-size: 15px; line-height: 1; }
+    .lyr-btn:hover:not(:disabled) { background: #F5F1EB; }
+    body {
+      background-color: #F5F1EB;
+      color: #000000;
+      font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Vertical Pastel Blue & White Stripe Pattern */
+    .bg-blue-stripes {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #B8D0E8 0px,
+        #B8D0E8 18px,
+        #FFFFFF 18px,
+        #FFFFFF 36px
+      );
+    }
+
+    /* Postage Stamp Scalloped Border Effect */
+    .postage-stamp {
+      position: relative;
+      background: #FFFFFF;
+      padding: 10px;
+      box-shadow: 0 10px 25px rgba(84, 58, 40, 0.08);
+      background-image: radial-gradient(#F5F1EB 4px, transparent 5px);
+      background-size: 16px 16px;
+      background-position: -8px -8px;
+    }
+    .postage-stamp-inner {
+      background: #FFFFFF;
+      border: 1px solid rgba(84, 58, 40, 0.25);
+    }
+
+    /* Folder Tab Card Style */
+    .folder-card {
+      border-radius: 24px;
+      position: relative;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .folder-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(84, 58, 40, 0.11);
+    }
+
+    /* Full-Frame Visual Diary Entry */
+    .diary-entry {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .diary-entry:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Shop Product Card */
+    .shop-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .shop-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 34px rgba(84, 58, 40, 0.12);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F5F1EB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DEC8B0;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #543A28;
+    }
+
+    /* Canvas Cursor */
+    #wallpaperCanvas {
+      touch-action: none;
+      cursor: grab;
+      max-width: 100%;
+      height: auto;
+    }
+    #wallpaperCanvas:active {
+      cursor: grabbing;
+    }
+
+
+    /* =====================================================================
+       FONT SIZE CONTROL
+       ปรับ SITE_TEXT_SETTINGS.scale ใน JavaScript ด้านล่างเพื่อขยาย/ย่อข้อความทั้งเว็บ
+       กฎนี้แตะเฉพาะขนาดตัวอักษร ไม่เปลี่ยนระยะห่างหรือขนาดกล่อง
+       ===================================================================== */
+    :root { --site-font-scale: 1; }
+    [class~="text-xs"] { font-size: calc(0.75rem * var(--site-font-scale)) !important; }
+    [class~="text-sm"] { font-size: calc(0.875rem * var(--site-font-scale)) !important; }
+    [class~="text-base"] { font-size: calc(1rem * var(--site-font-scale)) !important; }
+    [class~="text-lg"] { font-size: calc(1.125rem * var(--site-font-scale)) !important; }
+    [class~="text-xl"] { font-size: calc(1.25rem * var(--site-font-scale)) !important; }
+    [class~="text-2xl"] { font-size: calc(1.5rem * var(--site-font-scale)) !important; }
+    [class~="text-3xl"] { font-size: calc(1.875rem * var(--site-font-scale)) !important; }
+    [class~="text-4xl"] { font-size: calc(2.25rem * var(--site-font-scale)) !important; }
+    [class~="text-5xl"] { font-size: calc(3rem * var(--site-font-scale)) !important; }
+    [class~="text-6xl"] { font-size: calc(3.75rem * var(--site-font-scale)) !important; }
+    [class~="text-[7px]"] { font-size: calc(7px * var(--site-font-scale)) !important; }
+    [class~="text-[8px]"] { font-size: calc(8px * var(--site-font-scale)) !important; }
+    [class~="text-[9px]"] { font-size: calc(9px * var(--site-font-scale)) !important; }
+    [class~="text-[12px]"] { font-size: calc(12px * var(--site-font-scale)) !important; }
+    [class~="text-[13px]"] { font-size: calc(13px * var(--site-font-scale)) !important; }
+    [class~="text-[26px]"] { font-size: calc(26px * var(--site-font-scale)) !important; }
+
+    @media (min-width: 640px) {
+      [class~="sm:text-xs"] { font-size: calc(0.75rem * var(--site-font-scale)) !important; }
+      [class~="sm:text-sm"] { font-size: calc(0.875rem * var(--site-font-scale)) !important; }
+      [class~="sm:text-base"] { font-size: calc(1rem * var(--site-font-scale)) !important; }
+      [class~="sm:text-lg"] { font-size: calc(1.125rem * var(--site-font-scale)) !important; }
+      [class~="sm:text-xl"] { font-size: calc(1.25rem * var(--site-font-scale)) !important; }
+      [class~="sm:text-2xl"] { font-size: calc(1.5rem * var(--site-font-scale)) !important; }
+      [class~="sm:text-3xl"] { font-size: calc(1.875rem * var(--site-font-scale)) !important; }
+      [class~="sm:text-4xl"] { font-size: calc(2.25rem * var(--site-font-scale)) !important; }
+      [class~="sm:text-5xl"] { font-size: calc(3rem * var(--site-font-scale)) !important; }
+      [class~="sm:text-6xl"] { font-size: calc(3.75rem * var(--site-font-scale)) !important; }
+      [class~="sm:text-[13px]"] { font-size: calc(13px * var(--site-font-scale)) !important; }
+      [class~="sm:text-[26px]"] { font-size: calc(26px * var(--site-font-scale)) !important; }
+    }
+    @media (min-width: 1024px) {
+      [class~="lg:text-[52px]"] { font-size: calc(52px * var(--site-font-scale)) !important; }
+    }
+    @media (min-width: 1280px) {
+      [class~="xl:text-[13px]"] { font-size: calc(13px * var(--site-font-scale)) !important; }
+    }
+
+  </style>
+</head>
+<body class="antialiased selection:bg-babyBlue selection:text-black">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-[90vw]">
+    <div class="bg-neutral-900 text-white px-5 py-3 rounded-full shadow-xl flex items-center gap-2.5 border border-white/15 text-sm sm:text-base font-medium">
+      <span class="w-1.5 h-1.5 rounded-full bg-babyBlue"></span>
+      <span id="toastMessage">เรียบร้อยแล้ว</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       1. TOP NAVIGATION BAR
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-black/10 text-black">
+    <div class="max-w-6xl mx-auto px-3 sm:px-8 h-16 flex items-center justify-between gap-2">
+      
+      <!-- Left: Brand Logo -->
+      <a href="#home" class="flex items-center gap-2.5 group shrink-0">
+        <div id="navLogoContainer" class="h-11 w-12 flex items-center justify-center overflow-hidden">
+          <!-- ใส่ชื่อไฟล์หรือลิงก์รูปภาพโลโก้ .png ใน src="" ด้านล่าง หรือใน SITE_IMAGES.brandLogoPng -->
+          <img id="navLogoImg" src="(Logo) Cryying.home (6).png" alt="cryingg.home logo" class="hidden h-11 w-auto object-contain" />
+          <svg id="navLogoSvg" viewBox="0 0 180 155" class="h-11 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 82 C42 60, 68 35, 86 22 C92 18, 97 22, 103 28 L120 42 L120 26 C120 21, 138 21, 138 27 L139 58 C149 67, 159 76, 165 82 C169 86, 164 90, 156 90 C122 89, 55 91, 22 90 C14 90, 13 86, 18 82 Z" fill="#FFFFFF" stroke="#000000" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M84 42 Q88 46 92 42" stroke="#000000" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M74 47 L72 42 M79 46 L79 41 M84 48 L86 43" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="78" cy="56" rx="7.5" ry="9.5" fill="#F8F6F0" stroke="#000000" stroke-width="3"/>
+            <circle cx="76" cy="58" r="3.5" fill="#000000"/>
+            <path d="M97 48 L95 43 M102 46 L102 41 M107 47 L109 42" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="102" cy="56" rx="7.5" ry="9.5" fill="#F8F6F0" stroke="#000000" stroke-width="3"/>
+            <circle cx="100" cy="58" r="3.5" fill="#000000"/>
+            <path d="M84 76 Q90 69 96 76" stroke="#000000" stroke-width="3" stroke-linecap="round"/>
+            <path d="M107 69 C111 75, 112 81, 107 82 C102 82, 103 75, 107 69 Z" fill="#EFECE6" stroke="#000000" stroke-width="1.5"/>
+            <text x="90" y="118" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="27" letter-spacing="1" fill="#000000">CRYINGG</text>
+            <text x="90" y="138" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="500" font-size="13" letter-spacing="3.5" fill="#000000">.HOME (P)</text>
+          </svg>
+        </div>
+
+        <span class="font-serif italic font-semibold text-2xl sm:text-3xl tracking-tight text-black group-hover:opacity-75 transition">
+          cryingg.<span class="not-italic font-normal">home</span>
+        </span>
+      </a>
+
+      <!-- Center Navigation Links -->
+      <nav id="mainNav" class="hidden lg:flex items-center gap-3 xl:gap-5 text-[12px] xl:text-[13px] uppercase tracking-[0.06em] xl:tracking-[0.12em] font-medium text-black/80 whitespace-nowrap"></nav>
+</div>
+<nav id="mobileNav" class="lg:hidden flex gap-5 overflow-x-auto px-4 pb-2 text-[13px] whitespace-nowrap text-black/80"></nav>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION (iPad และมือถือขนาดสมดุลเท่ากัน + เปลี่ยนภาพ .png ได้เอง)
+       ===================================================================== -->
+  <section id="home" class="relative pt-8 pb-12 sm:pt-14 sm:pb-16 px-4 sm:px-8 max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      
+      <!-- Left Column -->
+      <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
+        <p class="text-[13px] uppercase tracking-[0.22em] text-black font-medium"><span data-t="hero.eyebrow">FREE DIGITAL STATIONERY & WALLPAPER STUDIO</span></p>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[52px] leading-[1.14] text-black font-normal"><span data-t="hero.title">สร้างวอลเปเปอร์คู่ใจ<br class="hidden sm:inline" />
+          สำหรับ <span class="italic font-semibold">iPhone, Android</span><br class="hidden sm:inline" />
+          และ <span class="italic font-semibold">iPad</span> ของคุณฟรี</span></h1>
+
+        <p class="text-sm sm:text-base text-black max-w-md mx-auto lg:mx-0 leading-relaxed font-light"><span data-t="hero.desc">พื้นที่เล็กๆ ของคนรักความละมุน ออกแบบวอลเปเปอร์สไตล์มินิมอล วินเทจ และ Coquette ด้วยตัวคุณเอง หรือเลือกโหลดคอลเลกชันแจกฟรีจากร้าน <span class="font-medium text-black">cryingg.home</span> ได้ทันที</span></p>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+          <a href="#studio" class="px-6 sm:px-7 py-3 rounded-full border border-espresso text-black text-sm sm:text-base font-medium hover:bg-espresso hover:text-white transition duration-300"><span data-t="hero.btnStudio">เริ่มทำวอลเปเปอร์ฟรี</span></a>
+          <a href="#collections" class="px-6 sm:px-7 py-3 rounded-full bg-espresso text-cream text-sm sm:text-base font-medium hover:bg-espressoDark shadow-md hover:shadow-lg transition duration-300"><span data-t="hero.btnCollections">ดูคอลเลกชันแจกฟรี</span></a>
+        </div>
+      </div>
+
+      <!-- Right Column: Scrapbook Collage (iPad & Mobile Balanced Height) -->
+      <div class="lg:col-span-6 relative flex justify-center items-center py-4">
+        <div class="hidden sm:block absolute -top-4 left-2 sm:left-4 w-48 h-32 bg-[#EFECE6] border border-espresso/15 rounded-xl shadow-md -rotate-6 z-0 overflow-hidden">
+          <svg viewBox="0 0 200 130" class="w-full h-full">
+            <path d="M0,0 L100,72 L200,0" fill="#E6E0D6" stroke="#543A28" stroke-opacity="0.15" stroke-width="1"/>
+            <path d="M0,130 L80,60 M200,130 L120,60" stroke="#543A28" stroke-opacity="0.1" stroke-width="1"/>
+          </svg>
+          <div class="absolute top-11 left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-babyBlue border-2 border-[#9BB9D8] shadow-inner flex items-center justify-center">
+            <div class="w-7 h-7 rounded-full border border-espresso/30 flex items-center justify-center font-serif italic text-[13px] text-black font-bold">
+              ch
+            </div>
+          </div>
+        </div>
+
+        <div class="relative z-10 bg-[#EAE4DC]/85 backdrop-blur-sm border border-white/80 rounded-3xl p-5 sm:p-7 shadow-sm flex items-center justify-center gap-4 sm:gap-6">
+          <!-- Hero iPad Mockup -->
+          <div class="w-[168px] sm:w-[198px] h-[230px] sm:h-[270px] bg-white rounded-[20px] p-1.5 shadow-xl border border-espresso/15 -rotate-2 transition hover:rotate-0 duration-300 relative shrink-0">
+            <div class="w-full h-full rounded-[15px] bg-blue-stripes relative overflow-hidden flex flex-col items-center justify-between p-3">
+              <!-- ใส่ชื่อไฟล์หรือลิงก์ภาพ .png หน้าปก iPad ใน src="" ด้านล่าง หรือใน SITE_IMAGES.heroIpadPng -->
+              <img id="heroIpadImg" src="" alt="iPad Cover Preview" class="hidden absolute inset-0 w-full h-full object-cover z-10" />
+              <div id="heroIpadDefault" class="relative z-0 w-full h-full flex flex-col items-center justify-between">
+                <div class="text-center mt-0.5 bg-white/90 px-2.5 py-0.5 rounded-full shadow-sm">
+                  <span class="text-[12px] font-serif font-semibold text-black">09:41</span>
+                </div>
+                <div class="bg-white/95 border border-espresso/15 rounded-xl p-2.5 text-center shadow-sm">
+                  <p class="font-serif italic text-sm text-black leading-tight">"soft days,<br/>slow mornings"</p>
+                  <span class="text-[9px] uppercase tracking-widest text-black block mt-1">cryingg.home</span>
+                </div>
+                <svg class="w-6 h-6" viewBox="0 0 36 24" fill="none" stroke="#543A28" stroke-width="1.4">
+                  <path d="M18 12C14 6 6 5 5 10C4 15 13 14 18 12Z"/>
+                  <path d="M18 12C22 6 30 5 31 10C32 15 23 14 18 12Z"/>
+                  <path d="M18 12L13 21M18 12L23 21"/>
+                  <circle cx="18" cy="12" r="2" fill="#543A28"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Mobile Mockup -->
+          <div class="w-[112px] sm:w-[130px] h-[230px] sm:h-[270px] bg-neutral-900 rounded-[24px] p-1.5 shadow-2xl rotate-3 transition hover:rotate-0 duration-300 relative shrink-0">
+            <div class="w-full h-full rounded-[19px] bg-cream relative overflow-hidden flex flex-col items-center justify-between py-3 px-2 border border-sand/40">
+              <!-- ใส่ชื่อไฟล์หรือลิงก์ภาพ .png หน้าปกมือถือใน src="" ด้านล่าง หรือใน SITE_IMAGES.heroPhonePng -->
+              <img id="heroPhoneImg" src="IMG_0755.PNG" alt="Mobile Cover Preview" class="hidden absolute inset-0 w-full h-full object-cover z-10" />
+              <div class="relative z-20 w-10 h-2.5 bg-neutral-900 rounded-full"></div>
+              <div id="heroPhoneDefault" class="relative z-0 flex-1 w-full flex flex-col items-center justify-between py-2">
+                <div class="text-center">
+                  <div class="text-xl font-serif font-semibold text-black leading-none">09:41</div>
+                  <div class="text-[8px] text-black mt-0.5">Fri, 11 Dec</div>
+                </div>
+                <div class="my-auto flex flex-col items-center">
+                  <div class="w-11 h-11 rounded-full bg-babyBlue/60 flex items-center justify-center border border-espresso/15">
+                    <span class="font-serif italic text-sm text-black">cryingg</span>
+                  </div>
+                  <p class="font-serif italic text-[12px] text-black mt-1.5 text-center leading-tight">made with<br/>tears & love</p>
+                </div>
+                <div class="w-8 h-1 bg-espresso/30 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Postage Stamp Badge -->
+        <div class="absolute -bottom-3 right-2 sm:right-5 z-20 postage-stamp rotate-3">
+          <div class="postage-stamp-inner px-3 py-2 flex flex-col items-center justify-center w-[88px] h-[104px] sm:w-24 sm:h-28 relative">
+            <div class="w-full flex justify-between items-start text-[12px] font-serif font-bold text-black">
+              <span>CH</span>
+              <span class="text-[9px] font-sans font-normal opacity-60">FREE</span>
+            </div>
+            <svg class="w-9 h-9 my-1 text-black" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="20" cy="13" r="6"/>
+              <circle cx="20" cy="13" r="2.5"/>
+              <path d="M20 19V33M20 27H25M20 31H24"/>
+              <path d="M12 10C9 8 7 11 10 13M28 10C31 8 33 11 30 13" stroke-linecap="round"/>
+            </svg>
+            <div class="w-full flex justify-between items-end text-[12px] font-serif text-black">
+              <span class="italic">home</span>
+              <span class="font-bold">26</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. CURATED FREE MONTHLY COLLECTIONS (เปลี่ยนภาพ .png ได้เองในโค้ด)
+       ===================================================================== -->
+  <section id="collections" class="py-14 sm:py-20 px-4 sm:px-8 bg-white border-t border-espresso/10">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <p class="text-[12px] uppercase tracking-[0.22em] text-black font-semibold mb-1"><span data-t="collections.eyebrow">MONTHLY FREEBIES • CRYINGG.HOME</span></p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-black"><span data-t="collections.title">คอลเลกชัน <span class="italic font-semibold">แจกฟรี</span> ประจำเดือน</span></h2>
+        <p class="text-sm sm:text-base text-black mt-1.5 font-light max-w-xl mx-auto"><span data-t="collections.desc">จัดวางคู่กันขนาดเต็มตาสำหรับทั้งหน้าจอ iPad และมือถือ (iPhone / Android) กดดาวน์โหลดภาพคมชัดระดับ HD ฟรีหรือนำไปแต่งเพิ่มได้ทันที</span></p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 items-stretch">
+        
+        <!-- Card 1: Mobile (iPhone & Android) Monthly Freebie -->
+        <div class="folder-card bg-[#EAE3D9] p-6 sm:p-8 pt-9 border border-espresso/15 flex flex-col items-center text-center justify-between">
+          <div class="absolute -top-3 left-6 bg-[#EAE3D9] px-4 py-1 rounded-t-xl border-t border-x border-espresso/15 text-[12px] uppercase tracking-widest font-semibold text-black">
+            MOBILE (IPHONE & ANDROID) • VOL. 01
+          </div>
+
+          <div class="my-2 flex items-center justify-center">
+            <div class="w-[166px] sm:w-[176px] h-[350px] sm:h-[370px] bg-neutral-900 rounded-[32px] p-2 shadow-2xl border border-black/20 transition-transform duration-300 hover:scale-[1.02]">
+              <div class="w-full h-full rounded-[25px] bg-cream relative overflow-hidden flex flex-col items-center justify-between py-4 px-3 border border-espresso/10">
+                <!-- ใส่ชื่อไฟล์หรือลิงก์ภาพ .png วอลเปเปอร์มือถือประจำเดือนใน src="" ด้านล่าง หรือใน SITE_IMAGES.freebiePhonePng -->
+                <img id="freebiePhoneImg" src="IMG_0755.PNG" alt="Free Mobile Wallpaper" class="hidden absolute inset-0 w-full h-full object-cover z-10" />
+                <div class="w-12 h-3 bg-neutral-900 rounded-full relative z-20"></div>
+                <div id="freebiePhoneArt" class="relative z-0 my-auto text-center space-y-2.5">
+                  <div class="text-3xl font-serif font-semibold text-black">09:41</div>
+                  <svg class="w-14 h-11 mx-auto text-black" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M24 16C18 8 8 6 7 13C6 20 17 19 24 16Z"/>
+                    <path d="M24 16C30 8 40 6 41 13C42 20 31 19 24 16Z"/>
+                    <path d="M24 16L17 30M24 16L31 30"/>
+                    <circle cx="24" cy="16" r="2.2" fill="currentColor"/>
+                  </svg>
+                  <p class="font-serif italic text-sm text-black leading-tight">soft days &<br/>sweet mornings</p>
+                  <span class="text-[9px] tracking-widest uppercase text-black block pt-1">cryingg.home</span>
+                </div>
+                <div class="w-12 h-1 bg-espresso/30 rounded-full relative z-20"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 space-y-3 max-w-sm">
+            <div>
+              <h3 class="font-serif text-3xl sm:text-[26px] text-black font-medium leading-tight">
+                Coquette Ribbon <span class="italic font-normal text-xl block sm:inline">• Mobile Edition</span>
+              </h3>
+              <p class="text-sm text-black leading-relaxed mt-1.5">
+                วอลเปเปอร์โทนครีมอบอุ่น ตกแต่งโบว์ริบบิ้นสีน้ำตาล จัดตำแหน่งหลบนาฬิกาหน้าจอล็อก iPhone และ Android พอดีเป๊ะ
+              </p>
+            </div>
+            <div class="pt-1 flex flex-wrap items-center justify-center gap-2.5">
+              <button onclick="downloadMonthlyFreebie('mobile')" class="px-5 py-2.5 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-espressoDark transition shadow-sm flex items-center gap-1.5">
+                <span>ดาวน์โหลดวอลเปเปอร์ (PNG)</span>
+              </button>
+              <button onclick="loadCollectionAndScroll('coquette', 'iphone')" class="px-4 py-2.5 rounded-full bg-white/95 text-black border border-espresso/20 text-sm font-medium hover:bg-white transition">
+                แต่งเพิ่ม
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: iPad Monthly Freebie -->
+        <div class="folder-card bg-babyBlue p-6 sm:p-8 pt-9 border border-espresso/15 flex flex-col items-center text-center justify-between">
+          <div class="absolute -top-3 left-6 bg-babyBlue px-4 py-1 rounded-t-xl border-t border-x border-espresso/15 text-[12px] uppercase tracking-widest font-semibold text-black">
+            IPAD SERIES • VOL. 02
+          </div>
+
+          <div class="my-2 flex items-center justify-center">
+            <div class="w-[262px] sm:w-[278px] h-[350px] sm:h-[370px] bg-white rounded-[26px] p-2.5 shadow-2xl border border-espresso/20 transition-transform duration-300 hover:scale-[1.02]">
+              <div class="w-full h-full rounded-[19px] bg-blue-stripes relative overflow-hidden flex flex-col items-center justify-between p-4">
+                <!-- ใส่ชื่อไฟล์หรือลิงก์ภาพ .png วอลเปเปอร์ iPad ประจำเดือนใน src="" ด้านล่าง หรือใน SITE_IMAGES.freebieIpadPng -->
+                <img id="freebieIpadImg" src="" alt="Free iPad Wallpaper" class="hidden absolute inset-0 w-full h-full object-cover z-10" />
+                <div id="freebieIpadArt" class="relative z-0 w-full h-full flex flex-col items-center justify-between">
+                  <div class="bg-white/95 px-3.5 py-1 rounded-full text-sm font-serif font-semibold text-black shadow-sm">
+                    09:41 • Fri, 11 Dec
+                  </div>
+                  <div class="p-3.5 w-full text-center">
+                    <div class="text-[12px] font-bold tracking-widest text-black uppercase border-b border-espresso/20 pb-1.5 mb-2 flex justify-between">
+                      <span>DEC 2026</span>
+                      <span class="font-serif italic font-normal">planner</span>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 text-[9px] text-black font-medium">
+                      <span class="text-red-800/80">S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                      <span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                      <span class="text-red-800/80">6</span><span>7</span><span>8</span><span>9</span><span>10</span><span class="bg-espresso text-cream rounded-full font-bold">11</span><span>12</span>
+                      <span class="text-red-800/80">13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span>
+                    </div>
+                    <p class="font-serif italic text-sm text-black mt-2.5">"dear diary, take it slow"</p>
+                  </div>
+                  <span class="text-[12px] bg-white/90 px-3 py-0.5 rounded-full text-black font-medium tracking-wider">cryingg.home</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 space-y-3 max-w-sm">
+            <div>
+              <h3 class="font-serif text-3xl sm:text-[26px] text-black font-medium leading-tight">
+                Blue Stripe Planner <span class="italic font-normal text-xl block sm:inline">• iPad Edition</span>
+              </h3>
+              <p class="text-sm text-black leading-relaxed mt-1.5">
+                ลายทางตั้งสีฟ้าพาสเทลสลับขาว พร้อมปฏิทินแพลนเนอร์ทั้งเดือนแบบโปร่งใส วางคู่กับมือถือบนโต๊ะทำงานน่ารักสุดๆ
+              </p>
+            </div>
+            <div class="pt-1 flex flex-wrap items-center justify-center gap-2.5">
+              <button onclick="downloadMonthlyFreebie('ipad')" class="px-5 py-2.5 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-espressoDark transition shadow-sm flex items-center gap-1.5">
+                <span>ดาวน์โหลดวอลเปเปอร์ (PNG)</span>
+              </button>
+              <button onclick="loadCollectionAndScroll('bluestripe', 'ipad')" class="px-4 py-2.5 rounded-full bg-white/95 text-black border border-espresso/20 text-sm font-medium hover:bg-white transition">
+                แต่งเพิ่ม
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. INTERACTIVE QUIZ: FIND YOUR SCREEN AESTHETIC
+       ===================================================================== -->
+  <section id="vibe-check" class="relative bg-espresso text-cream py-16 sm:py-20 px-4 sm:px-8 overflow-hidden">
+    <img id="quizBgImg" src="" alt="Quiz Background" class="hidden absolute inset-0 w-full h-full object-cover z-0" />
+    <div id="quizBgOverlay" class="hidden absolute inset-0 bg-espresso/80 backdrop-blur-[2px] z-0"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto text-center">
+      <p class="text-[12px] uppercase tracking-[0.22em] text-sand/85 font-medium mb-2"><span data-t="quiz.eyebrow">FIND YOUR SCREEN AESTHETIC • INTERACTIVE QUIZ</span></p>
+      <h2 class="font-serif text-3xl sm:text-4xl text-cream mb-3"><span data-t="quiz.title">เช็กซิว่าคุณเป็น <span class="italic font-semibold text-babyBlue">สายแต่งจอ</span> แบบไหน...</span></h2>
+      <p class="text-sm sm:text-base text-cream/80 font-light mb-8"><span data-t="quiz.desc">ตอบคำถามสั้นๆ 4 ข้อ เพื่อค้นหาสไตล์วอลเปเปอร์และโทนสีที่เข้ากับตัวคุณที่สุด</span></p>
+
+      <!-- Interactive Quiz Card -->
+      <div class="bg-[#FAF6F0] text-black rounded-3xl p-6 sm:p-10 shadow-2xl border border-white/40 text-left">
+        
+        <!-- Quiz Question View -->
+        <div id="quizQuestionView">
+          <div class="flex items-center justify-between text-sm font-medium text-black mb-3">
+            <span id="quizStepLabel">คำถามที่ 1 จาก 4</span>
+            <span id="quizProgressPercent">25%</span>
+          </div>
+          <div class="w-full h-2 bg-espresso/10 rounded-full overflow-hidden mb-6">
+            <div id="quizProgressBar" class="h-full bg-espresso rounded-full transition-all duration-300" style="width: 25%"></div>
+          </div>
+
+          <h3 id="quizQuestionText" class="font-serif text-3xl sm:text-[26px] text-black font-medium leading-snug mb-6">
+            1. เวลาหยิบมือถือขึ้นมา สิ่งแรกที่คุณอยากเห็นบนหน้าจอคืออะไร?
+          </h3>
+
+          <div id="quizOptionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Options injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Quiz Result View -->
+        <div id="quizResultView" class="hidden text-center space-y-5">
+          <span class="inline-block px-4 py-1 rounded-full bg-babyBlue text-black text-[12px] uppercase tracking-widest font-bold">
+            YOUR SCREEN AESTHETIC RESULT
+          </span>
+
+          <div id="quizResultBadge" class="w-14 h-14 mx-auto rounded-2xl bg-cream border border-espresso/15 flex items-center justify-center font-serif italic text-3xl font-bold text-black shadow-sm">
+            01
+          </div>
+
+          <div>
+            <p id="quizResultCode" class="text-[13px] uppercase tracking-widest text-black font-semibold">01 • COQUETTE LOVER</p>
+            <h3 id="quizResultTitle" class="font-serif text-3xl sm:text-4xl text-black font-semibold mt-1">
+              สายละมุนโบว์ริบบิ้น (Coquette Dreamer)
+            </h3>
+          </div>
+
+          <p id="quizResultDesc" class="text-sm sm:text-base text-black max-w-lg mx-auto leading-relaxed">
+            คุณหลงรักความอ่อนโยน ดีเทลเล็กๆ อย่างโบว์ริบบิ้น โทนสีครีม-พาสเทล และข้อความฮีลใจที่ทำให้ทุกครั้งที่เปิดหน้าจอรู้สึกอบอุ่นหัวใจ
+          </p>
+
+          <div class="flex items-center justify-center gap-2 pt-1">
+            <span class="text-[13px] text-black">โทนสีแนะนำของคุณ:</span>
+            <div id="quizResultSwatches" class="flex items-center gap-1.5"></div>
+          </div>
+
+          <div class="pt-3 flex flex-wrap items-center justify-center gap-3">
+            <button id="quizApplyPresetBtn" onclick="applyQuizResultToStudio()" class="px-6 py-3 rounded-full bg-espresso text-cream text-sm sm:text-base font-medium hover:bg-espressoDark shadow-md transition">
+              แต่งจอสไตล์นี้ในสตูดิโอทันที
+            </button>
+            <button onclick="restartQuiz()" class="px-5 py-3 rounded-full bg-white border border-espresso/20 text-black text-sm sm:text-base font-medium hover:bg-cream transition">
+              ทำแบบทดสอบอีกครั้ง
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. INTERACTIVE WALLPAPER STUDIO (ลบสติกเกอร์จากตรงหน้าจอได้ทันที)
+       ===================================================================== -->
+  <section id="studio" class="py-14 sm:py-20 px-3 sm:px-8 max-w-6xl mx-auto">
+    <div id="studioHead" class="text-center max-w-xl mx-auto mb-6 sm:mb-8">
+      <p class="text-[12px] uppercase tracking-[0.22em] text-black font-semibold mb-1.5"><span data-t="studio.eyebrow">INTERACTIVE WALLPAPER MAKER</span></p>
+      <h2 class="font-serif text-3xl sm:text-4xl text-black"><span data-t="studio.title">สตูดิโอทำวอลเปเปอร์ <span class="italic font-semibold">cryingg.home</span></span></h2>
+      <p class="text-sm sm:text-base text-black mt-2 font-light"><span data-t="studio.desc">เลือกรุ่นมือถือหรือ iPad ปรับสีพื้นหลัง ลากวางสติกเกอร์ ปฏิทินแพลนเนอร์ทั้งเดือนแบบโปร่งใส และข้อความ แล้วกดดาวน์โหลดฟรีได้เลย</span></p>
+    </div>
+
+    <div class="bg-white/95 border border-espresso/15 rounded-[28px] shadow-xl p-3 sm:p-6 lg:p-10">
+      <div id="studioGrid" class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 lg:gap-10 items-start">
+        
+        <!-- LEFT: Live Interactive Device Preview (5 cols) -->
+        <div id="studioLeft" class="md:col-span-5 flex flex-col items-center w-full sticky top-[92px] lg:top-20 z-30 bg-white pb-2 md:self-start">
+          <div class="w-full space-y-1.5 mb-2 md:space-y-2.5 md:mb-4 bg-cream p-2 md:p-3 rounded-2xl border border-espresso/10">
+            <div class="grid grid-cols-3 gap-1 bg-white/80 p-1 rounded-xl border border-espresso/10">
+              <button onclick="selectCategory('iphone')" id="catIphoneBtn" class="py-1.5 rounded-lg text-sm font-medium bg-espresso text-white transition">
+                iPhone
+              </button>
+              <button onclick="selectCategory('android')" id="catAndroidBtn" class="py-1.5 rounded-lg text-sm font-medium text-black hover:bg-cream transition">
+                Android
+              </button>
+              <button onclick="selectCategory('ipad')" id="catIpadBtn" class="py-1.5 rounded-lg text-sm font-medium text-black hover:bg-cream transition">
+                iPad
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <select id="deviceModelSelect" onchange="setDeviceModel(this.value)" class="flex-1 min-w-[180px] px-3 py-1.5 rounded-xl bg-white border border-espresso/15 text-sm font-medium text-black focus:outline-none focus:border-espresso"></select>
+
+              <label class="flex items-center gap-1.5 text-[13px] text-black cursor-pointer px-1.5 select-none">
+                <input type="checkbox" id="toggleLockscreen" checked onchange="renderCanvas()" class="accent-espresso rounded">
+                <span>จำลองหน้าจอล็อก</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Device Frame Container -->
+          <div id="deviceStage" class="relative flex items-start justify-center px-3 bg-cream/60 rounded-3xl border border-dashed border-espresso/20 w-full overflow-hidden">
+            <div id="deviceBezel" data-kind="iphone" class="relative bg-neutral-900 p-2.5 rounded-[38px] shadow-2xl transition-all duration-300 max-w-full" style="width: 256px;">
+              <div id="frontCam" class="hidden absolute left-1/2 -translate-x-1/2 top-[4px] w-1.5 h-1.5 rounded-full bg-[#1b1b2a] border border-[#34344a] z-10"></div>
+              <div id="canvasWrapper" class="relative w-full overflow-hidden rounded-[29px] bg-cream shadow-inner">
+                <canvas id="wallpaperCanvas"></canvas>
+                
+                <!-- Realistic Lockscreen Overlay -->
+                <div id="lockscreenOverlay" class="pointer-events-none absolute inset-0 flex flex-col justify-between p-4 select-none">
+                  <div id="statusBar" class="absolute top-2.5 left-0 right-0 px-5 flex items-center justify-between text-[11px] font-semibold">
+                    <span id="statusTime">9:41</span>
+                    <span class="flex items-center gap-1">
+                      <svg width="16" height="10" viewBox="0 0 16 10" fill="currentColor"><rect x="0" y="6.5" width="2.6" height="3.5" rx=".6"/><rect x="4.3" y="4.5" width="2.6" height="5.5" rx=".6"/><rect x="8.6" y="2.3" width="2.6" height="7.7" rx=".6"/><rect x="12.9" y="0" width="2.6" height="10" rx=".6"/></svg>
+                      <svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 3.6a8.5 8.5 0 0112 0M3.2 6a5.4 5.4 0 017.6 0"/><circle cx="7" cy="8.4" r=".9" fill="currentColor" stroke="none"/></svg>
+                      <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x=".5" y=".5" width="20" height="10" rx="3" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="14" height="7" rx="1.8" fill="currentColor"/><path d="M22 3.8v3.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".5"/></svg>
+                    </span>
+                  </div>
+                  <div class="flex flex-col items-center">
+                    <div id="dynamicIsland" class="w-16 h-4 bg-black rounded-full mb-3"></div>
+                    <div id="androidCamera" class="hidden w-3 h-3 bg-black rounded-full mb-3"></div>
+                    <p id="lockDate" class="text-[12px] font-medium tracking-wide text-black">วันศุกร์ที่ 11 ธันวาคม</p>
+                    <p id="lockTime" class="text-5xl font-serif font-semibold leading-none tracking-tight text-black">09:41</p>
+                  </div>
+                  <div class="flex items-center justify-between px-2 pb-1">
+                    <div class="w-7 h-7 rounded-full bg-black/20 backdrop-blur-sm flex items-center justify-center text-white">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 2h6l1 5-2 3v12h-4V10L8 7l1-5z"/>
+                      </svg>
+                    </div>
+                    <div class="w-20 h-1 rounded-full bg-current opacity-40"></div>
+                    <div class="w-7 h-7 rounded-full bg-black/20 backdrop-blur-sm flex items-center justify-center text-white">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 8h3l2-2h6l2 2h3v11H4V8z"/>
+                        <circle cx="12" cy="13.5" r="3"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full flex items-center justify-between text-[13px] text-black mt-2.5 px-1">
+            <span id="resolutionLabel">ขนาดไฟล์: 1320 × 2868 px</span>
+            <span class="hidden md:inline">ลากย้าย • ◢ ย่อ/ขยาย • ↻ หมุน • × ลบ</span>
+          </div>
+
+          <div id="layerPanel" class="hidden w-full mt-2 bg-cream/80 border border-espresso/10 rounded-2xl p-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+              <span class="text-[13px] font-semibold text-black leading-tight" data-t="layers.title"></span>
+              <div class="flex gap-1 shrink-0">
+                <button id="btnLayerBack" onclick="moveLayer('back')" title="ไว้ล่างสุด" class="lyr-btn">⤓</button>
+                <button id="btnLayerDown" onclick="moveLayer('down')" title="ลงหนึ่งชั้น" class="lyr-btn">↓</button>
+                <button id="btnLayerUp" onclick="moveLayer('up')" title="ขึ้นหนึ่งชั้น" class="lyr-btn">↑</button>
+                <button id="btnLayerFront" onclick="moveLayer('front')" title="ไว้บนสุด" class="lyr-btn">⤒</button>
+              </div>
+            </div>
+            <div id="layerList" class="flex gap-1.5 overflow-x-auto pb-1"></div>
+          </div>
+
+          <button onclick="downloadWallpaper()" class="mt-2 md:mt-3.5 w-full py-2.5 md:py-3.5 px-6 rounded-full bg-espresso hover:bg-espressoDark text-cream font-medium text-base shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2.5 group">
+            <svg class="w-4 h-4 group-hover:translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+            </svg>
+            <span>ดาวน์โหลดวอลเปเปอร์ฟรี (HD PNG)</span>
+          </button>
+        </div>
+
+        <!-- RIGHT: Customization Controls (7 cols) -->
+        <div id="studioRight" data-tab="stickers" class="md:col-span-7 space-y-4 md:space-y-5">
+          <div id="phoneTabs" class="md:hidden grid grid-cols-4 gap-1 p-1 bg-cream rounded-2xl border border-espresso/10">
+            <button type="button" data-tabbtn="templates" onclick="setPhoneTab('templates')">เทมเพลต</button>
+            <button type="button" data-tabbtn="bg" onclick="setPhoneTab('bg')">พื้นหลัง</button>
+            <button type="button" data-tabbtn="stickers" onclick="setPhoneTab('stickers')">สติกเกอร์</button>
+            <button type="button" data-tabbtn="text" onclick="setPhoneTab('text')">ข้อความ</button>
+          </div>
+          <!-- Step 1: 1-Click Quick Templates -->
+          <div data-panel="templates" class="bg-cream/80 p-4 md:p-5 rounded-2xl border border-espresso/10">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 mb-3">
+              <span class="text-sm font-semibold uppercase tracking-wider text-black">เทมเพลตสำเร็จรูป (คลิกเพื่อใช้ทันที)</span>
+              <button onclick="resetCanvas()" class="text-[13px] text-black hover:text-black underline">ล้างทั้งหมด</button>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <button onclick="applyPreset('coquette')" class="p-2.5 rounded-xl bg-white border border-espresso/15 hover:border-espresso text-left transition shadow-sm">
+                <div class="w-full h-3 rounded-full bg-cream border border-espresso/10 mb-1.5"></div>
+                <p class="text-sm font-medium text-black">Coquette Bow</p>
+                <p class="text-[12px] text-black">ครีมละมุน + โบว์</p>
+              </button>
+              <button onclick="applyPreset('bluestripe')" class="p-2.5 rounded-xl bg-white border border-espresso/15 hover:border-espresso text-left transition shadow-sm">
+                <div class="w-full h-3 rounded-full bg-babyBlue mb-1.5"></div>
+                <p class="text-sm font-medium text-black">Blue Planner</p>
+                <p class="text-[12px] text-black">ลายทาง + ปฏิทิน</p>
+              </button>
+              <button onclick="applyPreset('espresso')" class="p-2.5 rounded-xl bg-white border border-espresso/15 hover:border-espresso text-left transition shadow-sm">
+                <div class="w-full h-3 rounded-full bg-espresso mb-1.5"></div>
+                <p class="text-sm font-medium text-black">Espresso Note</p>
+                <p class="text-[12px] text-black">น้ำตาลเข้มมินิมอล</p>
+              </button>
+              <button onclick="applyPreset('butter')" class="p-2.5 rounded-xl bg-white border border-espresso/15 hover:border-espresso text-left transition shadow-sm">
+                <div class="w-full h-3 rounded-full bg-butter border border-espresso/10 mb-1.5"></div>
+                <p class="text-sm font-medium text-black">Butter Letter</p>
+                <p class="text-[12px] text-black">เหลืองเนย + แสตมป์</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Background Color, Pattern & Photo Upload -->
+          <div data-panel="bg" class="bg-babyBlueLight/40 p-4 md:p-5 rounded-2xl border border-babyBlue">
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-black mb-3">1. พื้นหลัง & ลวดลาย (Background & Pattern)</h3>
+            
+            <div class="flex flex-wrap items-center gap-2.5 mb-3">
+              <button onclick="setBgColor('#F5F1EB')" class="w-8 h-8 rounded-full bg-[#F5F1EB] border-2 border-espresso/30 hover:scale-110 transition" title="Warm Cream"></button>
+              <button onclick="setBgColor('#B8D0E8')" class="w-8 h-8 rounded-full bg-[#B8D0E8] border-2 border-espresso/30 hover:scale-110 transition" title="Baby Blue"></button>
+              <button onclick="setBgColor('#DEC8B0')" class="w-8 h-8 rounded-full bg-[#DEC8B0] border-2 border-espresso/30 hover:scale-110 transition" title="Soft Sand"></button>
+              <button onclick="setBgColor('#F6F3D4')" class="w-8 h-8 rounded-full bg-[#F6F3D4] border-2 border-espresso/30 hover:scale-110 transition" title="Butter Yellow"></button>
+              <button onclick="setBgColor('#EBD9D8')" class="w-8 h-8 rounded-full bg-[#EBD9D8] border-2 border-espresso/30 hover:scale-110 transition" title="Soft Blush"></button>
+              <button onclick="setBgColor('#543A28')" class="w-8 h-8 rounded-full bg-[#543A28] border-2 border-white hover:scale-110 transition" title="Espresso Brown"></button>
+              <button onclick="setBgColor('#FFFFFF')" class="w-8 h-8 rounded-full bg-white border-2 border-espresso/30 hover:scale-110 transition" title="Pure White"></button>
+              
+              <label class="px-3 h-8 rounded-full bg-white border border-dashed border-espresso/40 flex items-center justify-center cursor-pointer hover:border-espresso text-[13px] font-medium text-black" title="Custom Color">
+                <span>+ สีเอง</span>
+                <input type="color" id="customColorPicker" value="#F5F1EB" onchange="setBgColor(this.value)" class="sr-only">
+              </label>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="setPattern('solid')" id="pat-solid" class="pat-btn px-3 py-1.5 rounded-full text-sm bg-espresso text-white">สีพื้นเรียบ</button>
+              <button onclick="setPattern('stripes')" id="pat-stripes" class="pat-btn px-3 py-1.5 rounded-full text-sm bg-white text-black border border-espresso/15">ลายทางตั้ง</button>
+              <button onclick="setPattern('gingham')" id="pat-gingham" class="pat-btn px-3 py-1.5 rounded-full text-sm bg-white text-black border border-espresso/15">ตาราง Gingham</button>
+              <button onclick="setPattern('dots')" id="pat-dots" class="pat-btn px-3 py-1.5 rounded-full text-sm bg-white text-black border border-espresso/15">จุด Polka</button>
+              <button onclick="setPattern('grid')" id="pat-grid" class="pat-btn px-3 py-1.5 rounded-full text-sm bg-white text-black border border-espresso/15">สมุดกริด</button>
+              
+              <label class="px-3.5 py-1.5 rounded-full text-sm bg-sand/70 hover:bg-sand text-black font-medium cursor-pointer transition flex items-center gap-1.5 ml-auto">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/>
+                  <circle cx="8.5" cy="9.5" r="1.5"/>
+                  <path d="M21 15l-5-5L5 20"/>
+                </svg>
+                <span>อัปโหลดรูปพื้นหลัง</span>
+                <input type="file" accept="image/*" onchange="handleBgUpload(event)" class="sr-only">
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 3: Add Transparent Monthly Calendar (First Slot) & Custom PNG Stickers -->
+          <div data-panel="stickers" class="bg-sand/30 p-4 md:p-5 rounded-2xl border border-sand">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 mb-3">
+              <h3 class="text-sm font-semibold uppercase tracking-wider text-black"><span data-t="stickers.title">2. เพิ่มสติกเกอร์ของตกแต่ง (คลิกเพื่อเพิ่มลงภาพ)</span></h3>
+              <span class="text-[13px] text-black"><span data-t="stickers.hint">ลากย้าย / ขยาย / กด × ลบได้</span></span>
+            </div>
+            
+            <div class="mb-3 rounded-xl bg-white/70 border border-espresso/10 px-3.5 py-2.5">
+              <p class="font-serif italic text-base text-black leading-snug" data-t="stickers.seasonTitle"></p>
+              <p class="text-[13px] text-black/70 mt-0.5 leading-relaxed" data-t="stickers.seasonDesc"></p>
+            </div>
+            <div id="stickerButtonsGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5"></div>
+          </div>
+
+          <!-- Step 4: Custom Quote / Text & Selected Item Controls -->
+          <div data-panel="text" class="bg-butter/60 p-4 md:p-5 rounded-2xl border border-espresso/10 space-y-3">
+            <h3 class="txt-only text-sm font-semibold uppercase tracking-wider text-black">3. เพิ่มข้อความ / โควทประจำวัน</h3>
+            <div class="txt-only flex flex-col sm:flex-row gap-2">
+              <input type="text" id="quoteInput" placeholder="พิมพ์ข้อความ เช่น soft days ahead, cryingg.home..." class="flex-1 min-w-0 px-3.5 py-2 rounded-xl bg-white border border-espresso/15 text-sm text-black focus:outline-none focus:border-espresso">
+              <select id="quoteFont" class="px-3 py-2 rounded-xl bg-white border border-espresso/15 text-sm text-black">
+                <option value="serif-italic">Serif ตัวเอียงหรู</option>
+                <option value="serif">Serif คลาสสิก</option>
+                <option value="sans">Sans มินิมอล</option>
+                <option value="script">Script ลายมือ</option>
+              </select>
+              <button onclick="addTextItem()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-espresso text-white text-sm font-medium hover:bg-espressoDark transition whitespace-nowrap">
+                + เพิ่มข้อความ
+              </button>
+            </div>
+
+            <div id="selectedToolbar" class="hidden pt-2 border-t border-espresso/10 flex flex-wrap items-center justify-between gap-2 text-sm">
+              <span class="font-medium text-black">ปรับแต่งชิ้นที่เลือก:</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btnChangeMonth" onclick="cycleCalendarMonth()" class="hidden px-2.5 py-1 rounded-lg bg-babyBlue text-black font-medium hover:opacity-90">เปลี่ยนเดือน</button>
+                <button onclick="scaleSelected(1.15)" class="px-2.5 py-1 rounded-lg bg-white border border-espresso/15 hover:bg-cream">+ ใหญ่ขึ้น</button>
+                <button onclick="scaleSelected(0.85)" class="px-2.5 py-1 rounded-lg bg-white border border-espresso/15 hover:bg-cream">- เล็กลง</button>
+                <button onclick="rotateSelected(12)" class="px-2.5 py-1 rounded-lg bg-white border border-espresso/15 hover:bg-cream">หมุน</button>
+                <button id="btnToggleItemColor" onclick="toggleSelectedColor()" class="px-2.5 py-1 rounded-lg bg-white border border-espresso/15 hover:bg-cream">เปลี่ยนสี</button>
+                <button onclick="deleteSelected()" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-800 hover:bg-red-200 font-medium">ลบ</button>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. STUDIO SHOP (สัดส่วนภาพแบบ Instagram 1:1 + ใส่ภาพ .png ได้เอง + ป้าย NEW ชิ้นแรกสุด)
+       ===================================================================== -->
+  <section id="shop" class="pt-16 sm:pt-20 pb-12 sm:pb-16 px-4 sm:px-8 bg-white border-t border-espresso/10">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <p class="text-[12px] uppercase tracking-[0.22em] text-black font-semibold mb-1"><span data-t="shop.eyebrow">CRYINGG.HOME STUDIO SHOP • HANDMADE & STATIONERY</span></p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-black"><span data-t="shop.title">Studio Shop <span class="italic font-semibold">ของน่ารักประจำร้าน</span></span></h2>
+        <p class="text-sm sm:text-base text-black mt-1.5 font-light"><span data-t="shop.desc">รวมสติกเกอร์แฮนด์เมด สร้อยคอ และสร้อยข้อมือดีไซน์ละมุน คลิกที่ภาพหรือการ์ดสินค้าเพื่อไปยังหน้า Shopee ของร้านได้ทันที</span></p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-10">
+        <button onclick="filterShopCategory('all')" id="shop-tab-all" class="shop-tab px-5 py-2 rounded-full text-sm font-medium bg-espresso text-cream shadow-sm transition">
+          ทั้งหมด (All)
+        </button>
+        <button onclick="filterShopCategory('sticker')" id="shop-tab-sticker" class="shop-tab px-5 py-2 rounded-full text-sm font-medium bg-cream text-black border border-espresso/15 hover:bg-creamDark transition">
+          สติกเกอร์ (Stickers)
+        </button>
+        <button onclick="filterShopCategory('necklace')" id="shop-tab-necklace" class="shop-tab px-5 py-2 rounded-full text-sm font-medium bg-cream text-black border border-espresso/15 hover:bg-creamDark transition">
+          สร้อยคอ (Necklaces)
+        </button>
+        <button onclick="filterShopCategory('bracelet')" id="shop-tab-bracelet" class="shop-tab px-5 py-2 rounded-full text-sm font-medium bg-cream text-black border border-espresso/15 hover:bg-creamDark transition">
+          สร้อยข้อมือ (Bracelets)
+        </button>
+      </div>
+
+      <!-- Product Grid (Instagram 1:1 Aspect Ratio) -->
+      <div id="studioShopGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Cards injected dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. สมุดภาพ IMPRESSIVE ทั้ง 5 บท (ไร้กรอบ + ใส่ภาพ .png เองได้ทั้ง 5 บท)
+       ===================================================================== -->
+  <section id="impressive" class="py-12 sm:py-16 px-4 sm:px-8 bg-white text-black">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-8 sm:mb-10">
+        <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-black font-semibold mb-2"><span data-t="impressive.eyebrow">IMPRESSIVE VISUAL DIARY • 5 CHAPTERS</span></p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-black"><span data-t="impressive.title">สมุดภาพ <span class="italic font-semibold">impressive</span> ทั้ง 5 บท</span></h2>
+        <p class="text-base sm:text-lg text-black mt-2 font-light"><span data-t="impressive.desc">บันทึกความรู้สึกและภาพวาดลายเส้นทั้ง 5 บทจากสตูดิโอ cryingg.home</span></p>
+      </div>
+
+      <!-- 5 Seamless Chapters (ใส่ชื่อไฟล์ .png ได้ใน SITE_IMAGES.impressivePng หรือ src="" ด้านล่าง) -->
+      <div class="space-y-4 sm:space-y-6">
+        
+        <!-- บทที่ 1 -->
+        <div class="diary-entry w-full grid grid-cols-1 md:grid-cols-12 gap-0 items-center group bg-white p-1 sm:p-3">
+          <div class="md:col-span-6 w-full h-48 sm:h-56 md:h-[250px] bg-transparent border-0 shadow-none relative flex items-center justify-center">
+            <!-- ใส่ชื่อไฟล์ภาพ .png บทที่ 1 ใน src="" หรือใน SITE_IMAGES.impressivePng[0] -->
+            <img id="impressiveImg0" src="(Logo) Cryying.home (6).png" alt="Part 01" class="hidden w-full h-full object-contain md:object-right z-10 group-hover:scale-105 transition duration-500" />
+            <div id="impressiveSvg0" class="w-full h-full p-1 flex items-center justify-center md:justify-end group-hover:scale-105 transition duration-500">
+              <svg viewBox="0 0 260 120" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M35 80 C65 55, 95 30, 125 18 C132 15, 138 19, 145 25 L164 40 L164 24 C164 19, 182 19, 182 25 L183 56 C195 66, 208 75, 216 80 C220 84, 215 88, 206 88 C166 87, 82 89, 40 88 C31 88, 30 84, 35 80 Z" fill="#FFFFFF" stroke="#543A28" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <ellipse cx="116" cy="54" rx="6" ry="8" fill="#F5F1EB" stroke="#543A28" stroke-width="2"/>
+                <circle cx="115" cy="56" r="2.8" fill="#543A28"/>
+                <ellipse cx="142" cy="54" rx="6" ry="8" fill="#F5F1EB" stroke="#543A28" stroke-width="2"/>
+                <circle cx="141" cy="56" r="2.8" fill="#543A28"/>
+                <path d="M123 72 Q129 66 135 72" stroke="#543A28" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M148 66 C152 72, 153 77, 148 78 C144 78, 145 72, 148 66 Z" fill="#B8D0E8" stroke="#543A28" stroke-width="1.3"/>
+                <text x="130" y="108" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-style="italic" font-size="15" fill="#000000">soft mornings & warm coffee</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="md:col-span-6 space-y-2 text-center md:text-left px-2 sm:px-4">
+            <div class="flex items-baseline justify-center md:justify-start gap-2">
+              <span class="text-base sm:text-lg font-medium text-neutral-400">Part.</span>
+              <span class="font-sans font-extrabold text-5xl sm:text-6xl text-neutral-900 tracking-tight leading-none">01</span>
+              <span class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-black pl-2">Hello, CRYINGG.HOME</span>
+            </div>
+            <p class="text-sm sm:text-base text-neutral-600 leading-relaxed font-light"><span data-t="impressive.ch1">สวัสดีเพื่อน ๆ ทุกคน ขอบคุณที่แวะเข้ามาชมผลงานของเรานะคะ <span class="text-black font-medium">ร้านของเราชื่อว่า cryingg.home อ่านว่า “ครายอิ้ง ดอท โฮม”</span> ชื่อนี้มาจากตัวเราเองที่มักจะร้องไห้กับเรื่องต่าง ๆ เวลาที่อยู่บ้าน เพราะรู้สึกว่าตัวเองยังไม่เก่งพอ และทำอะไรได้ไม่ดีสักอย่าง</span></p>
+          </div>
+        </div>
+
+        <!-- บทที่ 2 -->
+        <div class="diary-entry w-full grid grid-cols-1 md:grid-cols-12 gap-0 items-center group bg-white p-1 sm:p-3">
+          <div class="md:col-span-6 order-2 md:order-1 space-y-2 text-center md:text-right px-2 sm:px-4">
+            <div>
+              <p class="text-xs sm:text-[13px] font-bold uppercase tracking-[0.18em] text-neutral-400">CHAPTER 02 • YOU SHOULD ALWAYS</p>
+              <h3 class="font-sans font-extrabold text-3xl sm:text-5xl text-neutral-900 tracking-tight">BE BRAVE</h3>
+            </div>
+            <p class="text-sm sm:text-base text-neutral-600 leading-relaxed font-light"><span data-t="impressive.ch2">ทุกโมเมนต์เล็กๆ ของวันธรรมดาและวันที่อ่อนไหว ให้กลายเป็นพลังใจที่หยิบขึ้นมาดูเมื่อไหร่ก็ยิ้มได้เสมอ</span></p>
+            <div class="pt-1">
+              <span class="font-serif italic text-xl sm:text-2xl text-neutral-500">2026 • cryingg studio</span>
+            </div>
+          </div>
+
+          <div class="md:col-span-6 order-1 md:order-2 w-full h-48 sm:h-56 md:h-[250px] bg-transparent border-0 shadow-none relative flex items-center justify-center">
+            <!-- ใส่ชื่อไฟล์ภาพ .png บทที่ 2 ใน src="" หรือใน SITE_IMAGES.impressivePng[1] -->
+            <img id="impressiveImg1" src="บทที่2.png" alt="Be Brave" class="hidden w-full h-full object-contain md:object-left z-10 group-hover:scale-105 transition duration-500" />
+            <div id="impressiveSvg1" class="w-full h-full p-1 flex items-center justify-center md:justify-start group-hover:scale-105 transition duration-500">
+              <svg viewBox="0 0 140 160" class="h-full w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M25 78 C25 45, 115 45, 115 78 Z" fill="#B8D0E8" stroke="#543A28" stroke-width="2"/>
+                <path d="M70 48 L70 120 C70 128, 60 128, 60 121" stroke="#543A28" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M40 24 C42 28, 43 32, 40 33 C37 33, 38 28, 40 24 Z" fill="#B8D0E8" stroke="#543A28" stroke-width="1.2"/>
+                <path d="M98 20 C100 24, 101 28, 98 29 C95 29, 96 24, 98 20 Z" fill="#B8D0E8" stroke="#543A28" stroke-width="1.2"/>
+                <circle cx="96" cy="116" r="8" fill="#F6F3D4" stroke="#543A28" stroke-width="1.5"/>
+                <path d="M96 124 L96 142 M96 133 L103 129" stroke="#543A28" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- บทที่ 3 -->
+        <div class="diary-entry w-full grid grid-cols-1 md:grid-cols-12 gap-0 items-center group bg-white p-1 sm:p-3">
+          <div class="md:col-span-6 w-full h-48 sm:h-56 md:h-[250px] bg-transparent border-0 shadow-none relative flex items-center justify-center">
+            <!-- ใส่ชื่อไฟล์ภาพ .png บทที่ 3 ใน src="" หรือใน SITE_IMAGES.impressivePng[2] -->
+            <img id="impressiveImg2" src="บทที่3.PNG" alt="Impressive" class="hidden w-full h-full object-contain md:object-right z-10 group-hover:scale-105 transition duration-500" />
+            <div id="impressiveSvg2" class="w-full h-full p-1 flex items-center justify-center md:justify-end group-hover:scale-105 transition duration-500">
+              <svg viewBox="0 0 140 160" class="h-full w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="26" y="24" width="88" height="112" rx="10" fill="#FFFFFF" stroke="#543A28" stroke-width="2"/>
+                <path d="M70 62 C56 44, 34 42, 32 56 C30 70, 54 68, 70 62 Z" fill="#EBD9D8" stroke="#543A28" stroke-width="1.8"/>
+                <path d="M70 62 C84 44, 106 42, 108 56 C110 70, 86 68, 70 62 Z" fill="#EBD9D8" stroke="#543A28" stroke-width="1.8"/>
+                <path d="M70 62 L54 92 M70 62 L86 92" stroke="#543A28" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="70" cy="62" r="4" fill="#543A28"/>
+                <text x="70" y="116" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-style="italic" font-size="15" fill="#000000">dear diary</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="md:col-span-6 space-y-2 text-center md:text-left px-2 sm:px-4">
+            <span class="text-xs sm:text-[13px] font-bold uppercase tracking-[0.18em] text-neutral-400">CHAPTER 03</span>
+            <h3 class="font-serif italic text-4xl sm:text-5xl text-neutral-900">impressive</h3>
+            <p class="text-sm sm:text-base text-neutral-600 leading-relaxed font-light"><span data-t="impressive.ch3">รวมเซ็ตภาพวาดโทนอุ่น ภาพวาดคาแรคเตอร์ สติกเกอร์และสร้อยลูกปัด (จี้ดินปั้น) ทำมือจาก <span class="text-black font-medium">cryingg.home</span> ที่ซ่อนความน่ารักไว้ในทุกรายละเอียด</span></p>
+          </div>
+        </div>
+
+        <!-- บทที่ 4 -->
+        <div class="diary-entry w-full grid grid-cols-1 md:grid-cols-12 gap-0 items-center group bg-white p-1 sm:p-3">
+          <div class="md:col-span-6 order-2 md:order-1 space-y-2 text-center md:text-right px-2 sm:px-4">
+            <div class="flex items-baseline justify-center md:justify-end gap-2">
+              <span class="font-serif italic text-3xl sm:text-4xl font-bold text-neutral-900">04</span>
+              <span class="font-serif text-3xl sm:text-4xl text-neutral-800">Daily Moods</span>
+            </div>
+            <p class="text-sm sm:text-base text-neutral-600 leading-relaxed font-light"><span data-t="impressive.ch4">บันทึกเฉดสีของอารมณ์ในแต่ละช่วงเวลาของวัน ตั้งแต่เช้าที่สดใส บ่ายที่ล่องลอย ไปจนถึงค่ำคืนที่เงียบสงบ</span></p>
+          </div>
+
+          <div class="md:col-span-6 order-1 md:order-2 w-full h-48 sm:h-56 md:h-[250px] bg-transparent border-0 shadow-none relative flex items-center justify-center">
+            <!-- ใส่ชื่อไฟล์ภาพ .png บทที่ 4 ใน src="" หรือใน SITE_IMAGES.impressivePng[3] -->
+            <img id="impressiveImg3" src="" alt="Daily Moods" class="hidden w-full h-full object-contain md:object-left z-10 group-hover:scale-105 transition duration-500" />
+            <div id="impressiveSvg3" class="w-full h-full p-1 flex items-center justify-center md:justify-start group-hover:scale-105 transition duration-500">
+              <svg viewBox="0 0 260 110" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="52" cy="50" r="16" fill="#F6F3D4" stroke="#543A28" stroke-width="1.8"/>
+                <path d="M52 24V29M52 71V76M26 50H31M73 50H78" stroke="#543A28" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M108 62 C108 50, 124 46, 130 53 C136 46, 152 50, 152 62 Z" fill="#FFFFFF" stroke="#543A28" stroke-width="1.8"/>
+                <path d="M206 34 C194 38, 192 58, 206 66 C198 62, 198 42, 206 34 Z" fill="#B8D0E8" stroke="#543A28" stroke-width="1.8"/>
+                <text x="52" y="94" text-anchor="middle" font-size="11" fill="#000000">morning</text>
+                <text x="130" y="94" text-anchor="middle" font-size="11" fill="#000000">afternoon</text>
+                <text x="204" y="94" text-anchor="middle" font-size="11" fill="#000000">midnight</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- บทที่ 5 -->
+        <div class="diary-entry w-full flex flex-col items-center text-center space-y-1 group bg-white p-1 sm:p-3">
+          <div class="w-full h-52 sm:h-64 md:h-[290px] bg-transparent border-0 shadow-none relative flex items-center justify-center">
+            <!-- ใส่ชื่อไฟล์ภาพ .png บทที่ 5 ใน src="" หรือใน SITE_IMAGES.impressivePng[4] -->
+            <img id="impressiveImg4" src="บทที่5.png" alt="Ambitious" class="hidden w-full h-full object-contain z-10 group-hover:scale-105 transition duration-500" />
+            <div id="impressiveSvg4" class="w-full h-full p-1 sm:p-2 flex items-center justify-center group-hover:scale-105 transition duration-500">
+              <svg viewBox="0 0 380 180" class="w-full h-full max-w-xl" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="30" y1="152" x2="350" y2="152" stroke="#543A28" stroke-width="2" stroke-linecap="round"/>
+                <rect x="75" y="42" width="110" height="84" rx="10" fill="#FFFFFF" stroke="#543A28" stroke-width="2.2"/>
+                <rect x="83" y="50" width="94" height="68" rx="6" fill="#D3E3F3"/>
+                <text x="130" y="88" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-style="italic" font-size="17" fill="#000000">cryingg.home</text>
+                <path d="M118 126 L110 152 M142 126 L150 152" stroke="#543A28" stroke-width="2"/>
+                <rect x="208" y="68" width="44" height="78" rx="9" fill="#FFFFFF" stroke="#543A28" stroke-width="2"/>
+                <circle cx="230" cy="106" r="10" fill="#EBD9D8" stroke="#543A28" stroke-width="1.4"/>
+                <path d="M276 112 H306 L302 152 H280 Z" fill="#DEC8B0" stroke="#543A28" stroke-width="1.8"/>
+                <path d="M294 112 L302 92" stroke="#543A28" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M55 40 L57 46 L63 48 L57 50 L55 56 L53 50 L47 48 L53 46 Z" fill="#543A28"/>
+                <path d="M325 46 L327 52 L333 54 L327 56 L325 62 L323 56 L317 54 L323 52 Z" fill="#543A28"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="space-y-2 max-w-2xl mx-auto px-2">
+            <p class="text-xs sm:text-[13px] font-bold tracking-[0.2em] text-black uppercase">CHAPTER 05 • CRYINGG.HOME ARCHIVE</p>
+            <h3 class="font-sans font-extrabold text-3xl sm:text-5xl text-neutral-900 tracking-wide">AMBITIOUS</h3>
+            <p class="text-sm sm:text-base text-neutral-600 leading-relaxed font-light"><span data-t="impressive.ch5">เรื่องราวและแรงบันดาลใจเบื้องหลังคอลเลกชันภาพวาด วอลเปเปอร์ และงานแฮนด์เมดของร้าน ถ่ายทอดผ่านลายเส้นดินสอและโทนสีอบอุ่นสบายตา</span></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. กล่องโดเนทค่าขนม
+       ===================================================================== -->
+  <section id="donate" class="bg-blue-stripes py-8 sm:py-10 px-4 sm:px-8">
+    <div class="max-w-3xl mx-auto">
+      <div class="bg-white/95 backdrop-blur-sm rounded-2xl sm:rounded-full shadow-md border border-espresso/15 px-5 py-4 sm:px-7 sm:py-3.5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        
+        <!-- Left: Small Compact QR Box -->
+        <div class="w-16 h-16 sm:w-[70px] sm:h-[70px] shrink-0 bg-cream/90 border border-dashed border-espresso/25 rounded-xl p-1 flex items-center justify-center overflow-hidden relative">
+          <img id="donateQrImg" src="" alt="PromptPay QR Code" class="hidden w-full h-full object-contain z-10 rounded-lg" />
+          <div id="donateQrPlaceholder" class="w-full h-full flex flex-col items-center justify-center text-center bg-white rounded-lg">
+            <span class="text-[7px] font-bold tracking-widest text-[#1A3C6E] uppercase leading-none mb-0.5">THAI QR</span>
+            <svg viewBox="0 0 100 100" class="w-11 h-11 text-black" fill="currentColor">
+              <rect x="10" y="10" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+              <rect x="17" y="17" width="12" height="12"/>
+              <rect x="64" y="10" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+              <rect x="71" y="17" width="12" height="12"/>
+              <rect x="10" y="64" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+              <rect x="17" y="71" width="12" height="12"/>
+              <rect x="44" y="44" width="12" height="12" rx="2" fill="#B8D0E8"/>
+              <rect x="46" y="16" width="8" height="8"/><rect x="66" y="48" width="8" height="8"/>
+              <rect x="46" y="68" width="8" height="8"/><rect x="76" y="76" width="10" height="10"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Center: Title & Short Horizontal Note -->
+        <div class="flex-1 min-w-0 text-center sm:text-left">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <h2 class="font-serif text-xl sm:text-2xl text-black font-medium leading-tight"><span data-t="donate.title">กล่องโดเนท <span class="italic font-semibold">ค่าขนม</span> ให้นักวาด</span></h2>
+            <span id="donateAccountName" class="text-[12px] px-2.5 py-0.5 rounded-full bg-butter border border-espresso/10 text-black font-medium">
+              cryingg.home studio
+            </span>
+          </div>
+          <p id="donateMessageText" class="text-[11px] text-black font-light mt-1 truncate sm:whitespace-normal">
+            วอลเปเปอร์ทุกชิ้นแจกฟรี 100% หากชอบผลงาน สามารถสแกน QR 
+            หรือคัดลอกเลขเพื่อเลี้ยงขนมสตูดิโอได้นะคะ
+          </p>
+        </div>
+
+        <!-- Right: Compact PromptPay Number & Copy Button -->
+        <div class="bg-cream/90 border border-espresso/15 rounded-full pl-3.5 pr-1.5 py-1.5 flex items-center gap-2.5 shrink-0">
+          <div class="text-left leading-tight">
+            <span id="donateAccountType" class="text-[9px] uppercase tracking-wider text-black font-semibold block">
+              PROMPTPAY
+            </span>
+            <span id="donateAccountNumber" class="font-mono text-sm sm:text-base font-bold text-black tracking-wide">
+              089-123-4567
+            </span>
+          </div>
+          <button id="copyDonateBtn" onclick="copyDonateNumber()" class="px-3 py-1.5 rounded-full bg-espresso hover:bg-espressoDark text-cream text-[13px] font-medium transition">
+            คัดลอกเลข
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       9. FOOTER (+ ปุ่มโซเชียลเล็กๆ สำหรับ Instagram และ Shopee)
+       ===================================================================== -->
+  <footer class="bg-white border-t border-black/10 py-12 px-4 sm:px-8 text-center">
+    <div class="max-w-4xl mx-auto space-y-4">
+      <div>
+        <a href="#home" class="font-serif italic font-semibold text-3xl text-black inline-block">
+          cryingg.<span class="not-italic font-normal">home</span>
+        </a>
+        <p class="text-sm text-black/65 max-w-md mx-auto leading-relaxed mt-2"><span data-t="footer.about">สตูดิโอทำวอลเปเปอร์แจกฟรีสำหรับ iPhone, Android และ iPad ออกแบบด้วยความตั้งใจเพื่อให้ทุกครั้งที่เปิดหน้าจอของคุณเต็มไปด้วยความสบายใจ</span></p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 text-[13px] uppercase tracking-widest text-black/70">
+        <a href="#home" class="hover:text-black">Home</a>
+        <a href="#collections" class="hover:text-black">Freebies</a>
+        <a href="#vibe-check" class="hover:text-black">Style Quiz</a>
+        <a href="#studio" class="hover:text-black">Wallpaper Maker</a>
+        <a href="#shop" class="hover:text-black">Studio Shop</a>
+        <a href="#impressive" class="hover:text-black">Impressive</a>
+        <a href="#donate" class="hover:text-black">Donate</a>
+      </div>
+
+      <!-- Small Social Buttons (Instagram & Shopee) -->
+      <div class="flex items-center justify-center gap-2.5 pt-1">
+        <a id="footerIgLink" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram cryingg.home" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-black/15 bg-neutral-50 hover:bg-black hover:text-white hover:border-black text-black/80 text-[13px] font-medium transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+          <span>Instagram</span>
+        </a>
+        <a id="footerShopeeLink" href="https://shopee.co.th" target="_blank" rel="noopener noreferrer" aria-label="Shopee cryingg.home" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-black/15 bg-neutral-50 hover:bg-[#EE4D2D] hover:text-white hover:border-[#EE4D2D] text-black/80 text-[13px] font-medium transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h12l1 13H5L6 7z"/>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span>Shopee</span>
+        </a>
+      </div>
+
+      <p class="text-[13px] text-black/45 pt-1">
+        © 2026 cryingg.home — Free for Personal Use on iPhone, Android & iPad.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       CONFIGURATION & INTERACTIVE SCRIPTS
+       ===================================================================== -->
+  <script>
+    // =========================================================================
+    // [ตั้งค่าระบบของร้าน CRYINGG.HOME ตรงนี้]
+    // วิธีเปลี่ยนภาพ .png: ใส่ชื่อไฟล์ (เช่น 'images/shop-01.png') หรือ URL รูปภาพในช่อง ''
+    // แก้ข้อความทั่วไปได้ตรง HTML; ข้อความที่สร้างอัตโนมัติให้แก้ในชุดข้อมูล JavaScript ด้านล่าง
+    // =========================================================================
+    // =========================================================================
+    // [ตั้งค่าขนาดตัวอักษรเว็บไซต์]
+    // scale: 1.00 = ขนาดปกติ | 1.10 = ใหญ่ขึ้น 10% | 0.90 = เล็กลง 10%
+    // wallpaperQuoteScale: ปรับขนาดข้อความที่ใส่ลงบนภาพวอลเปเปอร์ใน Studio แยกต่างหาก
+    // =========================================================================
+    const SITE_TEXT_SETTINGS = {
+      scale: 1.00,
+      wallpaperQuoteScale: 1.00
+    };
+
+    // =========================================================================
+    // [แก้ข้อความ/จัดลำดับคำได้ที่นี่] — ข้อความทุกส่วนที่มี data-t="..." ใน HTML จะดึงค่าจากชุดนี้
+    // แก้ข้อความตรงค่า "..." ได้เลย (ใส่ <br />, <span class="italic font-semibold">คำเน้น</span> ได้)
+    // เมนูด้านบนเรียงลำดับ/เปลี่ยนชื่อ/เพิ่ม-ลบได้ที่ NAV_LINKS (ใช้ทั้งเดสก์ท็อปและมือถือ)
+    // =========================================================================
+    const NAV_LINKS = [
+      { href: '#home',        label: 'หน้าแรก' },
+      { href: '#collections', label: 'คอลเลกชันฟรี' },
+      { href: '#vibe-check',  label: 'เช็กสไตล์' },
+      { href: '#studio',      label: 'ทำวอลเปเปอร์', active: true },
+      { href: '#shop',        label: 'Studio Shop' },
+      { href: '#impressive',  label: 'สมุดภาพ' },
+      { href: '#donate',      label: 'โดเนทค่าขนม' }
+    ];
+    const SITE_CONTENT = {
+  "hero.eyebrow": "FREE DIGITAL STATIONERY & WALLPAPER STUDIO",
+  "hero.title": "สร้างวอลเปเปอร์คู่ใจ<br class=\"hidden sm:inline\" /> สำหรับ <span class=\"italic font-semibold\">iPhone, Android</span><br class=\"hidden sm:inline\" /> และ <span class=\"italic font-semibold\">iPad</span> ของคุณฟรี",
+  "hero.desc": "พื้นที่เล็กๆ ของคนรักความละมุน ออกแบบวอลเปเปอร์สไตล์มินิมอล วินเทจ และ Coquette ด้วยตัวคุณเอง หรือเลือกโหลดคอลเลกชันแจกฟรีจากร้าน <span class=\"font-medium text-black\">cryingg.home</span> ได้ทันที",
+  "hero.btnStudio": "เริ่มทำวอลเปเปอร์ฟรี",
+  "hero.btnCollections": "ดูคอลเลกชันแจกฟรี",
+  "collections.eyebrow": "MONTHLY FREEBIES • CRYINGG.HOME",
+  "collections.title": "คอลเลกชัน <span class=\"italic font-semibold\">แจกฟรี</span> ประจำเดือน",
+  "collections.desc": "จัดวางคู่กันขนาดเต็มตาสำหรับทั้งหน้าจอ iPad และมือถือ (iPhone / Android) กดดาวน์โหลดภาพคมชัดระดับ HD ฟรีหรือนำไปแต่งเพิ่มได้ทันที",
+  "quiz.eyebrow": "FIND YOUR SCREEN AESTHETIC • INTERACTIVE QUIZ",
+  "quiz.title": "เช็กซิว่าคุณเป็น <span class=\"italic font-semibold text-babyBlue\">สายแต่งจอ</span> แบบไหน...",
+  "quiz.desc": "ตอบคำถามสั้นๆ 4 ข้อ เพื่อค้นหาสไตล์วอลเปเปอร์และโทนสีที่เข้ากับตัวคุณที่สุด",
+  "studio.eyebrow": "INTERACTIVE WALLPAPER MAKER",
+  "studio.title": "สตูดิโอทำวอลเปเปอร์ <span class=\"italic font-semibold\">cryingg.home</span>",
+  "studio.desc": "เลือกรุ่นมือถือหรือ iPad ปรับสีพื้นหลัง ลากวางสติกเกอร์ ปฏิทินแพลนเนอร์ทั้งเดือนแบบโปร่งใส และข้อความ แล้วกดดาวน์โหลดฟรีได้เลย",
+  "stickers.title": "2. เพิ่มสติกเกอร์ของตกแต่ง (คลิกเพื่อเพิ่มลงภาพ)",
+  "stickers.hint": "ลากย้าย / ขยาย / กด × ลบได้",
+  "shop.eyebrow": "CRYINGG.HOME STUDIO SHOP • HANDMADE & STATIONERY",
+  "shop.title": "Studio Shop <span class=\"italic font-semibold\">ของน่ารักประจำร้าน</span>",
+  "shop.desc": "รวมสติกเกอร์แฮนด์เมด สร้อยคอ และสร้อยข้อมือดีไซน์ละมุน คลิกที่ภาพหรือการ์ดสินค้าเพื่อไปยังหน้า Shopee ของร้านได้ทันที",
+  "impressive.eyebrow": "IMPRESSIVE VISUAL DIARY • 5 CHAPTERS",
+  "impressive.title": "สมุดภาพ <span class=\"italic font-semibold\">impressive</span> ทั้ง 5 บท",
+  "impressive.desc": "บันทึกความรู้สึกและภาพวาดลายเส้นทั้ง 5 บทจากสตูดิโอ cryingg.home",
+  "impressive.ch1": "สวัสดีเพื่อน ๆ ทุกคน ขอบคุณที่แวะเข้ามาชมผลงานของเรานะคะ <span class=\"text-black font-medium\">ร้านของเราชื่อว่า cryingg.home อ่านว่า “ครายอิ้ง ดอท โฮม”</span> ชื่อนี้มาจากตัวเราเองที่มักจะร้องไห้กับเรื่องต่าง ๆ เวลาที่อยู่บ้าน เพราะรู้สึกว่าตัวเองยังไม่เก่งพอ และทำอะไรได้ไม่ดีสักอย่าง",
+  "impressive.ch2": "ทุกโมเมนต์เล็กๆ ของวันธรรมดาและวันที่อ่อนไหว ให้กลายเป็นพลังใจที่หยิบขึ้นมาดูเมื่อไหร่ก็ยิ้มได้เสมอ",
+  "impressive.ch3": "รวมเซ็ตภาพวาดโทนอุ่น ภาพวาดคาแรคเตอร์ สติกเกอร์และสร้อยลูกปัด (จี้ดินปั้น) ทำมือจาก <span class=\"text-black font-medium\">cryingg.home</span> ที่ซ่อนความน่ารักไว้ในทุกรายละเอียด",
+  "impressive.ch4": "บันทึกเฉดสีของอารมณ์ในแต่ละช่วงเวลาของวัน ตั้งแต่เช้าที่สดใส บ่ายที่ล่องลอย ไปจนถึงค่ำคืนที่เงียบสงบ",
+  "impressive.ch5": "เรื่องราวและแรงบันดาลใจเบื้องหลังคอลเลกชันภาพวาด วอลเปเปอร์ และงานแฮนด์เมดของร้าน ถ่ายทอดผ่านลายเส้นดินสอและโทนสีอบอุ่นสบายตา",
+  "donate.title": "กล่องโดเนท <span class=\"italic font-semibold\">ค่าขนม</span> ให้นักวาด",
+  "footer.about": "สตูดิโอทำวอลเปเปอร์แจกฟรีสำหรับ iPhone, Android และ iPad ออกแบบด้วยความตั้งใจเพื่อให้ทุกครั้งที่เปิดหน้าจอของคุณเต็มไปด้วยความสบายใจ",
+  "stickers.seasonTitle": "✦ ซีซันนี้ · Winter Dreamland (ธ.ค. 2026)",
+  "stickers.seasonDesc": "ทุกเทศกาล ทุกซีซัน มีสติกเกอร์ชุดใหม่รอคุณอยู่ — ธีมจะผลัดเปลี่ยนไปตามฤดูกาล เหมือนหน้าสมุดไดอารี่เล่มใหม่ที่รอให้คุณมาแต่งแต้ม",
+  "layers.title": "ลำดับชั้น (บนสุด → ล่างสุด) · แตะเพื่อเลือก"
+};
+
+    let previewScale = 1;
+    function applyContent() {
+      document.querySelectorAll('[data-t]').forEach(el => {
+        const v = SITE_CONTENT[el.dataset.t];
+        if (v != null) el.innerHTML = v;
+      });
+      const html = NAV_LINKS.map(l => `<a href="${l.href}" class="hover:text-black transition${l.active ? ' font-semibold underline underline-offset-4 decoration-black/40' : ''}">${l.label}</a>`).join('');
+      ['mainNav', 'mobileNav'].forEach(id => { const n = document.getElementById(id); if (n) n.innerHTML = html; });
+    }
+
+    // ย่อพรีวิวมือถืออัตโนมัติให้เห็นเครื่องครบทั้งเครื่องบนจอเล็ก/iPad
+    function fitPreview() {
+      const b = document.getElementById('deviceBezel'), st = document.getElementById('deviceStage');
+      if (!b || !st) return;
+      b.style.transform = 'none';
+      const phone = window.innerWidth < 768;
+      const byH = (window.innerHeight * (phone ? 0.46 : 0.7)) / b.offsetHeight;
+      const byW = (st.clientWidth - 14) / b.offsetWidth;
+      previewScale = Math.max(0.3, Math.min(1, byH, byW));
+      b.style.transformOrigin = 'top center';
+      b.style.transform = `scale(${previewScale})`;
+      st.style.height = Math.round(b.offsetHeight * previewScale + (phone ? 12 : 28)) + 'px';
+      st.style.paddingTop = phone ? '6px' : '14px';
+    }
+    function setPhoneTab(t) {
+      const r = document.getElementById('studioRight');
+      if (r) r.dataset.tab = t;
+    }
+    window.addEventListener('resize', () => { fitPreview(); renderCanvas(); });
+
+    const SITE_IMAGES = {
+      // 1. โลโก้แถบเมนูด้านบนสุด
+      brandLogoPng: '',
+
+      // 2. ภาพหน้าปก (Hero Section) สำหรับ iPad และมือถือ
+      heroIpadPng: '',   // เช่น 'images/hero-ipad.png'
+      heroPhonePng: '',  // เช่น 'images/hero-phone.png'
+
+      // 3. ภาพตัวอย่างวอลเปเปอร์แจกฟรีประจำเดือน
+      freebiePhonePng: '', // เช่น 'images/freebie-mobile.png'
+      freebieIpadPng: '',  // เช่น 'images/freebie-ipad.png'
+
+      // 4. ภาพสินค้า Studio Shop ทั้ง 6 ชิ้น (สัดส่วน IG 1:1 ใส่ไฟล์ .png ได้ตรงนี้)
+      shopProductsPng: [
+        '1.png', // สินค้าชิ้นที่ 1 (ชิ้นแรกสุด — มีป้าย NEW) เช่น 'images/shop-01.png'
+        '2.png', // สินค้าชิ้นที่ 2 เช่น 'images/shop-02.png'
+        '3.png', // สินค้าชิ้นที่ 3 เช่น 'images/shop-03.png'
+        '4.png', // สินค้าชิ้นที่ 4 เช่น 'images/shop-04.png'
+        '5.png', // สินค้าชิ้นที่ 5 เช่น 'images/shop-05.png'
+        '6.png', // สินค้าชิ้นที่ 6 เช่น 'images/shop-06.png'
+      ],
+
+      // 5. ภาพประกอบสมุดภาพ impressive ทั้ง 5 บท (ใส่ไฟล์ .png ได้ตรงนี้ ภาพไร้กรอบกลืนกับพื้นหลัง)
+      impressivePng: [
+        '', // บทที่ 01 เช่น 'images/impressive-01.png'
+        '', // บทที่ 02 เช่น 'images/impressive-02.png'
+        '', // บทที่ 03 เช่น 'images/impressive-03.png'
+        '', // บทที่ 04 เช่น 'images/impressive-04.png'
+        '', // บทที่ 05 เช่น 'images/impressive-05.png'
+      ]
+    };
+
+
+    // ข้อความหน้าเว็บแก้ไขได้โดยตรงจากข้อความ HTML ในแต่ละ section
+
+    // -------------------------------------------------------------------------
+    // 1.1 ตั้งค่าสติกเกอร์ของตกแต่ง (.png ลายเส้นของร้าน)
+    // -------------------------------------------------------------------------
+    const CUSTOM_STICKERS = [
+      { id: 'bow',      label: 'Ribbon Bow',    png: 'emoji/1.png' },
+      { id: 'stamp',    label: 'CH 26 Stamp',   png: 'emoji/2.png' },
+      { id: 'wax',      label: 'Wax Seal',      png: 'emoji/3.png' },
+      { id: 'note',     label: 'Memo Card',     png: 'emoji/4.png' },
+      { id: 'tear',     label: 'cryingg drop',  png: 'emoji/5.png' },
+      { id: 'sparkle',  label: 'Sparkles',      png: 'emoji/6.png' },
+      { id: 'heart',    label: 'Brown Heart',   png: 'emoji/7.png' },
+      { id: 'coffee',   label: 'Iced Latte',    png: 'emoji/8.png' },
+      { id: 'cloud',    label: 'Soft Cloud',    png: 'emoji/9.png' },
+      { id: 'clip',     label: 'Binder Clip',   png: 'emoji/10.png' },
+      { id: 'polaroid', label: 'Polaroid',      png: 'emoji/11.png' },
+      // ---- แถวที่ 3 (สติกเกอร์ธีมซีซัน) — ใส่ไฟล์ .png ใน png: '' ได้เอง ถ้าเว้นว่างจะใช้ลายเส้นเริ่มต้น ----
+      { id: 'star',      label: 'Little Star',  png: '' },
+      { id: 'flower',    label: 'Flower',       png: '' },
+      { id: 'moon',      label: 'Crescent',     png: '' },
+      { id: 'butterfly', label: 'Butterfly',    png: '' },
+      { id: 'leaf',      label: 'Leaf',         png: '' },
+      { id: 'snow',      label: 'Snowflake',    png: '' },
+    ];
+
+    // 4. ตั้งค่ารายละเอียดสินค้า Studio Shop (สัดส่วนภาพ 1:1 เหมือน IG, ชิ้นแรกสุดมีป้าย NEW)
+    const INSTAGRAM_DEFAULT_URL = 'https://instagram.com';
+    const SHOPEE_DEFAULT_URL = 'https://shopee.co.th';
+    const STUDIO_SHOP_PRODUCTS = [
+      {
+        id: 'prod-1',
+        category: 'sticker',
+        categoryLabel: 'สติกเกอร์',
+        name: 'Cryingg House Diary Sticker Sheet Vol.01',
+        price: '฿59',
+        badge: 'NEW', // สินค้าใหม่ชิ้นแรกสุด 1 ชิ้น
+        description: 'สติกเกอร์ไดคัทเนื้อด้านกันน้ำ ลายน้องบ้านร้องไห้ โบว์ และแสตมป์สุดละมุน',
+        image: '', // หรือใส่ใน SITE_IMAGES.shopProductsPng[0]
+        shopeeUrl: 'https://shopee.co.th'
+      },
+      {
+        id: 'prod-2',
+        category: 'necklace',
+        categoryLabel: 'สร้อยคอ',
+        name: 'Baby Blue Tear & Pearl Beaded Necklace',
+        price: '฿189',
+        badge: '',
+        description: 'สร้อยคอลูกปัดมุกสลับหยดน้ำสีฟ้าพาสเทล จี้โบว์เงินแท้ แมตช์ง่ายทุกลุค',
+        image: '', // หรือใส่ใน SITE_IMAGES.shopProductsPng[1]
+        shopeeUrl: 'https://shopee.co.th'
+      },
+      {
+        id: 'prod-3',
+        category: 'bracelet',
+        categoryLabel: 'สร้อยข้อมือ',
+        name: 'Coquette Ribbon & Cream Charm Bracelet',
+        price: '฿159',
+        badge: '',
+        description: 'สร้อยข้อมือแฮนด์เมดโทนครีม-น้ำตาลเอสเปรสโซ ห้อยจี้หัวใจและโบว์จิ๋ว',
+        image: '', // หรือใส่ใน SITE_IMAGES.shopProductsPng[2]
+        shopeeUrl: 'https://shopee.co.th'
+      },
+      {
+        id: 'prod-4',
+        category: 'sticker',
+        categoryLabel: 'สติกเกอร์',
+        name: 'Pastel Stripe Planner & Memo Sticker Pack',
+        price: '฿69',
+        badge: '',
+        description: 'เซ็ตสติกเกอร์สำหรับตกแต่งสมุดแพลนเนอร์และเคส iPad โทนฟ้า-ครีม',
+        image: '', // หรือใส่ใน SITE_IMAGES.shopProductsPng[3]
+        shopeeUrl: 'https://shopee.co.th'
+      },
+      {
+        id: 'prod-5',
+        category: 'necklace',
+        categoryLabel: 'สร้อยคอ',
+        name: 'Espresso Heart & Cloud Choker Necklace',
+        price: '฿199',
+        badge: '',
+        description: 'สร้อยคอโทนน้ำตาลอุ่นประดับจี้ก้อนเมฆและหัวใจงานปั้นมือชิ้นต่อชิ้น',
+        image: '', // หรือใส่ใน SITE_IMAGES.shopProductsPng[4]
+        shopeeUrl: 'https://shopee.co.th'
+      },
+      {
+        id: 'prod-6',
+        category: 'bracelet',
+        categoryLabel: 'สร้อยข้อมือ',
+        name: 'Soft Morning Sky Bead Bracelet',
+        price: '฿149',
+        badge: '',
+        description: 'สร้อยข้อมือลูกปัดแก้วใสสีฟ้าอ่อนและมุกน้ำจืด ใส่คู่กับสายนาฬิกาน่ารักมาก',
+        image: '', // หรือใส่ใน SITE_IMAGES.shopProductsPng[5]
+        shopeeUrl: 'https://shopee.co.th'
+      }
+    ];
+
+    // 6. ตั้งค่าแบบทดสอบ FIND YOUR SCREEN AESTHETIC
+    const QUIZ_CONFIG = {
+      backgroundImage: '',
+    };
+
+    // 7. ตั้งค่าโซนโดเนทค่าขนม
+    const DONATE_CONFIG = {
+      qrImage: 'pp.jpg',
+      accountType: 'PROMPTPAY',
+      accountNumber: '421-099503-1',
+      accountName: 'cryingg.home studio',
+      message: 'วอลเปเปอร์ทุกชิ้นแจกฟรี 100% หากชอบผลงาน สามารถสแกน QR หรือสามารถ คัดลอกเลขเพื่อเลี้ยงขนมสตูดิโอได้นะคะ'
+    };
+
+    // =========================================================================
+    // DEVICE MODELS & WALLPAPER STUDIO DATA
+    // =========================================================================
+    const DEVICE_MODELS = {
+      iphone: [
+        { id: 'iphone-16pm', name: 'iPhone 16 Pro Max / 15 Pro Max', width: 1320, height: 2868, previewW: 230, previewH: 500, bezelW: '250px', notch: 'island' },
+        { id: 'iphone-16',   name: 'iPhone 16 / 15 / 14 Pro',       width: 1179, height: 2556, previewW: 230, previewH: 498, bezelW: '250px', notch: 'island' },
+        { id: 'iphone-14',   name: 'iPhone 14 / 13 / 13 Pro',       width: 1170, height: 2532, previewW: 230, previewH: 497, bezelW: '250px', notch: 'island' },
+        { id: 'iphone-se',   name: 'iPhone SE / 8 (16:9)',          width: 750,  height: 1334, previewW: 245, previewH: 436, bezelW: '265px', notch: 'none' }
+      ],
+      android: [
+        { id: 'android-s24u',  name: 'Samsung Galaxy S24 / S25 Ultra', width: 1440, height: 3120, previewW: 230, previewH: 498, bezelW: '248px', notch: 'punch' },
+        { id: 'android-s24',   name: 'Samsung Galaxy S24 / A55',       width: 1080, height: 2340, previewW: 230, previewH: 498, bezelW: '248px', notch: 'punch' },
+        { id: 'android-pixel', name: 'Google Pixel 9 Pro',             width: 1280, height: 2856, previewW: 226, previewH: 504, bezelW: '244px', notch: 'punch' },
+        { id: 'android-std',   name: 'Android 20:9 (Xiaomi / Oppo / Vivo)', width: 1080, height: 2400, previewW: 226, previewH: 502, bezelW: '244px', notch: 'punch' }
+      ],
+      ipad: [
+        { id: 'ipad-pro13', name: 'iPad Pro 13" / 12.9"', width: 2064, height: 2752, previewW: 290, previewH: 387, bezelW: '310px', notch: 'none' },
+        { id: 'ipad-air11', name: 'iPad Air / Pro 11"',   width: 1668, height: 2388, previewW: 275, previewH: 394, bezelW: '295px', notch: 'none' },
+        { id: 'ipad-mini',  name: 'iPad Mini (Gen 6 / 7)',width: 1488, height: 2266, previewW: 262, previewH: 399, bezelW: '282px', notch: 'none' }
+      ]
+    };
+
+    const PLANNER_MONTHS = [
+      { label: 'DEC 2026', startDay: 2, days: 31, highlight: 11 },
+      { label: 'JAN 2027', startDay: 5, days: 31, highlight: 1 },
+      { label: 'FEB 2027', startDay: 1, days: 28, highlight: 14 },
+      { label: 'MAR 2027', startDay: 1, days: 31, highlight: 20 }
+    ];
+
+    const canvas = document.getElementById('wallpaperCanvas');
+    const ctx = canvas.getContext('2d');
+    const loadedStickerImages = {};
+
+    const state = {
+      category: 'iphone',
+      modelId: 'iphone-16pm',
+      bgColor: '#F5F1EB',
+      pattern: 'solid',
+      bgImage: null,
+      items: [],
+      selectedId: null,
+      isDragging: false,
+      dragOffsetX: 0,
+      dragOffsetY: 0
+    };
+
+    let currentShopCategory = 'all';
+    let quizFinished = false;
+    let lastQuizBestType = 'coquette';
+
+    // =========================================================================
+    // INITIALIZATION
+    // ข้อความในหน้าเว็บแก้ได้ตรง HTML ส่วนข้อความที่สร้างด้วย JavaScript
+    // ให้แก้ในชุดข้อมูลที่มีคอมเมนต์กำกับ เช่น STUDIO_SHOP_PRODUCTS / QUIZ_QUESTIONS
+    // =========================================================================
+    function init() {
+      applyContent();
+      applyTextSettings();
+      applyConfiguredImages();
+      preloadCustomStickers();
+      renderStickerButtons();
+      renderStudioShop('all');
+      initQuiz();
+      initDonateSection();
+      selectCategory('iphone');
+      applyPreset('coquette');
+    }
+
+    function applyTextSettings() {
+      // ปรับขนาดตัวอักษรทั้งเว็บไซต์ที่ SITE_TEXT_SETTINGS.scale ด้านบน
+      document.documentElement.style.setProperty('--site-font-scale', SITE_TEXT_SETTINGS.scale);
+    }
+
+    function bindCustomImage(imgId, fallbackId, configValue) {
+      const img = document.getElementById(imgId);
+      const fallback = fallbackId ? document.getElementById(fallbackId) : null;
+      if (!img) return;
+      if (configValue) {
+        img.src = configValue;
+      }
+      if (img.getAttribute('src')) {
+        img.classList.remove('hidden');
+        if (fallback) fallback.classList.add('hidden');
+      }
+    }
+
+    function applyConfiguredImages() {
+      bindCustomImage('navLogoImg', 'navLogoSvg', SITE_IMAGES.brandLogoPng);
+      bindCustomImage('heroIpadImg', 'heroIpadDefault', SITE_IMAGES.heroIpadPng);
+      bindCustomImage('heroPhoneImg', 'heroPhoneDefault', SITE_IMAGES.heroPhonePng);
+      bindCustomImage('freebiePhoneImg', 'freebiePhoneArt', SITE_IMAGES.freebiePhonePng);
+      bindCustomImage('freebieIpadImg', 'freebieIpadArt', SITE_IMAGES.freebieIpadPng);
+
+      // เชื่อมภาพ .png เข้ากับสินค้าแต่ละชิ้นใน Studio Shop
+      if (Array.isArray(SITE_IMAGES.shopProductsPng)) {
+        SITE_IMAGES.shopProductsPng.forEach((pngSrc, idx) => {
+          if (pngSrc && STUDIO_SHOP_PRODUCTS[idx]) {
+            STUDIO_SHOP_PRODUCTS[idx].image = pngSrc;
+          }
+        });
+      }
+
+      // เชื่อมภาพ .png เข้ากับสมุดภาพ impressive ทั้ง 5 บท
+      if (Array.isArray(SITE_IMAGES.impressivePng)) {
+        SITE_IMAGES.impressivePng.forEach((imgSrc, idx) => {
+          bindCustomImage(`impressiveImg${idx}`, `impressiveSvg${idx}`, imgSrc);
+        });
+      }
+
+      const footerIg = document.getElementById('footerIgLink');
+      const footerShopee = document.getElementById('footerShopeeLink');
+      if (footerIg && INSTAGRAM_DEFAULT_URL) footerIg.href = INSTAGRAM_DEFAULT_URL;
+      if (footerShopee && SHOPEE_DEFAULT_URL) footerShopee.href = SHOPEE_DEFAULT_URL;
+    }
+
+    // =========================================================================
+    // CUSTOM PNG STICKERS LOADER & BUTTON GRID RENDERER
+    // =========================================================================
+    function preloadCustomStickers() {
+      CUSTOM_STICKERS.forEach(sticker => {
+        if (!sticker.png) return;
+        const img = new Image();
+        if (/^https?:\/\//i.test(sticker.png)) {
+          img.crossOrigin = 'anonymous';
+        }
+        img.onload = function() {
+          loadedStickerImages[sticker.id] = img;
+          renderCanvas();
+        };
+        img.src = sticker.png;
+      });
+    }
+
+const EXTRA_ICONS = {
+star: `<svg class="text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.4 20.3l1.2-6.3L3 9.6l6.3-.8L12 3z"/></svg>`,
+flower: `<svg class="text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3"/></svg>`,
+moon: `<svg class="text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M19 14.5A8 8 0 019.5 5a8 8 0 109.5 9.5z"/></svg>`,
+butterfly: `<svg class="text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 12C9 5 3 5 4 10c1 4 5 3 8 2zm0 0c3-7 9-7 8-2-1 4-5 3-8 2zm0 0c-3 1-5 5-3 7 2 1 3-4 3-7zm0 0c3 1 5 5 3 7-2 1-3-4-3-7z"/></svg>`,
+leaf: `<svg class="text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19L14 10"/></svg>`,
+snow: `<svg class="text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/></svg>`
+};
+    function getFallbackStickerSvg(id) {
+      const icons = {
+        bow: `<svg class="w-5 h-5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 12C9 7 4 7 4 11c0 3 5 3 8 1zm0 0c3-5 8-5 8-1 0 3-5 3-8 1zm0 0l-4 7m4-7l4 7"/></svg>`,
+        stamp: `<svg class="w-5 h-5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="12" r="3"/></svg>`,
+        wax: `<svg class="w-5 h-5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/></svg>`,
+        note: `<svg class="w-5 h-5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg>`,
+        tear: `<svg class="w-5 h-5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c4 6 6 9 6 12a6 6 0 01-12 0c0-3 2-6 6-12z"/></svg>`,
+        sparkle: `<svg class="w-5 h-5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6z"/></svg>`,
+        heart: `<svg class="w-5 h-5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg>`,
+        coffee: `<svg class="w-5 h-5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 12H7L6 8zM5 8h14M14 8l2-5"/></svg>`,
+        cloud: `<svg class="w-5 h-5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 18h12a4 4 0 00.5-7.97A5.5 5.5 0 007.2 8.6 4.5 4.5 0 006 18z"/></svg>`,
+        clip: `<svg class="w-5 h-5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 10h8v8H8v-8zm2 0V7a2 2 0 114 0v3"/></svg>`,
+        polaroid: `<svg class="w-5 h-5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><rect x="7" y="6" width="10" height="9"/></svg>`
+      };
+      return {...icons, ...EXTRA_ICONS}[id] || `<svg class="w-5 h-5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>`;
+    }
+
+    function renderStickerButtons() {
+      const grid = document.getElementById('stickerButtonsGrid');
+      if (!grid) return;
+
+      const calendarLabel = 'ปฏิทินทั้งเดือน';
+
+      const calendarBtnHtml = `
+        <button onclick="addSticker('calendar')" title="ปฏิทินทั้งเดือน" aria-label="ปฏิทินทั้งเดือน" class="sticker-tile aspect-square p-2 bg-espresso hover:bg-espressoDark rounded-2xl border border-espresso shadow-md ring-2 ring-babyBlue/80 flex items-center justify-center transition hover:-translate-y-0.5 active:scale-95">
+          <svg class="w-full h-full" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="14" y="9" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="6.2" letter-spacing="0.8" fill="#B8D0E8">DEC 26</text>
+            <line x1="4" y1="11.5" x2="24" y2="11.5" stroke="#F5F1EB" stroke-opacity="0.35" stroke-width="0.9"/>
+            <text x="14" y="17.5" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="5.6" letter-spacing="1.6" fill="#F5F1EB">1 2 3 4</text>
+            <circle cx="14" cy="22.3" r="3" fill="#B8D0E8" fill-opacity="0.35"/>
+            <text x="14" y="24" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="5.6" letter-spacing="1.6" fill="#F5F1EB">5 6 7 8</text>
+          </svg>
+        </button>
+      `;
+
+      const buttons = [calendarBtnHtml];
+      CUSTOM_STICKERS.forEach(sticker => {
+        const displayLabel = sticker.label || sticker.id;
+
+        const previewVisual = sticker.png
+          ? `<img src="${sticker.png}" alt="${displayLabel}" class="w-full h-full object-contain" />`
+          : `<div class="w-full h-full flex items-center justify-center">${getFallbackStickerSvg(sticker.id)}</div>`;
+
+        buttons.push(`
+          <button onclick="addSticker('${sticker.id}')" title="${displayLabel}" aria-label="${displayLabel}" class="sticker-tile aspect-square p-2.5 bg-white hover:bg-cream rounded-2xl border border-espresso/10 flex items-center justify-center transition hover:-translate-y-0.5 hover:shadow-md active:scale-95">
+            ${previewVisual}
+          </button>
+        `);
+      });
+
+      grid.innerHTML = buttons.join('');
+    }
+
+    // =========================================================================
+    // STUDIO SHOP LOGIC (Instagram 1:1 Square Ratio + PNG Support + First Item NEW)
+    // =========================================================================
+    function getShopDefaultArtworkSvg(category) {
+      if (category === 'sticker') {
+        return `
+          <svg viewBox="0 0 180 180" class="w-44 h-44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="28" y="34" width="124" height="112" rx="14" fill="#FFFFFF" stroke="#543A28" stroke-width="2"/>
+            <path d="M90 74 C78 58, 58 56, 56 68 C54 80, 76 78, 90 74 Z" fill="#EBD9D8" stroke="#543A28" stroke-width="1.8"/>
+            <path d="M90 74 C102 58, 122 56, 124 68 C126 80, 104 78, 90 74 Z" fill="#EBD9D8" stroke="#543A28" stroke-width="1.8"/>
+            <circle cx="90" cy="74" r="3.5" fill="#543A28"/>
+            <rect x="46" y="96" width="38" height="32" rx="6" fill="#B8D0E8" stroke="#543A28" stroke-width="1.5"/>
+            <text x="65" y="116" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-style="italic" font-size="11" fill="#000000">CH 26</text>
+            <circle cx="114" cy="112" r="16" fill="#F6F3D4" stroke="#543A28" stroke-width="1.5"/>
+            <path d="M114 118s-6-4-6-8.5a3.5 3.5 0 016-2.2 3.5 3.5 0 016 2.2c0 4.5-6 8.5-6 8.5z" fill="#543A28"/>
+          </svg>
+        `;
+      } else if (category === 'necklace') {
+        return `
+          <svg viewBox="0 0 180 180" class="w-44 h-44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M45 38 C45 104, 135 104, 135 38" stroke="#543A28" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="52" cy="66" r="4.5" fill="#FFFFFF" stroke="#543A28" stroke-width="1.5"/>
+            <circle cx="66" cy="82" r="5" fill="#B8D0E8" stroke="#543A28" stroke-width="1.5"/>
+            <circle cx="114" cy="82" r="5" fill="#B8D0E8" stroke="#543A28" stroke-width="1.5"/>
+            <circle cx="128" cy="66" r="4.5" fill="#FFFFFF" stroke="#543A28" stroke-width="1.5"/>
+            <path d="M90 90 C96 100, 98 110, 90 112 C82 112, 84 100, 90 90 Z" fill="#B8D0E8" stroke="#543A28" stroke-width="1.8"/>
+            <path d="M90 90 C82 80, 68 80, 68 87 C68 93, 81 92, 90 90 Z" fill="#FFFFFF" stroke="#543A28" stroke-width="1.5"/>
+            <path d="M90 90 C98 80, 112 80, 112 87 C112 93, 99 92, 90 90 Z" fill="#FFFFFF" stroke="#543A28" stroke-width="1.5"/>
+          </svg>
+        `;
+      } else {
+        return `
+          <svg viewBox="0 0 180 180" class="w-44 h-44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="90" cy="84" rx="46" ry="32" stroke="#543A28" stroke-width="2"/>
+            <circle cx="44" cy="84" r="5" fill="#DEC8B0" stroke="#543A28" stroke-width="1.5"/>
+            <circle cx="58" cy="58" r="5" fill="#FFFFFF" stroke="#543A28" stroke-width="1.5"/>
+            <circle cx="90" cy="52" r="5.5" fill="#B8D0E8" stroke="#543A28" stroke-width="1.5"/>
+            <circle cx="122" cy="58" r="5" fill="#FFFFFF" stroke="#543A28" stroke-width="1.5"/>
+            <circle cx="136" cy="84" r="5" fill="#DEC8B0" stroke="#543A28" stroke-width="1.5"/>
+            <path d="M90 116 L82 132 L90 140 L98 132 Z" fill="#EBD9D8" stroke="#543A28" stroke-width="1.6"/>
+          </svg>
+        `;
+      }
+    }
+
+    function filterShopCategory(cat) {
+      currentShopCategory = cat;
+      document.querySelectorAll('.shop-tab').forEach(btn => {
+        btn.className = 'shop-tab px-5 py-2 rounded-full text-sm font-medium bg-cream text-black border border-espresso/15 hover:bg-creamDark transition';
+      });
+      const activeTab = document.getElementById(`shop-tab-${cat}`);
+      if (activeTab) {
+        activeTab.className = 'shop-tab px-5 py-2 rounded-full text-sm font-medium bg-espresso text-cream shadow-sm transition';
+      }
+      renderStudioShop(cat);
+    }
+
+    function renderStudioShop(category) {
+      const grid = document.getElementById('studioShopGrid');
+      const buyLabel = 'สั่งซื้อที่ Shopee ↗';
+      const items = category === 'all'
+        ? STUDIO_SHOP_PRODUCTS
+        : STUDIO_SHOP_PRODUCTS.filter(p => p.category === category);
+
+      grid.innerHTML = items.map(item => {
+        const targetUrl = item.shopeeUrl || SHOPEE_DEFAULT_URL;
+        const catLabel = item.categoryLabel;
+        const descText = item.description;
+        const visualHtml = item.image
+          ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />`
+          : `<div class="w-full h-full flex items-center justify-center group-hover:scale-105 transition duration-500">${getShopDefaultArtworkSvg(item.category)}</div>`;
+
+        return `
+          <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" class="shop-card group block bg-cream/70 border border-espresso/15 rounded-2xl overflow-hidden shadow-sm">
+            <!-- กรอบภาพสัดส่วนสี่เหลี่ยมจัตุรัส 1:1 แบบโพสต์ Instagram -->
+            <div class="relative aspect-square w-full bg-[#FAF7F2] border-b border-espresso/10 overflow-hidden">
+              ${visualHtml}
+              <span class="absolute top-3 left-3 bg-white/95 text-black text-[12px] font-semibold px-2.5 py-1 rounded-full border border-espresso/10 shadow-sm">
+                ${catLabel}
+              </span>
+              ${item.badge ? `<span class="absolute top-3 right-3 bg-espresso text-cream text-[12px] font-extrabold tracking-widest uppercase px-3 py-1 rounded-full shadow-md">${item.badge}</span>` : ''}
+            </div>
+
+            <div class="p-5 space-y-2.5 bg-white">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-2xl text-black font-semibold leading-snug group-hover:text-black">
+                  ${item.name}
+                </h3>
+                <span class="font-sans font-bold text-lg text-[#EE4D2D] shrink-0">
+                  ${item.price}
+                </span>
+              </div>
+              <p class="text-sm text-black leading-relaxed line-clamp-2">
+                ${descText}
+              </p>
+              <div class="pt-2 flex items-center justify-between border-t border-espresso/10">
+                <span class="text-[13px] text-black">cryingg.home official</span>
+                <span class="inline-flex items-center gap-1 text-sm font-semibold text-[#EE4D2D] group-hover:translate-x-0.5 transition">
+                  ${buyLabel}
+                </span>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // INTERACTIVE QUIZ: FIND YOUR SCREEN AESTHETIC
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        q: '1. เวลาหยิบมือถือขึ้นมา สิ่งแรกที่คุณอยากเห็นบนหน้าจอคืออะไร?',
+        options: [
+          {
+            text: 'โบว์ริบบิ้นน่ารักๆ กับโควทภาษาอังกฤษตัวเอียงสุดละมุน',
+            type: 'coquette'
+          },
+          {
+            text: 'ปฏิทินแพลนเนอร์ทั้งเดือน เช็กวันสำคัญและตารางงานได้ทันที',
+            type: 'bluestripe'
+          },
+          {
+            text: 'พื้นหลังสีเรียบหรู ดูสะอาดตา สบายใจไม่ลายตา',
+            type: 'espresso'
+          },
+          {
+            text: 'แสตมป์วินเทจและสมุดโน้ตจดเรื่องราวความทรงจำดีๆ',
+            type: 'butter'
+          }
+        ]
+      },
+      {
+        q: '2. โทนสีไหนที่เห็นแล้วรู้สึกฮีลใจและเป็นตัวคุณที่สุด?',
+        options: [
+          {
+            text: 'สีครีมอุ่น (Warm Cream) และชมพูพาสเทลอ่อนๆ',
+            type: 'coquette'
+          },
+          {
+            text: 'สีฟ้าพาสเทล (Baby Blue) สลับลายทางขาวสะอาดตา',
+            type: 'bluestripe'
+          },
+          {
+            text: 'สีน้ำตาลเอสเปรสโซเข้ม (Espresso Brown) สุดคลาสสิก',
+            type: 'espresso'
+          },
+          {
+            text: 'สีเหลืองเนยละมุน (Butter Yellow) เหมือนแสงแดดยามเช้า',
+            type: 'butter'
+          }
+        ]
+      },
+      {
+        q: '3. เวลาวางมือถือคู่กับ iPad บนโต๊ะทำงาน คุณชอบบรรยากาศแบบไหน?',
+        options: [
+          {
+            text: 'คุมโทนละมุนเหมือนคาเฟ่สไตล์เกาหลี ถ่ายรูปมุมไหนก็ขึ้นกล้อง',
+            type: 'coquette'
+          },
+          {
+            text: 'เป็นระเบียบพร้อมลุยงาน มีปฏิทินและโน้ตคอยเตือนใจ',
+            type: 'bluestripe'
+          },
+          {
+            text: 'มินิมอลเรียบเท่ มีแค่สิ่งที่จำเป็นแต่ดูแพงและอบอุ่น',
+            type: 'espresso'
+          },
+          {
+            text: 'เหมือนโต๊ะเขียนจดหมายและสมุดไดอารี่แฮนด์เมด',
+            type: 'butter'
+          }
+        ]
+      },
+      {
+        q: '4. ถ้าเลือกสติกเกอร์ 1 ชิ้นแปะลงบนวอลเปเปอร์ได้ จะเลือกชิ้นไหน?',
+        options: [
+          {
+            text: 'Ribbon Bow โบว์ผูกผมสุดคิวท์',
+            type: 'coquette'
+          },
+          {
+            text: 'Monthly Planner ปฏิทินแพลนเนอร์ประจำเดือน',
+            type: 'bluestripe'
+          },
+          {
+            text: 'Brown Heart หัวใจสีน้ำตาลมินิมอล',
+            type: 'espresso'
+          },
+          {
+            text: 'CH 26 Postage Stamp แสตมป์ไปรษณีย์ cryingg.home',
+            type: 'butter'
+          }
+        ]
+      }
+    ];
+
+    const QUIZ_RESULTS = {
+      coquette: {
+        badge: '01',
+        code: '01 • COQUETTE DREAMER',
+        title: 'สายละมุนโบว์ริบบิ้น (Coquette Dreamer)',
+        desc: 'คุณหลงรักความอ่อนโยน ดีเทลเล็กๆ อย่างโบว์ริบบิ้น โทนสีครีม-พาสเทล และข้อความฮีลใจที่ทำให้ทุกครั้งที่เปิดหน้าจอรู้สึกอบอุ่นหัวใจ',
+        swatches: ['#F5F1EB', '#EBD9D8', '#DEC8B0', '#543A28'],
+        preset: 'coquette'
+      },
+      bluestripe: {
+        badge: '02',
+        code: '02 • PLANNER PERFECTIONIST',
+        title: 'สายแพลนเนอร์จัดระเบียบ (Planner Lover)',
+        desc: 'คุณชอบให้หน้าจอ iPhone, Android และ iPad คุมโทนเดียวกัน พร้อมปฏิทินแพลนเนอร์ทั้งเดือนที่ช่วยให้จัดการชีวิตได้ง่ายขึ้นและน่ารักสุดๆ',
+        swatches: ['#B8D0E8', '#FFFFFF', '#D3E3F3', '#543A28'],
+        preset: 'bluestripe'
+      },
+      espresso: {
+        badge: '03',
+        code: '03 • ESPRESSO MINIMALIST',
+        title: 'สายมินิมอลโทนอุ่น (Espresso Minimalist)',
+        desc: 'คุณมีเสน่ห์ในความเรียบง่ายแต่ลึกซึ้ง ชอบความคมชัดสบายตาของสีน้ำตาลเอสเปรสโซตัดกับตัวอักษรสีครีมที่เข้ากับนาฬิกาหน้าจอล็อกอย่างลงตัว',
+        swatches: ['#543A28', '#3E2A1C', '#DEC8B0', '#F5F1EB'],
+        preset: 'espresso'
+      },
+      butter: {
+        badge: '04',
+        code: '04 • SUNSHINE JOURNALER',
+        title: 'สายสมุดโน้ตความทรงจำ (Diary Keeper)',
+        desc: 'คุณเป็นคนช่างสังเกตและรักการเก็บความทรงจำดีๆ หลงรักสมุดกริด แสตมป์วินเทจ และโทนสีเหลืองเนยที่ให้ความรู้สึกสดใสและอบอุ่นใจ',
+        swatches: ['#F6F3D4', '#DEC8B0', '#F5F1EB', '#543A28'],
+        preset: 'butter'
+      }
+    };
+
+    let quizStep = 0;
+    let quizScores = { coquette: 0, bluestripe: 0, espresso: 0, butter: 0 };
+    let winningPreset = 'coquette';
+
+    function initQuiz() {
+      if (QUIZ_CONFIG.backgroundImage) {
+        const bgImg = document.getElementById('quizBgImg');
+        const overlay = document.getElementById('quizBgOverlay');
+        bgImg.src = QUIZ_CONFIG.backgroundImage;
+        bgImg.classList.remove('hidden');
+        overlay.classList.remove('hidden');
+      }
+      restartQuiz();
+    }
+
+    function restartQuiz() {
+      quizStep = 0;
+      quizFinished = false;
+      quizScores = { coquette: 0, bluestripe: 0, espresso: 0, butter: 0 };
+      document.getElementById('quizQuestionView').classList.remove('hidden');
+      document.getElementById('quizResultView').classList.add('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const current = QUIZ_QUESTIONS[quizStep];
+      const pct = Math.round(((quizStep + 1) / QUIZ_QUESTIONS.length) * 100);
+      document.getElementById('quizStepLabel').textContent = `คำถามที่ ${quizStep + 1} จาก ${QUIZ_QUESTIONS.length}`;
+      document.getElementById('quizProgressPercent').textContent = `${pct}%`;
+      document.getElementById('quizProgressBar').style.width = `${pct}%`;
+      document.getElementById('quizQuestionText').textContent = current.q;
+
+      const container = document.getElementById('quizOptionsContainer');
+      container.innerHTML = current.options.map(opt => `
+        <button onclick="answerQuiz('${opt.type}')" class="p-4 rounded-2xl bg-white hover:bg-babyBlueLight/50 border border-espresso/15 hover:border-espresso text-left text-sm sm:text-base text-black font-medium transition shadow-sm">
+          ${opt.text}
+        </button>
+      `).join('');
+    }
+
+    function answerQuiz(type) {
+      quizScores[type] = (quizScores[type] || 0) + 1;
+      if (quizStep < QUIZ_QUESTIONS.length - 1) {
+        quizStep++;
+        renderQuizQuestion();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      let bestType = 'coquette';
+      let maxScore = -1;
+      Object.entries(quizScores).forEach(([key, val]) => {
+        if (val > maxScore) {
+          maxScore = val;
+          bestType = key;
+        }
+      });
+
+      quizFinished = true;
+      lastQuizBestType = bestType;
+      renderQuizResult(bestType);
+    }
+
+    function renderQuizResult(bestType) {
+      const res = QUIZ_RESULTS[bestType];
+      winningPreset = res.preset;
+
+      document.getElementById('quizResultBadge').textContent = res.badge;
+      document.getElementById('quizResultCode').textContent = res.code;
+      document.getElementById('quizResultTitle').textContent = res.title;
+      document.getElementById('quizResultDesc').textContent = res.desc;
+      document.getElementById('quizResultSwatches').innerHTML = res.swatches.map(hex =>
+        `<span class="w-5 h-5 rounded-full border border-espresso/25 shadow-sm" style="background-color: ${hex}" title="${hex}"></span>`
+      ).join('');
+
+      document.getElementById('quizQuestionView').classList.add('hidden');
+      document.getElementById('quizResultView').classList.remove('hidden');
+    }
+
+    function applyQuizResultToStudio() {
+      applyPreset(winningPreset);
+      scrollToStudio();
+      showToast('โหลดเทมเพลตที่ตรงกับสไตล์ของคุณเข้าสตูดิโอแล้ว!');
+    }
+
+    // =========================================================================
+    // DONATE SECTION INITIALIZATION & CLIPBOARD COPY
+    // =========================================================================
+    function initDonateSection() {
+      document.getElementById('donateAccountType').textContent = DONATE_CONFIG.accountType;
+      document.getElementById('donateAccountNumber').textContent = DONATE_CONFIG.accountNumber;
+      document.getElementById('donateAccountName').textContent = DONATE_CONFIG.accountName;
+      document.getElementById('donateMessageText').textContent = DONATE_CONFIG.message;
+
+      if (DONATE_CONFIG.qrImage) {
+        const qrImg = document.getElementById('donateQrImg');
+        qrImg.src = DONATE_CONFIG.qrImage;
+        qrImg.classList.remove('hidden');
+        document.getElementById('donateQrPlaceholder').classList.add('hidden');
+      }
+    }
+
+    function copyDonateNumber() {
+      const cleanNumber = DONATE_CONFIG.accountNumber.replace(/[^0-9]/g, '') || DONATE_CONFIG.accountNumber;
+      const btn = document.getElementById('copyDonateBtn');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cleanNumber).catch(() => {});
+      } else {
+        const tempInput = document.createElement('input');
+        tempInput.value = cleanNumber;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      }
+
+      btn.textContent = 'คัดลอกแล้ว';
+      setTimeout(() => {
+        btn.textContent = 'คัดลอกเลข';
+      }, 2400);
+
+      showToast(`คัดลอกเลข ${cleanNumber} เรียบร้อยแล้ว ขอบคุณสำหรับค่าขนมนะคะ`);
+    }
+
+    // =========================================================================
+    // DEVICE CATEGORY & MODEL SELECTION (WALLPAPER STUDIO)
+    // =========================================================================
+    function selectCategory(cat) {
+      state.category = cat;
+      const models = DEVICE_MODELS[cat];
+
+      const select = document.getElementById('deviceModelSelect');
+      select.innerHTML = models.map(m => `<option value="${m.id}">${m.name} (${m.width}×${m.height})</option>`).join('');
+
+      ['iphone', 'android', 'ipad'].forEach(c => {
+        const btn = document.getElementById('cat' + c.charAt(0).toUpperCase() + c.slice(1) + 'Btn');
+        if (btn) {
+          btn.className = c === cat
+            ? 'py-1.5 rounded-lg text-sm font-medium bg-espresso text-white transition'
+            : 'py-1.5 rounded-lg text-sm font-medium text-black hover:bg-cream transition';
+        }
+      });
+
+      setDeviceModel(models[0].id);
+    }
+
+    function getCurrentModelSpec() {
+      const list = DEVICE_MODELS[state.category] || DEVICE_MODELS.iphone;
+      return list.find(m => m.id === state.modelId) || list[0];
+    }
+
+    function setDeviceModel(modelId) {
+      state.modelId = modelId;
+      const spec = getCurrentModelSpec();
+
+      canvas.width = spec.previewW * 2;
+      canvas.height = spec.previewH * 2;
+      canvas.style.width = spec.previewW + 'px';
+      canvas.style.height = spec.previewH + 'px';
+
+      const bezel = document.getElementById('deviceBezel');
+      const wrapper = document.getElementById('canvasWrapper');
+      bezel.style.width = spec.bezelW;
+
+      if (state.category === 'ipad') {
+        bezel.style.borderRadius = '26px';
+        wrapper.style.borderRadius = '18px';
+      } else if (spec.id === 'iphone-se') {
+        bezel.style.borderRadius = '28px';
+        wrapper.style.borderRadius = '14px';
+      } else {
+        bezel.style.borderRadius = '38px';
+        wrapper.style.borderRadius = '29px';
+      }
+
+      bezel.dataset.kind = state.category;
+      document.getElementById('frontCam').style.display = state.category === 'ipad' ? 'block' : 'none';
+      document.getElementById('dynamicIsland').style.display = spec.notch === 'island' ? 'block' : 'none';
+      document.getElementById('androidCamera').style.display = spec.notch === 'punch' ? 'block' : 'none';
+      document.getElementById('resolutionLabel').textContent = `ขนาดไฟล์: ${spec.width} × ${spec.height} px`;
+
+      fitPreview();
+      renderCanvas();
+    }
+
+    function scrollToStudio() {
+      document.getElementById('studio').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // BACKGROUND, PRESETS & MONTHLY FREEBIE DIRECT DOWNLOAD
+    // =========================================================================
+    function setBgColor(hex) {
+      state.bgColor = hex;
+      state.bgImage = null;
+      updateLockscreenContrast();
+      renderCanvas();
+    }
+
+    function setPattern(pat) {
+      state.pattern = pat;
+      state.bgImage = null;
+      document.querySelectorAll('.pat-btn').forEach(btn => {
+        btn.className = 'pat-btn px-3 py-1.5 rounded-full text-sm bg-white text-black border border-espresso/15';
+      });
+      const activeBtn = document.getElementById('pat-' + pat);
+      if (activeBtn) {
+        activeBtn.className = 'pat-btn px-3 py-1.5 rounded-full text-sm bg-espresso text-white';
+      }
+      renderCanvas();
+    }
+
+    function handleBgUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          state.bgImage = img;
+          renderCanvas();
+          showToast('อัปโหลดรูปพื้นหลังเรียบร้อยแล้ว!');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateLockscreenContrast() {
+      const isDark = state.bgColor.toLowerCase() === '#543a28' || state.bgColor.toLowerCase() === '#3e2a1c';
+      const overlay = document.getElementById('lockscreenOverlay');
+      const dateEl = document.getElementById('lockDate');
+      const timeEl = document.getElementById('lockTime');
+      if (isDark) {
+        overlay.classList.add('text-cream');
+        dateEl.className = 'text-[12px] font-medium tracking-wide text-cream/85';
+        timeEl.className = 'text-5xl font-serif font-semibold leading-none tracking-tight text-cream';
+      } else {
+        overlay.classList.remove('text-cream');
+        dateEl.className = 'text-[12px] font-medium tracking-wide text-black';
+        timeEl.className = 'text-5xl font-serif font-semibold leading-none tracking-tight text-black';
+      }
+    }
+
+    function applyPreset(name) {
+      state.bgImage = null;
+      state.selectedId = null;
+      updateSelectedToolbar();
+
+      if (name === 'coquette') {
+        state.bgColor = '#F5F1EB';
+        setPattern('solid');
+        state.items = [
+          { id: 1, type: 'sticker', subtype: 'bow', x: 0.5, y: 0.43, scale: 1.25, rotation: 0, color: '#543A28' },
+          { id: 2, type: 'text', text: 'soft days & sweet mornings', font: 'serif-italic', x: 0.5, y: 0.54, scale: 1.0, rotation: 0, color: '#543A28' },
+          { id: 3, type: 'text', text: 'cryingg.home', font: 'script', x: 0.5, y: 0.84, scale: 1.05, rotation: 0, color: '#8C6D56' },
+          { id: 4, type: 'sticker', subtype: 'sparkle', x: 0.25, y: 0.38, scale: 0.9, rotation: -10, color: '#543A28' },
+          { id: 5, type: 'sticker', subtype: 'sparkle', x: 0.76, y: 0.62, scale: 0.85, rotation: 15, color: '#543A28' }
+        ];
+      } else if (name === 'bluestripe') {
+        state.bgColor = '#B8D0E8';
+        setPattern('stripes');
+        state.items = [
+          { id: 1, type: 'sticker', subtype: 'calendar', monthIndex: 0, x: 0.5, y: 0.54, scale: 1.35, rotation: -1.5, color: '#543A28' },
+          { id: 2, type: 'text', text: 'dear diary, take it slow', font: 'serif-italic', x: 0.5, y: 0.75, scale: 0.95, rotation: 0, color: '#543A28' },
+          { id: 3, type: 'sticker', subtype: 'wax', x: 0.74, y: 0.40, scale: 0.85, rotation: 10, color: '#B8D0E8' }
+        ];
+      } else if (name === 'espresso') {
+        state.bgColor = '#543A28';
+        setPattern('solid');
+        state.items = [
+          { id: 1, type: 'sticker', subtype: 'heart', x: 0.5, y: 0.44, scale: 1.15, rotation: 0, color: '#F5F1EB' },
+          { id: 2, type: 'text', text: 'romanticize your life', font: 'serif-italic', x: 0.5, y: 0.54, scale: 1.05, rotation: 0, color: '#F5F1EB' },
+          { id: 3, type: 'text', text: 'CRYINGG.HOME STUDIO', font: 'sans', x: 0.5, y: 0.83, scale: 0.75, rotation: 0, color: '#DEC8B0' }
+        ];
+      } else if (name === 'butter') {
+        state.bgColor = '#F6F3D4';
+        setPattern('grid');
+        state.items = [
+          { id: 1, type: 'sticker', subtype: 'stamp', x: 0.5, y: 0.47, scale: 1.25, rotation: 4, color: '#543A28' },
+          { id: 2, type: 'text', text: 'little joys in every day', font: 'serif-italic', x: 0.5, y: 0.63, scale: 1.0, rotation: 0, color: '#543A28' },
+          { id: 3, type: 'sticker', subtype: 'bow', x: 0.3, y: 0.36, scale: 0.85, rotation: -12, color: '#543A28' }
+        ];
+      }
+
+      updateLockscreenContrast();
+      renderCanvas();
+    }
+
+    function loadCollectionAndScroll(presetName, targetCat) {
+      if (targetCat) selectCategory(targetCat);
+      const customSrc = targetCat === 'ipad'
+        ? (SITE_IMAGES.freebieIpadPng || document.getElementById('freebieIpadImg')?.getAttribute('src'))
+        : (SITE_IMAGES.freebiePhonePng || document.getElementById('freebiePhoneImg')?.getAttribute('src'));
+
+      if (customSrc) {
+        const img = new Image();
+        if (/^https?:\/\//i.test(customSrc)) img.crossOrigin = 'anonymous';
+        img.onload = function() {
+          state.items = [];
+          state.selectedId = null;
+          state.bgImage = img;
+          updateSelectedToolbar();
+          renderCanvas();
+        };
+        img.src = customSrc;
+      } else {
+        applyPreset(presetName);
+      }
+
+      scrollToStudio();
+      showToast('โหลดวอลเปเปอร์เข้าสตูดิโอแล้ว! เพิ่มสติกเกอร์หรือกดดาวน์โหลดได้เลย');
+    }
+
+    function downloadMonthlyFreebie(type) {
+      const customSrc = type === 'mobile'
+        ? (SITE_IMAGES.freebiePhonePng || document.getElementById('freebiePhoneImg')?.getAttribute('src'))
+        : (SITE_IMAGES.freebieIpadPng || document.getElementById('freebieIpadImg')?.getAttribute('src'));
+
+      if (customSrc) {
+        const link = document.createElement('a');
+        link.download = type === 'mobile' ? 'cryingg-home-mobile-freebie.png' : 'cryingg-home-ipad-freebie.png';
+        link.href = customSrc;
+        link.click();
+        showToast('ดาวน์โหลดวอลเปเปอร์ประจำเดือน (PNG) เรียบร้อยแล้ว!');
+        return;
+      }
+
+      if (type === 'mobile') {
+        selectCategory('iphone');
+        applyPreset('coquette');
+      } else {
+        selectCategory('ipad');
+        applyPreset('bluestripe');
+      }
+      setTimeout(() => {
+        downloadWallpaper();
+      }, 80);
+    }
+
+    function resetCanvas() {
+      state.items = [];
+      state.selectedId = null;
+      state.bgImage = null;
+      setBgColor('#F5F1EB');
+      setPattern('solid');
+      updateSelectedToolbar();
+      renderCanvas();
+    }
+
+    // =========================================================================
+    // ADDING & EDITING STICKERS / TEXT
+    // =========================================================================
+    function addSticker(subtype) {
+      const id = Date.now() + Math.random();
+      const defaultColor = state.bgColor.toLowerCase() === '#543a28' ? '#F5F1EB' : '#543A28';
+      state.items.push({
+        id,
+        type: 'sticker',
+        subtype,
+        monthIndex: 0,
+        x: 0.5 + (Math.random() - 0.5) * 0.1,
+        y: 0.54 + (Math.random() - 0.5) * 0.1,
+        scale: subtype === 'calendar' ? 1.35 : 1.15,
+        rotation: subtype === 'calendar' ? 0 : (Math.random() - 0.5) * 12,
+        color: defaultColor
+      });
+      state.selectedId = id;
+      updateSelectedToolbar();
+      renderCanvas();
+    }
+
+    function addTextItem() {
+      const input = document.getElementById('quoteInput');
+      const font = document.getElementById('quoteFont').value;
+      const text = input.value.trim() || 'cryingg.home';
+      const id = Date.now() + Math.random();
+      const defaultColor = state.bgColor.toLowerCase() === '#543a28' ? '#F5F1EB' : '#543A28';
+
+      state.items.push({
+        id,
+        type: 'text',
+        text,
+        font,
+        x: 0.5,
+        y: 0.56,
+        scale: 1.0,
+        rotation: 0,
+        color: defaultColor
+      });
+
+      input.value = '';
+      state.selectedId = id;
+      updateSelectedToolbar();
+      renderCanvas();
+    }
+
+    function getSelectedItem() {
+      return state.items.find(item => item.id === state.selectedId);
+    }
+
+    function updateSelectedToolbar() {
+      const toolbar = document.getElementById('selectedToolbar');
+      const monthBtn = document.getElementById('btnChangeMonth');
+      const colorBtn = document.getElementById('btnToggleItemColor');
+      const item = getSelectedItem();
+      if (state.selectedId && item) {
+        toolbar.classList.remove('hidden');
+        if (item.type === 'sticker' && item.subtype === 'calendar') {
+          monthBtn.classList.remove('hidden');
+        } else {
+          monthBtn.classList.add('hidden');
+        }
+        const layerIdx = state.items.indexOf(item);
+        const atBottom = layerIdx <= 0;
+        const atTop = layerIdx >= state.items.length - 1;
+        [['btnLayerBack', atBottom], ['btnLayerDown', atBottom], ['btnLayerUp', atTop], ['btnLayerFront', atTop]].forEach(([id, off]) => {
+          const b = document.getElementById(id);
+          if (!b) return;
+          b.disabled = off;
+          b.style.opacity = off ? '0.4' : '1';
+          b.style.cursor = off ? 'not-allowed' : 'pointer';
+        });
+        const isPngSticker = item.type === 'sticker' && Boolean(loadedStickerImages[item.subtype]);
+        if (isPngSticker) {
+          colorBtn.classList.add('hidden');
+        } else {
+          colorBtn.classList.remove('hidden');
+        }
+      } else {
+        toolbar.classList.add('hidden');
+      }
+    }
+
+    function cycleCalendarMonth() {
+      const item = getSelectedItem();
+      if (!item || item.subtype !== 'calendar') return;
+      item.monthIndex = ((item.monthIndex || 0) + 1) % PLANNER_MONTHS.length;
+      renderCanvas();
+    }
+
+    function scaleSelected(factor) {
+      const item = getSelectedItem();
+      if (!item) return;
+      item.scale = clampScale(item.scale * factor);
+      renderCanvas();
+    }
+
+    function rotateSelected(deg) {
+      const item = getSelectedItem();
+      if (!item) return;
+      item.rotation = (item.rotation + deg) % 360;
+      renderCanvas();
+    }
+
+    function toggleSelectedColor() {
+      const item = getSelectedItem();
+      if (!item) return;
+      const palette = ['#543A28', '#F5F1EB', '#B8D0E8', '#DEC8B0', '#FFFFFF'];
+      const idx = palette.indexOf(item.color);
+      item.color = palette[(idx + 1) % palette.length];
+      renderCanvas();
+    }
+
+    // -------- Layer ordering (สติกเกอร์ไหนอยู่ล่าง/บน) --------
+    function moveLayer(action) {
+      const idx = state.items.findIndex(it => it.id === state.selectedId);
+      if (idx < 0) return;
+      const [item] = state.items.splice(idx, 1);
+      let target = idx;
+      if (action === 'back') target = 0;
+      else if (action === 'down') target = Math.max(0, idx - 1);
+      else if (action === 'up') target = Math.min(state.items.length, idx + 1);
+      else if (action === 'front') target = state.items.length;
+      state.items.splice(target, 0, item);
+      updateSelectedToolbar();
+      renderCanvas();
+    }
+
+    function selectItemById(id) {
+      if (!state.items.some(it => it.id === id)) return;
+      state.selectedId = id;
+      updateSelectedToolbar();
+      renderCanvas();
+    }
+
+    function getItemLabel(item) {
+      if (item.type === 'text') {
+        const t = item.text || '';
+        return t.length > 14 ? t.slice(0, 14) + '…' : t;
+      }
+      if (item.subtype === 'calendar') return 'ปฏิทินทั้งเดือน';
+      const custom = CUSTOM_STICKERS.find(st => st.id === item.subtype);
+      if (custom && custom.label) return custom.label;
+      return item.subtype;
+    }
+
+    function updateLayerButtons() {
+      const idx = state.items.findIndex(it => it.id === state.selectedId);
+      const noSel = idx < 0, bottom = idx === 0, top = idx === state.items.length - 1;
+      [['btnLayerBack', noSel || bottom], ['btnLayerDown', noSel || bottom], ['btnLayerUp', noSel || top], ['btnLayerFront', noSel || top]].forEach(([id, off]) => {
+        const b = document.getElementById(id);
+        if (b) { b.disabled = off; b.style.opacity = off ? '0.35' : '1'; }
+      });
+    }
+    let layerPanelKey = '';
+    function renderLayerPanel() {
+      const panel = document.getElementById('layerPanel');
+      const list = document.getElementById('layerList');
+      if (!panel || !list) return;
+      if (!state.items.length) {
+        panel.classList.add('hidden');
+        layerPanelKey = '';
+        return;
+      }
+      updateLayerButtons();
+      const ordered = state.items.slice().reverse();   // บนสุดอยู่ซ้ายสุด
+      const key = state.selectedId + '|' + ordered.map(it => it.id + ':' + getItemLabel(it)).join(',');
+      if (key === layerPanelKey) return;
+      layerPanelKey = key;
+      panel.classList.remove('hidden');
+      list.innerHTML = ordered.map((it, i) => {
+        const active = it.id === state.selectedId;
+        const cls = active
+          ? 'bg-espresso text-white border-espresso'
+          : 'bg-white text-black border-espresso/15 hover:bg-cream';
+        const label = getItemLabel(it).replace(/</g, '&lt;');
+        return `<button type="button" onclick="selectItemById(${it.id})" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg border text-[13px] ${cls}"><span class="opacity-60 mr-1">${i + 1}</span>${label}</button>`;
+      }).join('');
+    }
+
+    function deleteSelected() {
+      if (!state.selectedId) return;
+      state.items = state.items.filter(item => item.id !== state.selectedId);
+      state.selectedId = null;
+      state.isDragging = false;
+      updateSelectedToolbar();
+      renderCanvas();
+    }
+
+    // =========================================================================
+    // VECTOR & PNG DRAWING ENGINE (PREVIEW & HD EXPORT)
+    // =========================================================================
+    function drawScene(targetCtx, width, height, showSelectionBox = false) {
+      targetCtx.save();
+
+      if (state.bgImage) {
+        const imgRatio = state.bgImage.width / state.bgImage.height;
+        const canvasRatio = width / height;
+        let drawW, drawH, offsetX, offsetY;
+        if (imgRatio > canvasRatio) {
+          drawH = height;
+          drawW = height * imgRatio;
+          offsetX = (width - drawW) / 2;
+          offsetY = 0;
+        } else {
+          drawW = width;
+          drawH = width / imgRatio;
+          offsetX = 0;
+          offsetY = (height - drawH) / 2;
+        }
+        targetCtx.drawImage(state.bgImage, offsetX, offsetY, drawW, drawH);
+      } else {
+        targetCtx.fillStyle = state.bgColor;
+        targetCtx.fillRect(0, 0, width, height);
+
+        const unit = width * 0.065;
+        if (state.pattern === 'stripes') {
+          targetCtx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+          for (let x = 0; x < width; x += unit * 2) {
+            targetCtx.fillRect(x, 0, unit, height);
+          }
+        } else if (state.pattern === 'gingham') {
+          targetCtx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+          for (let x = 0; x < width; x += unit * 2) {
+            targetCtx.fillRect(x, 0, unit, height);
+          }
+          for (let y = 0; y < height; y += unit * 2) {
+            targetCtx.fillRect(0, y, width, unit);
+          }
+        } else if (state.pattern === 'dots') {
+          targetCtx.fillStyle = state.bgColor.toLowerCase() === '#543a28' ? 'rgba(245,241,235,0.22)' : 'rgba(84,58,40,0.14)';
+          const gap = unit * 1.4;
+          for (let x = gap / 2; x < width; x += gap) {
+            for (let y = gap / 2; y < height; y += gap) {
+              targetCtx.beginPath();
+              targetCtx.arc(x, y, unit * 0.14, 0, Math.PI * 2);
+              targetCtx.fill();
+            }
+          }
+        } else if (state.pattern === 'grid') {
+          targetCtx.strokeStyle = state.bgColor.toLowerCase() === '#543a28' ? 'rgba(245,241,235,0.14)' : 'rgba(84,58,40,0.09)';
+          targetCtx.lineWidth = Math.max(1, width * 0.002);
+          const step = unit * 1.1;
+          for (let x = 0; x < width; x += step) {
+            targetCtx.beginPath(); targetCtx.moveTo(x, 0); targetCtx.lineTo(x, height); targetCtx.stroke();
+          }
+          for (let y = 0; y < height; y += step) {
+            targetCtx.beginPath(); targetCtx.moveTo(0, y); targetCtx.lineTo(width, y); targetCtx.stroke();
+          }
+        }
+      }
+
+      const baseUnit = width * 0.16;
+
+      state.items.forEach(item => {
+        const cx = item.x * width;
+        const cy = item.y * height;
+        const rad = (item.rotation * Math.PI) / 180;
+        const isSelected = showSelectionBox && item.id === state.selectedId;
+
+        targetCtx.save();
+        targetCtx.translate(cx, cy);
+        targetCtx.rotate(rad);
+        targetCtx.scale(item.scale, item.scale);
+
+        let drawnBounds = null;
+        if (item.type === 'sticker') {
+          drawnBounds = drawStickerVector(targetCtx, item, baseUnit);
+        } else if (item.type === 'text') {
+          drawnBounds = drawTextVector(targetCtx, item, width);
+        }
+
+        const bounds = drawnBounds || getFallbackBounds(item, baseUnit);
+        const boxW = bounds.w + baseUnit * 0.14;
+        const boxH = bounds.h + baseUnit * 0.14;
+
+        // เก็บขนาดกรอบ (หน่วย px ของ canvas พรีวิว) ไว้ใช้ตรวจจับการคลิก/ลาก
+        // เก็บเฉพาะตอนวาดพรีวิว ไม่เก็บตอน export เพราะขนาด canvas ต่างกัน
+        if (showSelectionBox) {
+          item._box = { w: boxW, h: boxH };
+        }
+
+        if (isSelected) {
+          targetCtx.strokeStyle = '#543A28';
+          targetCtx.lineWidth = 2.5 / item.scale;
+          targetCtx.setLineDash([7 / item.scale, 5 / item.scale]);
+          targetCtx.strokeRect(-boxW / 2, -boxH / 2, boxW, boxH);
+        }
+
+        targetCtx.restore();
+
+        if (isSelected) {
+          drawSelectionHandles(targetCtx, item, cx, cy, rad, boxW, boxH, width);
+        } else if (showSelectionBox) {
+          item._handles = null;
+        }
+      });
+
+      targetCtx.restore();
+    }
+
+    // ขนาดกรอบโดยประมาณของสติกเกอร์เวกเตอร์/ข้อความที่ไม่ได้คืนค่า bounds
+    function getFallbackBounds(item, size) {
+      const map = {
+        bow: [1.45, 1.35], stamp: [1.15, 1.4], wax: [1.0, 1.0], note: [1.9, 1.15],
+        tear: [0.8, 0.95], sparkle: [0.9, 0.9], heart: [0.85, 0.8], coffee: [0.65, 1.0],
+        cloud: [0.95, 0.65], clip: [0.6, 0.75], polaroid: [1.1, 1.3]
+      };
+      const m = map[item.subtype] || [1.0, 1.0];
+      return { w: size * m[0], h: size * m[1] };
+    }
+
+    // วาดปุ่มบนจอ: × (ลบ) มุมขวาบน และ ◢ (ย่อ/ขยาย) มุมขวาล่าง
+    function drawSelectionHandles(c, item, cx, cy, rad, boxW, boxH, canvasW) {
+      const r = Math.max(26, canvasW * 0.06) / (previewScale || 1);
+      const cos = Math.cos(rad), sin = Math.sin(rad);
+      const corner = (sx, sy) => {
+        const lx = sx * (boxW / 2) * item.scale;
+        const ly = sy * (boxH / 2) * item.scale;
+        return { x: cx + lx * cos - ly * sin, y: cy + lx * sin + ly * cos };
+      };
+      const del = corner(1, -1);
+      const rs = corner(1, 1);
+      const rot = corner(-1, -1);
+      item._handles = {
+        del: { x: del.x, y: del.y, r },
+        resize: { x: rs.x, y: rs.y, r },
+        rotate: { x: rot.x, y: rot.y, r }
+      };
+
+      const circle = (pt, color) => {
+        c.save();
+        c.shadowColor = 'rgba(0, 0, 0, 0.28)';
+        c.shadowBlur = 6;
+        c.fillStyle = color;
+        c.beginPath();
+        c.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+        c.fill();
+        c.shadowBlur = 0;
+        c.lineWidth = Math.max(2, canvasW * 0.005);
+        c.strokeStyle = '#FFFFFF';
+        c.stroke();
+        c.restore();
+      };
+
+      // ปุ่มลบ ×
+      circle(del, '#DC2626');
+      c.save();
+      c.strokeStyle = '#FFFFFF';
+      c.lineWidth = Math.max(2, canvasW * 0.005);
+      c.lineCap = 'round';
+      const k = r * 0.42;
+      c.beginPath();
+      c.moveTo(del.x - k, del.y - k); c.lineTo(del.x + k, del.y + k);
+      c.moveTo(del.x + k, del.y - k); c.lineTo(del.x - k, del.y + k);
+      c.stroke();
+      c.restore();
+
+      // ปุ่มย่อ/ขยาย (ลูกศรเฉียง)
+      circle(rs, '#543A28');
+      c.save();
+      c.strokeStyle = '#FFFFFF';
+      c.lineWidth = Math.max(2, canvasW * 0.005);
+      c.lineCap = 'round';
+      c.lineJoin = 'round';
+      const d = r * 0.4;
+      const a = r * 0.3;
+      c.beginPath();
+      c.moveTo(rs.x - d, rs.y - d); c.lineTo(rs.x + d, rs.y + d);
+      c.moveTo(rs.x + d - a, rs.y + d); c.lineTo(rs.x + d, rs.y + d); c.lineTo(rs.x + d, rs.y + d - a);
+      c.moveTo(rs.x - d + a, rs.y - d); c.lineTo(rs.x - d, rs.y - d); c.lineTo(rs.x - d, rs.y - d + a);
+      c.stroke();
+      c.restore();
+
+      // ปุ่มหมุน (ลูกศรวนกลับ) มุมซ้ายบน
+      circle(rot, '#B8D0E8');
+      c.save();
+      c.strokeStyle = '#543A28';
+      c.lineWidth = Math.max(2, canvasW * 0.005);
+      c.lineCap = 'round';
+      c.lineJoin = 'round';
+      const ar = r * 0.45;
+      const a0 = -Math.PI * 0.15;
+      const a1 = Math.PI * 1.45;
+      c.beginPath();
+      c.arc(rot.x, rot.y, ar, a0, a1);
+      c.stroke();
+      const ex = rot.x + ar * Math.cos(a1);
+      const ey = rot.y + ar * Math.sin(a1);
+      const tx = -Math.sin(a1), ty = Math.cos(a1);   // ทิศสัมผัสปลายเส้น
+      const nx = Math.cos(a1), ny = Math.sin(a1);
+      const hl = r * 0.32;
+      c.beginPath();
+      c.moveTo(ex + tx * hl * 0.2 + nx * hl, ey + ty * hl * 0.2 + ny * hl);
+      c.lineTo(ex + tx * hl, ey + ty * hl);
+      c.lineTo(ex + tx * hl * 0.2 - nx * hl, ey + ty * hl * 0.2 - ny * hl);
+      c.stroke();
+      c.restore();
+    }
+
+    function drawStickerVector(c, item, size) {
+      const subtype = item.subtype;
+
+      if (subtype !== 'calendar' && loadedStickerImages[subtype]) {
+        const img = loadedStickerImages[subtype];
+        const aspect = (img.naturalWidth && img.naturalHeight)
+          ? (img.naturalWidth / img.naturalHeight)
+          : 1;
+        const maxDim = size * 1.3;
+        const drawW = aspect >= 1 ? maxDim : maxDim * aspect;
+        const drawH = aspect >= 1 ? maxDim / aspect : maxDim;
+        c.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+        return { w: drawW, h: drawH };
+      }
+
+      const color = item.color || '#543A28';
+      c.strokeStyle = color;
+      c.fillStyle = color;
+      c.lineWidth = size * 0.045;
+      c.lineCap = 'round';
+      c.lineJoin = 'round';
+
+      if (subtype === 'bow') {
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.bezierCurveTo(-size * 0.25, -size * 0.45, -size * 0.7, -size * 0.35, -size * 0.55, 0);
+        c.bezierCurveTo(-size * 0.45, size * 0.25, -size * 0.15, size * 0.15, 0, 0);
+        c.moveTo(0, 0);
+        c.bezierCurveTo(size * 0.25, -size * 0.45, size * 0.7, -size * 0.35, size * 0.55, 0);
+        c.bezierCurveTo(size * 0.45, size * 0.25, size * 0.15, size * 0.15, 0, 0);
+        c.stroke();
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.quadraticCurveTo(-size * 0.2, size * 0.35, -size * 0.35, size * 0.65);
+        c.moveTo(0, 0);
+        c.quadraticCurveTo(size * 0.2, size * 0.35, size * 0.35, size * 0.65);
+        c.stroke();
+        c.beginPath();
+        c.arc(0, 0, size * 0.08, 0, Math.PI * 2);
+        c.fill();
+      } else if (subtype === 'calendar') {
+        const monthData = PLANNER_MONTHS[item.monthIndex || 0];
+        const w = size * 2.15;
+        const h = size * 1.75;
+        const x0 = -w / 2;
+        const y0 = -h / 2;
+        const padX = w * 0.04;
+        const gridW = w - padX * 2;
+        const colW = gridW / 7;
+        const isLightInk = ['#f5f1eb', '#ffffff', '#b8d0e8', '#dec8b0'].includes(color.toLowerCase());
+        const sundayColor = isLightInk ? '#EBD9D8' : '#A65E58';
+
+        const titleY = y0 + h * 0.10;
+        c.fillStyle = color;
+        c.font = `700 ${size * 0.20}px "Plus Jakarta Sans", sans-serif`;
+        c.textAlign = 'left';
+        c.textBaseline = 'middle';
+        c.fillText(monthData.label, x0 + padX, titleY);
+
+        c.font = `italic 600 ${size * 0.16}px "Cormorant Garamond", serif`;
+        c.textAlign = 'right';
+        c.fillText('planner', x0 + w - padX, titleY);
+
+        const dividerY = y0 + h * 0.21;
+        c.save();
+        c.strokeStyle = color;
+        c.globalAlpha = 0.25;
+        c.lineWidth = size * 0.014;
+        c.beginPath();
+        c.moveTo(x0 + padX, dividerY);
+        c.lineTo(x0 + w - padX, dividerY);
+        c.stroke();
+        c.restore();
+
+        const daysOfWeek = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+        const weekHeaderY = y0 + h * 0.31;
+        c.font = `700 ${size * 0.13}px "Plus Jakarta Sans", sans-serif`;
+        c.textAlign = 'center';
+        daysOfWeek.forEach((d, idx) => {
+          c.fillStyle = idx === 0 ? sundayColor : color;
+          c.fillText(d, x0 + padX + colW * (idx + 0.5), weekHeaderY);
+        });
+
+        const gridTopY = y0 + h * 0.45;
+        const rowH = (h * 0.52) / 5;
+        c.font = `600 ${size * 0.135}px "Plus Jakarta Sans", sans-serif`;
+
+        for (let day = 1; day <= monthData.days; day++) {
+          const slot = monthData.startDay + (day - 1);
+          const col = slot % 7;
+          const row = Math.floor(slot / 7);
+          const dx = x0 + padX + colW * (col + 0.5);
+          const dy = gridTopY + row * rowH;
+
+          if (day === monthData.highlight) {
+            c.save();
+            c.fillStyle = isLightInk ? 'rgba(184, 208, 232, 0.35)' : 'rgba(222, 200, 176, 0.72)';
+            c.beginPath();
+            c.arc(dx, dy, size * 0.11, 0, Math.PI * 2);
+            c.fill();
+            c.restore();
+          }
+
+          c.fillStyle = col === 0 ? sundayColor : color;
+          c.fillText(day.toString(), dx, dy);
+        }
+
+        return { w, h };
+      } else if (subtype === 'stamp') {
+        const w = size * 1.15;
+        const h = size * 1.4;
+        c.fillStyle = '#FFFFFF';
+        c.shadowColor = 'rgba(84, 58, 40, 0.18)';
+        c.shadowBlur = size * 0.15;
+        c.fillRect(-w / 2, -h / 2, w, h);
+        c.shadowBlur = 0;
+
+        c.strokeStyle = '#543A28';
+        c.lineWidth = size * 0.025;
+        c.strokeRect(-w * 0.4, -h * 0.4, w * 0.8, h * 0.8);
+
+        c.fillStyle = '#543A28';
+        c.font = `italic bold ${size * 0.22}px "Cormorant Garamond", serif`;
+        c.textAlign = 'left';
+        c.fillText('CH', -w * 0.33, -h * 0.2);
+        c.textAlign = 'right';
+        c.fillText('26', w * 0.33, h * 0.32);
+
+        c.beginPath();
+        c.arc(0, 0, size * 0.12, 0, Math.PI * 2);
+        c.stroke();
+      } else if (subtype === 'wax') {
+        c.fillStyle = '#B8D0E8';
+        c.shadowColor = 'rgba(84, 58, 40, 0.2)';
+        c.shadowBlur = size * 0.12;
+        c.beginPath();
+        c.arc(0, 0, size * 0.48, 0, Math.PI * 2);
+        c.fill();
+        c.shadowBlur = 0;
+
+        c.strokeStyle = '#543A28';
+        c.lineWidth = size * 0.025;
+        c.beginPath();
+        c.arc(0, 0, size * 0.34, 0, Math.PI * 2);
+        c.stroke();
+
+        c.fillStyle = '#543A28';
+        c.font = `italic bold ${size * 0.26}px "Cormorant Garamond", serif`;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText('ch', 0, 0);
+      } else if (subtype === 'note') {
+        const w = size * 1.9;
+        const h = size * 1.15;
+        c.fillStyle = '#FFFFFF';
+        c.shadowColor = 'rgba(84, 58, 40, 0.14)';
+        c.shadowBlur = size * 0.15;
+        c.fillRect(-w / 2, -h / 2, w, h);
+        c.shadowBlur = 0;
+        c.strokeStyle = 'rgba(84, 58, 40, 0.25)';
+        c.lineWidth = size * 0.02;
+        c.strokeRect(-w / 2, -h / 2, w, h);
+      } else if (subtype === 'tear') {
+        c.fillStyle = '#B8D0E8';
+        c.beginPath();
+        c.moveTo(0, -size * 0.45);
+        c.bezierCurveTo(size * 0.38, size * 0.05, size * 0.35, size * 0.45, 0, size * 0.45);
+        c.bezierCurveTo(-size * 0.35, size * 0.45, -size * 0.38, size * 0.05, 0, -size * 0.45);
+        c.fill();
+        c.stroke();
+      } else if (subtype === 'sparkle') {
+        c.beginPath();
+        const rOut = size * 0.42;
+        const rIn = size * 0.1;
+        for (let i = 0; i < 8; i++) {
+          const r = i % 2 === 0 ? rOut : rIn;
+          const a = (i * Math.PI) / 4;
+          if (i === 0) c.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          else c.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        c.closePath();
+        c.fill();
+      } else if (subtype === 'heart') {
+        c.beginPath();
+        const s = size * 0.42;
+        c.moveTo(0, s * 0.35);
+        c.bezierCurveTo(-s * 0.9, -s * 0.45, -s * 0.4, -s * 1.1, 0, -s * 0.45);
+        c.bezierCurveTo(s * 0.4, -s * 1.1, s * 0.9, -s * 0.45, 0, s * 0.35);
+        c.fill();
+      } else if (subtype === 'coffee') {
+        c.strokeRect(-size * 0.24, -size * 0.2, size * 0.48, size * 0.55);
+        c.beginPath();
+        c.moveTo(-size * 0.28, -size * 0.2);
+        c.lineTo(size * 0.28, -size * 0.2);
+        c.moveTo(size * 0.08, -size * 0.2);
+        c.lineTo(size * 0.18, -size * 0.48);
+        c.stroke();
+      } else if (subtype === 'cloud') {
+        c.fillStyle = '#FFFFFF';
+        c.beginPath();
+        c.arc(-size * 0.22, size * 0.05, size * 0.22, 0, Math.PI * 2);
+        c.arc(0, -size * 0.08, size * 0.28, 0, Math.PI * 2);
+        c.arc(size * 0.24, size * 0.05, size * 0.2, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+      } else if (subtype === 'clip') {
+        c.strokeRect(-size * 0.25, -size * 0.05, size * 0.5, size * 0.35);
+        c.beginPath();
+        c.arc(0, -size * 0.05, size * 0.18, Math.PI, 0);
+        c.stroke();
+      } else if (subtype === 'polaroid') {
+        const w = size * 1.1;
+        const h = size * 1.3;
+        c.fillStyle = '#FFFFFF';
+        c.fillRect(-w / 2, -h / 2, w, h);
+        c.strokeRect(-w / 2, -h / 2, w, h);
+        c.fillStyle = '#DEC8B0';
+        c.fillRect(-w * 0.38, -h * 0.38, w * 0.76, h * 0.58);
+      } else if (subtype === 'star') {
+        c.beginPath();
+        for (let i = 0; i < 10; i++) { const r = i % 2 ? size * 0.18 : size * 0.44, a = -Math.PI / 2 + i * Math.PI / 5; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+        c.closePath(); c.fill(); c.stroke();
+      } else if (subtype === 'flower') {
+        c.fillStyle = '#EBD9D8';
+        for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5; c.beginPath(); c.arc(Math.cos(a) * size * 0.2, Math.sin(a) * size * 0.2, size * 0.17, 0, Math.PI * 2); c.fill(); c.stroke(); }
+        c.fillStyle = '#F6F3D4'; c.beginPath(); c.arc(0, 0, size * 0.1, 0, Math.PI * 2); c.fill(); c.stroke();
+      } else if (subtype === 'moon') {
+        c.beginPath(); c.arc(0, 0, size * 0.4, Math.PI * 0.35, Math.PI * 1.65, false);
+        c.arc(size * 0.14, 0, size * 0.32, Math.PI * 1.55, Math.PI * 0.45, true); c.closePath(); c.fill();
+      } else if (subtype === 'butterfly') {
+        c.fillStyle = '#B8D0E8';
+        [[-1, 0], [1, 0]].forEach(([d]) => { c.beginPath(); c.ellipse(d * size * 0.26, -size * 0.1, size * 0.24, size * 0.3, d * 0.5, 0, Math.PI * 2); c.fill(); c.stroke(); c.beginPath(); c.ellipse(d * size * 0.2, size * 0.2, size * 0.16, size * 0.2, -d * 0.4, 0, Math.PI * 2); c.fill(); c.stroke(); });
+        c.beginPath(); c.moveTo(0, -size * 0.3); c.lineTo(0, size * 0.32); c.stroke();
+      } else if (subtype === 'leaf') {
+        c.fillStyle = '#DEC8B0';
+        c.beginPath(); c.moveTo(-size * 0.35, size * 0.35); c.bezierCurveTo(-size * 0.5, -size * 0.2, 0, -size * 0.5, size * 0.4, -size * 0.4); c.bezierCurveTo(size * 0.45, 0, 0, size * 0.5, -size * 0.35, size * 0.35); c.fill(); c.stroke();
+        c.beginPath(); c.moveTo(-size * 0.35, size * 0.35); c.lineTo(size * 0.2, -size * 0.2); c.stroke();
+      } else if (subtype === 'snow') {
+        for (let i = 0; i < 3; i++) { const a = i * Math.PI / 3; c.beginPath(); c.moveTo(Math.cos(a) * size * 0.42, Math.sin(a) * size * 0.42); c.lineTo(-Math.cos(a) * size * 0.42, -Math.sin(a) * size * 0.42); c.stroke(); }
+        c.beginPath(); c.arc(0, 0, size * 0.07, 0, Math.PI * 2); c.fill();
+      }
+
+      return null;
+    }
+
+    function drawTextVector(c, item, canvasWidth) {
+      const fontSize = canvasWidth * 0.052 * SITE_TEXT_SETTINGS.wallpaperQuoteScale;
+      if (item.font === 'serif-italic') {
+        c.font = `italic 600 ${fontSize}px "Cormorant Garamond", "Prompt", serif`;
+      } else if (item.font === 'serif') {
+        c.font = `600 ${fontSize}px "Cormorant Garamond", "Prompt", serif`;
+      } else if (item.font === 'script') {
+        c.font = `400 ${fontSize * 1.35}px "Pinyon Script", "Prompt", cursive`;
+      } else {
+        c.font = `500 ${fontSize * 0.78}px "Plus Jakarta Sans", "Prompt", sans-serif`;
+      }
+
+      c.fillStyle = item.color;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(item.text, 0, 0);
+
+      const textW = c.measureText(item.text).width;
+      const textH = item.font === 'script' ? fontSize * 1.9 : fontSize * 1.3;
+      return { w: Math.max(textW, fontSize), h: textH };
+    }
+
+    function renderCanvas() {
+      const overlay = document.getElementById('lockscreenOverlay');
+      const showLock = document.getElementById('toggleLockscreen').checked;
+      overlay.style.display = showLock ? 'flex' : 'none';
+
+      drawScene(ctx, canvas.width, canvas.height, true);
+      renderLayerPanel();
+    }
+
+    // =========================================================================
+    // CANVAS INTERACTION: ลากย้าย / ย่อ-ขยาย / ลบ บนหน้าจอจำลองได้โดยตรง
+    //  - ลากตัวสติกเกอร์/ข้อความ  = ย้ายตำแหน่ง
+    //  - ลากปุ่ม ◢ มุมขวาล่าง    = ย่อ/ขยาย
+    //  - แตะปุ่ม × มุมขวาบน      = ลบ  (หรือกดปุ่ม Delete/Backspace บนคีย์บอร์ด)
+    //  - ใช้สองนิ้วถ่าง/หุบ หรือหมุนล้อเมาส์บนชิ้นที่เลือก = ย่อ/ขยาย
+    // =========================================================================
+    const SCALE_MIN = 0.3;
+    const SCALE_MAX = 4.0;
+    const activePointers = new Map();
+    let interaction = null;
+
+    // ทำให้มุมอยู่ในช่วง -180..180 และ (ถ้าต้องการ) ดูดเข้าใกล้ทุก 15° เพื่อจัดตรงง่าย
+    function normalizeRotation(deg, snap) {
+      let r = ((deg + 180) % 360 + 360) % 360 - 180;
+      if (snap) {
+        const near = Math.round(r / 15) * 15;
+        if (Math.abs(r - near) < 3) r = near;
+      }
+      return r;
+    }
+
+    function clampScale(v) {
+      return Math.max(SCALE_MIN, Math.min(SCALE_MAX, v));
+    }
+
+    // พิกัดเมาส์/นิ้ว -> พิกัดพิกเซลภายใน canvas
+    function getCanvasPoint(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) * (canvas.width / rect.width),
+        y: (e.clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function isOverHandle(p, h) {
+      if (!h) return false;
+      return Math.hypot(p.x - h.x, p.y - h.y) <= h.r * (window.matchMedia('(pointer:coarse)').matches ? 1.9 : 1.4);
+    }
+
+    // ตรวจว่าจุด p อยู่ในกรอบของชิ้นงาน (คำนวณรวมการหมุนและขนาดแล้ว)
+    function isOverItem(item, p) {
+      if (!item._box) return false;
+      const rad = (item.rotation * Math.PI) / 180;
+      const dx = p.x - item.x * canvas.width;
+      const dy = p.y - item.y * canvas.height;
+      const lx = (dx * Math.cos(rad) + dy * Math.sin(rad)) / item.scale;
+      const ly = (-dx * Math.sin(rad) + dy * Math.cos(rad)) / item.scale;
+      const tol = 8 / item.scale;
+      return Math.abs(lx) <= item._box.w / 2 + tol && Math.abs(ly) <= item._box.h / 2 + tol;
+    }
+
+    function findItemAt(p) {
+      for (let i = state.items.length - 1; i >= 0; i--) {
+        if (isOverItem(state.items[i], p)) return state.items[i];
+      }
+      return null;
+    }
+
+    function removeSelectedWithToast() {
+      deleteSelected();
+      showToast('ลบสติกเกอร์ออกแล้ว');
+    }
+
+    function onPointerDown(e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      const p = getCanvasPoint(e);
+      activePointers.set(e.pointerId, p);
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+
+      const sel = getSelectedItem();
+
+      // สองนิ้ว -> pinch zoom ชิ้นที่เลือกอยู่
+      if (activePointers.size === 2 && sel) {
+        const [a, b] = Array.from(activePointers.values());
+        interaction = {
+          type: 'pinch',
+          startDist: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+          startScale: sel.scale,
+          startAngle: Math.atan2(b.y - a.y, b.x - a.x),
+          startRot: sel.rotation
+        };
+        state.isDragging = true;
+        e.preventDefault();
+        return;
+      }
+      if (activePointers.size > 1) return;
+
+      if (sel && sel._handles) {
+        if (isOverHandle(p, sel._handles.del)) {
+          e.preventDefault();
+          activePointers.clear();
+          interaction = null;
+          removeSelectedWithToast();
+          return;
+        }
+        if (isOverHandle(p, sel._handles.rotate)) {
+          e.preventDefault();
+          const rcx = sel.x * canvas.width;
+          const rcy = sel.y * canvas.height;
+          interaction = {
+            type: 'rotate',
+            startAngle: Math.atan2(p.y - rcy, p.x - rcx),
+            startRot: sel.rotation
+          };
+          state.isDragging = true;
+          canvas.style.cursor = 'crosshair';
+          return;
+        }
+        if (isOverHandle(p, sel._handles.resize)) {
+          e.preventDefault();
+          const cx = sel.x * canvas.width;
+          const cy = sel.y * canvas.height;
+          interaction = {
+            type: 'resize',
+            startDist: Math.hypot(p.x - cx, p.y - cy) || 1,
+            startScale: sel.scale
+          };
+          state.isDragging = true;
+          canvas.style.cursor = 'nwse-resize';
+          return;
+        }
+      }
+
+      const found = findItemAt(p);
+      if (found) {
+        e.preventDefault();
+        state.selectedId = found.id;
+        interaction = {
+          type: 'drag',
+          offX: p.x - found.x * canvas.width,
+          offY: p.y - found.y * canvas.height
+        };
+        state.isDragging = true;
+        canvas.style.cursor = 'grabbing';
+      } else {
+        state.selectedId = null;
+        interaction = null;
+      }
+      updateSelectedToolbar();
+      renderCanvas();
+    }
+
+    function updateHoverCursor(p) {
+      const sel = getSelectedItem();
+      if (sel && sel._handles && isOverHandle(p, sel._handles.del)) {
+        canvas.style.cursor = 'pointer';
+      } else if (sel && sel._handles && isOverHandle(p, sel._handles.rotate)) {
+        canvas.style.cursor = 'crosshair';
+      } else if (sel && sel._handles && isOverHandle(p, sel._handles.resize)) {
+        canvas.style.cursor = 'nwse-resize';
+      } else if (findItemAt(p)) {
+        canvas.style.cursor = 'grab';
+      } else {
+        canvas.style.cursor = 'default';
+      }
+    }
+
+    function onPointerMove(e) {
+      const p = getCanvasPoint(e);
+      if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, p);
+
+      if (!interaction) {
+        if (e.pointerType === 'mouse') updateHoverCursor(p);
+        return;
+      }
+
+      const item = getSelectedItem();
+      if (!item) { interaction = null; return; }
+      e.preventDefault();
+
+      if (interaction.type === 'pinch') {
+        if (activePointers.size < 2) return;
+        const [a, b] = Array.from(activePointers.values());
+        const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        item.scale = clampScale(interaction.startScale * (dist / interaction.startDist));
+        const ang = Math.atan2(b.y - a.y, b.x - a.x);
+        item.rotation = normalizeRotation(interaction.startRot + ((ang - interaction.startAngle) * 180) / Math.PI, false);
+      } else if (interaction.type === 'rotate') {
+        const rcx = item.x * canvas.width;
+        const rcy = item.y * canvas.height;
+        const ang = Math.atan2(p.y - rcy, p.x - rcx);
+        item.rotation = normalizeRotation(interaction.startRot + ((ang - interaction.startAngle) * 180) / Math.PI, true);
+      } else if (interaction.type === 'resize') {
+        const cx = item.x * canvas.width;
+        const cy = item.y * canvas.height;
+        const dist = Math.hypot(p.x - cx, p.y - cy);
+        item.scale = clampScale(interaction.startScale * (dist / interaction.startDist));
+      } else if (interaction.type === 'drag') {
+        item.x = Math.max(0.02, Math.min(0.98, (p.x - interaction.offX) / canvas.width));
+        item.y = Math.max(0.02, Math.min(0.98, (p.y - interaction.offY) / canvas.height));
+      }
+      renderCanvas();
+    }
+
+    function onPointerUp(e) {
+      activePointers.delete(e.pointerId);
+      try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      if (activePointers.size === 0) {
+        interaction = null;
+        state.isDragging = false;
+        if (e.pointerType === 'mouse') updateHoverCursor(getCanvasPoint(e));
+      } else if (interaction && interaction.type === 'pinch') {
+        // นิ้วหนึ่งยกออก -> จบ pinch (กันไม่ให้ชิ้นงานกระโดด)
+        interaction = null;
+        state.isDragging = false;
+      }
+    }
+
+    canvas.addEventListener('pointerdown', onPointerDown);
+    canvas.addEventListener('pointermove', onPointerMove);
+    canvas.addEventListener('pointerup', onPointerUp);
+    canvas.addEventListener('pointercancel', onPointerUp);
+
+    // เมาส์: หมุนล้อบนชิ้นที่เลือกเพื่อย่อ/ขยาย (ไม่รบกวนการเลื่อนหน้าเว็บเมื่อเมาส์อยู่นอกชิ้นงาน)
+    canvas.addEventListener('wheel', (e) => {
+      const sel = getSelectedItem();
+      if (!sel) return;
+      const p = getCanvasPoint(e);
+      const over = isOverItem(sel, p) ||
+        (sel._handles && (isOverHandle(p, sel._handles.del) || isOverHandle(p, sel._handles.resize)));
+      if (!over) return;
+      e.preventDefault();
+      sel.scale = clampScale(sel.scale * (e.deltaY < 0 ? 1.06 : 0.94));
+      renderCanvas();
+    }, { passive: false });
+
+    // คีย์บอร์ด: Delete / Backspace ลบชิ้นที่เลือก (ยกเว้นตอนกำลังพิมพ์ในช่องข้อความ)
+    window.addEventListener('keydown', (e) => {
+      if (!state.selectedId) return;
+      if (e.key !== 'Delete' && e.key !== 'Backspace') return;
+      const t = e.target;
+      if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+      e.preventDefault();
+      removeSelectedWithToast();
+    });
+
+    // =========================================================================
+    // HIGH-RESOLUTION PNG EXPORT & TOAST HELPER
+    // =========================================================================
+    function downloadWallpaper() {
+      const spec = getCurrentModelSpec();
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = spec.width;
+      exportCanvas.height = spec.height;
+      const exportCtx = exportCanvas.getContext('2d');
+
+      drawScene(exportCtx, spec.width, spec.height, false);
+
+      const link = document.createElement('a');
+      link.download = `cryingg-home-${spec.id}-wallpaper.png`;
+      link.href = exportCanvas.toDataURL('image/png');
+      link.click();
+
+      showToast(`ดาวน์โหลดวอลเปเปอร์ ${spec.name} (${spec.width}×${spec.height}px) ฟรีสำเร็จ!`);
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3400);
+    }
+
+    window.addEventListener('load', init);
+  </script>
+</body>
+</html>
