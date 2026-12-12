@@ -95,15 +95,16 @@
       background: linear-gradient(115deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 34%, rgba(255,255,255,0) 70%, rgba(255,255,255,.05) 100%); }
     #statusBar { text-shadow: 0 0 4px rgba(255,255,255,.35); }
     /* ===== มือถือ (<768px): เรียงตั้ง ภาพจำลองเต็มกว้าง + แท็บเครื่องมือ + ปุ่มดาวน์โหลดลอยล่าง (คอม/ไอแพดไม่เปลี่ยน) ===== */
-    @media (min-width: 768px) { #phoneTabs { display: none !important; } #phoneTabs + div { margin-top: 0 !important; } }
-    @media (max-width: 767px) {
+    @media (min-width: 1024px) { #phoneTabs { display: none !important; } #phoneTabs + div { margin-top: 0 !important; } }
+    /* มือถือ + ไอแพด (<1024px): เรียงตั้งให้ภาพจำลองกว้างไม่บีบ — คอม (>=1024px) ไม่เปลี่ยน */
+    @media (max-width: 1023px) {
       #studio { --k: 0.95; }
       #studioGrid { display: flex !important; flex-direction: column; gap: 10px !important; }
       #studioLeft, #studioRight { display: contents !important; }
-      #studioLeft > div:nth-child(1) { order: 1; margin: 0 !important; }
-      #deviceStage { order: 2; border-radius: 24px; }
-      #studioLeft > div:nth-child(3) { order: 2; justify-content: center; }
-      #layerPanel { order: 3; margin-top: 0 !important; }
+      #layerPanel { order: 1; margin: 0 !important; }
+      #deviceControls { order: 2; margin: 0 !important; }
+      #deviceStage { order: 3; border-radius: 24px; }
+      #resolutionRow { order: 3; justify-content: center; margin-top: 0 !important; }
       #phoneTabs { order: 4; }
       #phoneTabs button { font-size: 13px; padding: 9px 2px; border-radius: 12px; font-weight: 500; color: #000; background: #fff; }
       #studioRight[data-tab="templates"] #phoneTabs [data-tabbtn="templates"],
@@ -123,6 +124,17 @@
         box-shadow: 0 10px 24px rgba(62,42,28,.35), 0 2px 0 rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.22) !important; }
       #deviceModelSelect { min-width: 0 !important; width: 100%; }
     }
+    /* ไอแพด (768–1023px): จัดทุกอย่างเป็นคอลัมน์กลางกว้างพอดี ไม่บีบ */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      #layerPanel, #deviceControls, #deviceStage, #resolutionRow, #phoneTabs,
+      #studioRight > [data-panel], #studioLeft > button { width: 100%; max-width: 640px; align-self: center; }
+      #studioLeft > button { max-width: 480px; }
+      #phoneTabs button { font-size: 14px; padding: 11px 2px; }
+      #stickerButtonsGrid { gap: 10px !important; }
+    }
+    /* แผงลำดับชั้น (ย่อให้กะทัดรัด) */
+    #layerPanel .lyr-btn { width: 28px; height: 26px; font-size: 13px; border-radius: 8px; }
+    #layerList { scrollbar-width: thin; }
     .sticker-tile svg { width: 100% !important; height: 100% !important; }
     .lyr-btn { width: 36px; height: 32px; border-radius: 10px; background: #fff; border: 1px solid rgba(84,58,40,.15); font-size: 15px; line-height: 1; }
     .lyr-btn:hover:not(:disabled) { background: #F5F1EB; }
@@ -274,6 +286,16 @@
   <!-- =====================================================================
        1. TOP NAVIGATION BAR
        ===================================================================== -->
+  <!-- หน้าต่างสำรอง: กดค้างที่รูปเพื่อบันทึกลงอัลบั้ม (ใช้เมื่อเปิดหน้าต่างแชร์ไม่ได้) -->
+  <div id="saveSheet" class="hidden fixed inset-0 z-[80] bg-black/60 flex items-end sm:items-center justify-center p-3" onclick="if(event.target===this)closeSaveSheet()">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-4 shadow-2xl text-center">
+      <p class="font-semibold text-black text-[15px] mb-1">บันทึกรูปลงอัลบั้ม</p>
+      <p class="text-[13px] text-black/70 mb-3 leading-relaxed">กดค้างที่รูป แล้วเลือก “เพิ่มไปยังรูปภาพ” (iPhone / iPad) หรือ “ดาวน์โหลดรูปภาพ” (Android)</p>
+      <img id="saveSheetImg" class="mx-auto max-h-[55vh] w-auto rounded-2xl border border-espresso/10" alt="wallpaper" />
+      <button type="button" onclick="closeSaveSheet()" class="mt-3 w-full py-2.5 rounded-full bg-espresso text-cream text-sm font-medium">ปิด</button>
+    </div>
+  </div>
+
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-black/10 text-black">
     <div class="max-w-6xl mx-auto px-3 sm:px-8 h-16 flex items-center justify-between gap-2">
       
@@ -305,8 +327,18 @@
 
       <!-- Center Navigation Links -->
       <nav id="mainNav" class="hidden lg:flex items-center gap-3 xl:gap-5 text-[12px] xl:text-[13px] uppercase tracking-[0.06em] xl:tracking-[0.12em] font-medium text-black/80 whitespace-nowrap"></nav>
+
+      <!-- มือถือ (<768px): เมนูแบบดรอปดาวน์ ไม่ล้นกรอบจอ -->
+      <button id="navMenuBtn" type="button" onclick="toggleNavMenu(event)" aria-expanded="false" aria-controls="navDropdown" class="md:hidden shrink-0 flex items-center gap-1.5 pl-4 pr-3 py-2 rounded-full border border-black/15 bg-white text-[13px] font-medium text-black active:scale-95 transition">
+        <span>เมนู</span>
+        <svg id="navMenuChevron" class="pointer-events-none w-4 h-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
 </div>
-<nav id="mobileNav" class="lg:hidden flex gap-5 overflow-x-auto px-4 pb-2 text-[13px] whitespace-nowrap text-black/80"></nav>
+<!-- ไอแพด (768–1023px): แถบเลื่อนแนวนอนเหมือนเดิม -->
+<nav id="mobileNav" class="hidden md:flex lg:hidden gap-5 overflow-x-auto px-4 pb-2 text-[13px] whitespace-nowrap text-black/80"></nav>
+<div id="navDropdown" class="hidden md:hidden absolute left-3 right-3 top-full mt-1.5 z-50 bg-white border border-black/10 rounded-2xl shadow-xl p-2 max-h-[70vh] overflow-y-auto">
+  <nav id="navDropdownList" class="flex flex-col"></nav>
+</div>
   </header>
 
   <!-- =====================================================================
@@ -619,11 +651,24 @@
     </div>
 
     <div class="bg-white/95 border border-espresso/15 rounded-[28px] shadow-xl p-3 sm:p-6 lg:p-10">
-      <div id="studioGrid" class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 lg:gap-10 items-start">
+      <div id="studioGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-10 items-start">
         
         <!-- LEFT: Live Interactive Device Preview (5 cols) -->
-        <div id="studioLeft" class="md:col-span-5 flex flex-col items-center w-full sticky top-[92px] lg:top-20 z-30 bg-white pb-2 md:self-start">
-          <div class="w-full space-y-1.5 mb-2 md:space-y-2.5 md:mb-4 bg-cream p-2 md:p-3 rounded-2xl border border-espresso/10">
+        <div id="studioLeft" class="lg:col-span-5 flex flex-col items-center w-full sticky top-[92px] lg:top-20 z-30 bg-white pb-2 lg:self-start">
+          <!-- ลำดับชั้น (ย้ายมาไว้ด้านบนสุด + ย่อให้กะทัดรัด) -->
+          <div id="layerPanel" class="w-full mb-2 md:mb-3 bg-cream/80 border border-espresso/10 rounded-xl px-2 py-1.5">
+            <div class="flex items-center justify-between gap-1.5 mb-1">
+              <span class="text-[12px] font-semibold text-black leading-tight" data-t="layers.title"></span>
+              <div class="flex gap-0.5 shrink-0">
+                <button id="btnLayerBack" onclick="moveLayer('back')" title="ไว้ล่างสุด" class="lyr-btn">⤓</button>
+                <button id="btnLayerDown" onclick="moveLayer('down')" title="ลงหนึ่งชั้น" class="lyr-btn">↓</button>
+                <button id="btnLayerUp" onclick="moveLayer('up')" title="ขึ้นหนึ่งชั้น" class="lyr-btn">↑</button>
+                <button id="btnLayerFront" onclick="moveLayer('front')" title="ไว้บนสุด" class="lyr-btn">⤒</button>
+              </div>
+            </div>
+            <div id="layerList" class="flex gap-1 overflow-x-auto pb-0.5"></div>
+          </div>
+          <div id="deviceControls" class="w-full space-y-1.5 mb-2 md:space-y-2.5 md:mb-4 bg-cream p-2 md:p-3 rounded-2xl border border-espresso/10">
             <div class="grid grid-cols-3 gap-1 bg-white/80 p-1 rounded-xl border border-espresso/10">
               <button onclick="selectCategory('iphone')" id="catIphoneBtn" class="py-1.5 rounded-lg text-sm font-medium bg-espresso text-white transition">
                 iPhone
@@ -688,22 +733,9 @@
             </div>
           </div>
 
-          <div class="w-full flex items-center justify-between text-[13px] text-black mt-2.5 px-1">
+          <div id="resolutionRow" class="w-full flex items-center justify-between text-[13px] text-black mt-2.5 px-1">
             <span id="resolutionLabel">ขนาดไฟล์: 1320 × 2868 px</span>
             <span class="hidden md:inline">ลากย้าย • ◢ ย่อ/ขยาย • ↻ หมุน • × ลบ</span>
-          </div>
-
-          <div id="layerPanel" class="hidden w-full mt-2 bg-cream/80 border border-espresso/10 rounded-2xl p-2">
-            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
-              <span class="text-[13px] font-semibold text-black leading-tight" data-t="layers.title"></span>
-              <div class="flex gap-1 shrink-0">
-                <button id="btnLayerBack" onclick="moveLayer('back')" title="ไว้ล่างสุด" class="lyr-btn">⤓</button>
-                <button id="btnLayerDown" onclick="moveLayer('down')" title="ลงหนึ่งชั้น" class="lyr-btn">↓</button>
-                <button id="btnLayerUp" onclick="moveLayer('up')" title="ขึ้นหนึ่งชั้น" class="lyr-btn">↑</button>
-                <button id="btnLayerFront" onclick="moveLayer('front')" title="ไว้บนสุด" class="lyr-btn">⤒</button>
-              </div>
-            </div>
-            <div id="layerList" class="flex gap-1.5 overflow-x-auto pb-1"></div>
           </div>
 
           <button onclick="downloadWallpaper()" class="mt-2 md:mt-3.5 w-full py-2.5 md:py-3.5 px-6 rounded-full bg-espresso hover:bg-espressoDark text-cream font-medium text-base shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2.5 group">
@@ -715,8 +747,8 @@
         </div>
 
         <!-- RIGHT: Customization Controls (7 cols) -->
-        <div id="studioRight" data-tab="stickers" class="md:col-span-7 space-y-4 md:space-y-5">
-          <div id="phoneTabs" class="md:hidden grid grid-cols-4 gap-1 p-1 bg-cream rounded-2xl border border-espresso/10">
+        <div id="studioRight" data-tab="stickers" class="lg:col-span-7 space-y-4 md:space-y-5">
+          <div id="phoneTabs" class="lg:hidden grid grid-cols-4 gap-1 p-1 bg-cream rounded-2xl border border-espresso/10">
             <button type="button" data-tabbtn="templates" onclick="setPhoneTab('templates')">เทมเพลต</button>
             <button type="button" data-tabbtn="bg" onclick="setPhoneTab('bg')">พื้นหลัง</button>
             <button type="button" data-tabbtn="stickers" onclick="setPhoneTab('stickers')">สติกเกอร์</button>
@@ -728,7 +760,7 @@
               <span class="text-sm font-semibold uppercase tracking-wider text-black">เทมเพลตสำเร็จรูป (คลิกเพื่อใช้ทันที)</span>
               <button onclick="resetCanvas()" class="text-[13px] text-black hover:text-black underline">ล้างทั้งหมด</button>
             </div>
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">
               <button onclick="applyPreset('coquette')" class="p-2.5 rounded-xl bg-white border border-espresso/15 hover:border-espresso text-left transition shadow-sm">
                 <div class="w-full h-3 rounded-full bg-cream border border-espresso/10 mb-1.5"></div>
                 <p class="text-sm font-medium text-black">Coquette Bow</p>
@@ -798,8 +830,12 @@
             </div>
             
             <div class="mb-3 rounded-xl bg-white/70 border border-espresso/10 px-3.5 py-2.5">
-              <p class="font-serif italic text-base text-black leading-snug" data-t="stickers.seasonTitle"></p>
-              <p class="text-[13px] text-black/70 mt-0.5 leading-relaxed" data-t="stickers.seasonDesc"></p>
+              <label for="seasonSelect" class="block text-[12px] uppercase tracking-wider text-black/60 font-semibold mb-1.5">เลือกชุดสติกเกอร์ประจำซีซัน</label>
+              <div class="relative">
+                <select id="seasonSelect" onchange="setStickerSeason(this.value)" class="w-full appearance-none pl-3.5 pr-10 py-2.5 rounded-xl bg-white border border-espresso/20 font-serif italic text-base text-black focus:outline-none focus:border-espresso cursor-pointer"></select>
+                <svg class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-black/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+              </div>
+              <p id="seasonDesc" class="text-[13px] text-black/70 mt-2 leading-relaxed"></p>
             </div>
             <div id="stickerButtonsGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5"></div>
           </div>
@@ -850,7 +886,20 @@
       </div>
 
       <!-- Category Filter Tabs -->
-      <div class="flex flex-wrap items-center justify-center gap-2 mb-10">
+      <!-- มือถือ (<768px): ดรอปดาวน์ -->
+      <div class="md:hidden relative max-w-xs mx-auto mb-8">
+        <label for="shopCategorySelect" class="sr-only">เลือกหมวดสินค้า</label>
+        <select id="shopCategorySelect" onchange="filterShopCategory(this.value)" class="w-full appearance-none pl-5 pr-11 py-3 rounded-full bg-espresso text-cream text-sm font-medium shadow-sm focus:outline-none cursor-pointer">
+          <option value="all" style="color:#000;background:#fff">ทั้งหมด (All)</option>
+          <option value="sticker" style="color:#000;background:#fff">สติกเกอร์ (Stickers)</option>
+          <option value="necklace" style="color:#000;background:#fff">สร้อยคอ (Necklaces)</option>
+          <option value="bracelet" style="color:#000;background:#fff">สร้อยข้อมือ (Bracelets)</option>
+        </select>
+        <svg class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-cream" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+
+      <!-- iPad / คอม: ปุ่มแท็บเหมือนเดิม -->
+      <div class="hidden md:flex flex-wrap items-center justify-center gap-2 mb-10">
         <button onclick="filterShopCategory('all')" id="shop-tab-all" class="shop-tab px-5 py-2 rounded-full text-sm font-medium bg-espresso text-cream shadow-sm transition">
           ทั้งหมด (All)
         </button>
@@ -1033,7 +1082,7 @@
        ===================================================================== -->
   <section id="donate" class="bg-blue-stripes py-8 sm:py-10 px-4 sm:px-8">
     <div class="max-w-3xl mx-auto">
-      <div class="bg-white/95 backdrop-blur-sm rounded-2xl sm:rounded-full shadow-md border border-espresso/15 px-5 py-4 sm:px-7 sm:py-3.5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="bg-white/95 backdrop-blur-sm rounded-3xl sm:rounded-full shadow-md border border-espresso/15 px-4 py-4 sm:px-7 sm:py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 overflow-hidden">
         
         <!-- Left: Small Compact QR Box -->
         <div class="w-16 h-16 sm:w-[70px] sm:h-[70px] shrink-0 bg-cream/90 border border-dashed border-espresso/25 rounded-xl p-1 flex items-center justify-center overflow-hidden relative">
@@ -1055,30 +1104,30 @@
         </div>
 
         <!-- Center: Title & Short Horizontal Note -->
-        <div class="flex-1 min-w-0 text-center sm:text-left">
+        <div class="w-full sm:w-auto flex-1 min-w-0 text-center sm:text-left">
           <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <h2 class="font-serif text-xl sm:text-2xl text-black font-medium leading-tight"><span data-t="donate.title">กล่องโดเนท <span class="italic font-semibold">ค่าขนม</span> ให้นักวาด</span></h2>
-            <span id="donateAccountName" class="text-[12px] px-2.5 py-0.5 rounded-full bg-butter border border-espresso/10 text-black font-medium">
+            <span id="donateAccountName" class="max-w-full break-words text-[12px] px-2.5 py-0.5 rounded-full bg-butter border border-espresso/10 text-black font-medium">
               cryingg.home studio
             </span>
           </div>
-          <p id="donateMessageText" class="text-[11px] text-black font-light mt-1 truncate sm:whitespace-normal">
+          <p id="donateMessageText" class="text-[11px] text-black font-light mt-1 leading-relaxed whitespace-normal break-words">
             วอลเปเปอร์ทุกชิ้นแจกฟรี 100% หากชอบผลงาน สามารถสแกน QR 
             หรือคัดลอกเลขเพื่อเลี้ยงขนมสตูดิโอได้นะคะ
           </p>
         </div>
 
         <!-- Right: Compact PromptPay Number & Copy Button -->
-        <div class="bg-cream/90 border border-espresso/15 rounded-full pl-3.5 pr-1.5 py-1.5 flex items-center gap-2.5 shrink-0">
+        <div class="w-full sm:w-auto max-w-full bg-cream/90 border border-espresso/15 rounded-full pl-4 pr-1.5 py-1.5 flex items-center justify-between gap-2.5 sm:shrink-0">
           <div class="text-left leading-tight">
             <span id="donateAccountType" class="text-[9px] uppercase tracking-wider text-black font-semibold block">
               PROMPTPAY
             </span>
-            <span id="donateAccountNumber" class="font-mono text-sm sm:text-base font-bold text-black tracking-wide">
+            <span id="donateAccountNumber" class="font-mono text-sm sm:text-base font-bold text-black tracking-wide whitespace-nowrap">
               089-123-4567
             </span>
           </div>
-          <button id="copyDonateBtn" onclick="copyDonateNumber()" class="px-3 py-1.5 rounded-full bg-espresso hover:bg-espressoDark text-cream text-[13px] font-medium transition">
+          <button id="copyDonateBtn" onclick="copyDonateNumber()" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-espresso hover:bg-espressoDark text-cream text-[13px] font-medium transition">
             คัดลอกเลข
           </button>
         </div>
@@ -1199,7 +1248,7 @@
   "footer.about": "สตูดิโอทำวอลเปเปอร์แจกฟรีสำหรับ iPhone, Android และ iPad ออกแบบด้วยความตั้งใจเพื่อให้ทุกครั้งที่เปิดหน้าจอของคุณเต็มไปด้วยความสบายใจ",
   "stickers.seasonTitle": "✦ ซีซันนี้ · Winter Dreamland (ธ.ค. 2026)",
   "stickers.seasonDesc": "ทุกเทศกาล ทุกซีซัน มีสติกเกอร์ชุดใหม่รอคุณอยู่ — ธีมจะผลัดเปลี่ยนไปตามฤดูกาล เหมือนหน้าสมุดไดอารี่เล่มใหม่ที่รอให้คุณมาแต่งแต้ม",
-  "layers.title": "ลำดับชั้น (บนสุด → ล่างสุด) · แตะเพื่อเลือก"
+  "layers.title": "ลำดับชั้น (บนสุด → ล่างสุด)"
 };
 
     let previewScale = 1;
@@ -1210,7 +1259,30 @@
       });
       const html = NAV_LINKS.map(l => `<a href="${l.href}" class="hover:text-black transition${l.active ? ' font-semibold underline underline-offset-4 decoration-black/40' : ''}">${l.label}</a>`).join('');
       ['mainNav', 'mobileNav'].forEach(id => { const n = document.getElementById(id); if (n) n.innerHTML = html; });
+      const dd = document.getElementById('navDropdownList');
+      if (dd) dd.innerHTML = NAV_LINKS.map(l => `<a href="${l.href}" onclick="closeNavMenu()" class="px-4 py-3 rounded-xl text-[15px] text-black hover:bg-cream active:bg-cream transition${l.active ? ' font-semibold bg-cream' : ''}">${l.label}</a>`).join('');
     }
+
+    // เมนูมือถือแบบดรอปดาวน์
+    function setNavMenu(open) {
+      const dd = document.getElementById('navDropdown'), btn = document.getElementById('navMenuBtn'), chev = document.getElementById('navMenuChevron');
+      if (!dd || !btn) return;
+      dd.classList.toggle('hidden', !open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (chev) chev.style.transform = open ? 'rotate(180deg)' : '';
+    }
+    function toggleNavMenu(e) {
+      if (e) e.stopPropagation();
+      const dd = document.getElementById('navDropdown');
+      setNavMenu(dd.classList.contains('hidden'));
+    }
+    function closeNavMenu() { setNavMenu(false); }
+    document.addEventListener('click', e => {
+      const dd = document.getElementById('navDropdown');
+      if (dd && !dd.classList.contains('hidden') && !dd.contains(e.target)) closeNavMenu();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNavMenu(); });
+    window.addEventListener('resize', () => { if (window.innerWidth >= 768) closeNavMenu(); });
 
     // ย่อพรีวิวมือถืออัตโนมัติให้เห็นเครื่องครบทั้งเครื่องบนจอเล็ก/iPad
     function fitPreview() {
@@ -1218,9 +1290,11 @@
       if (!b || !st) return;
       b.style.transform = 'none';
       const phone = window.innerWidth < 768;
-      const byH = (window.innerHeight * (phone ? 0.46 : 0.7)) / b.offsetHeight;
+      const stacked = window.innerWidth < 1024;   // มือถือ + ไอแพดแนวตั้ง
+      const byH = (window.innerHeight * (phone ? 0.46 : (stacked ? 0.6 : 0.7))) / b.offsetHeight;
       const byW = (st.clientWidth - 14) / b.offsetWidth;
-      previewScale = Math.max(0.3, Math.min(1, byH, byW));
+      const maxScale = (stacked && !phone) ? 1.2 : 1;   // ไอแพดขยายได้นิดหน่อยให้ไม่ดูเล็ก/บีบ
+      previewScale = Math.max(0.3, Math.min(maxScale, byH, byW));
       b.style.transformOrigin = 'top center';
       b.style.transform = `scale(${previewScale})`;
       st.style.height = Math.round(b.offsetHeight * previewScale + (phone ? 12 : 28)) + 'px';
@@ -1290,6 +1364,58 @@
       { id: 'leaf',      label: 'Leaf',         png: '' },
       { id: 'snow',      label: 'Snowflake',    png: '' },
     ];
+
+    // -------------------------------------------------------------------------
+    // 1.2 ซีซันสติกเกอร์ (ดรอปดาวน์ในสตูดิโอ) — จัดการได้ที่นี่
+    //   • เพิ่ม/ลบ/เปลี่ยนชื่อซีซันได้ใน STICKER_SEASONS
+    //   • stickers: ใส่ id จาก CUSTOM_STICKERS ด้านบน (ใส่ซ้ำข้ามซีซันได้)
+    //   • ทุกซีซันต้องมีสติกเกอร์ "จำนวนเท่ากัน" = SEASON_STICKER_COUNT (ถ้าไม่เท่า จะมีเตือนใน Console)
+    //   • ปุ่มปฏิทินทั้งเดือนอยู่ช่องแรกทุกซีซันเสมอ (ไม่นับรวมในจำนวนนี้)
+    // -------------------------------------------------------------------------
+    const SEASON_STICKER_COUNT = 11;
+    const DEFAULT_SEASON_ID = 'winter';
+    const STICKER_SEASONS = [
+      { id: 'winter', title: 'Winter Dreamland', period: 'ธ.ค. 2026',
+        desc: 'ธีมหน้าหนาว หิมะ ดาว และเครื่องดื่มอุ่นๆ — ทุกเทศกาล ทุกซีซัน มีสติกเกอร์ชุดใหม่รอคุณอยู่',
+        stickers: ['snow', 'star', 'moon', 'cloud', 'coffee', 'heart', 'bow', 'wax', 'sparkle', 'note', 'stamp'] },
+      { id: 'spring', title: 'Spring Bloom', period: 'มี.ค. 2027',
+        desc: 'ธีมดอกไม้และผีเสื้อ โทนพาสเทลสดใสต้อนรับฤดูใบไม้ผลิ',
+        stickers: ['flower', 'butterfly', 'leaf', 'heart', 'bow', 'sparkle', 'polaroid', 'cloud', 'tear', 'clip', 'stamp'] },
+      { id: 'summer', title: 'Summer Breeze', period: 'มิ.ย. 2027',
+        desc: 'ธีมลมร้อนสบายๆ กาแฟเย็น ท้องฟ้า และภาพถ่ายโพลารอยด์',
+        stickers: ['coffee', 'cloud', 'star', 'butterfly', 'polaroid', 'sparkle', 'flower', 'leaf', 'heart', 'tear', 'note'] },
+      { id: 'autumn', title: 'Autumn Diary', period: 'ก.ย. 2027',
+        desc: 'ธีมใบไม้ร่วง สมุดไดอารี่ และกาแฟอุ่นๆ โทนน้ำตาลอบอุ่น',
+        stickers: ['leaf', 'moon', 'coffee', 'note', 'clip', 'stamp', 'wax', 'polaroid', 'heart', 'star', 'cloud'] }
+    ];
+    let currentSeasonId = DEFAULT_SEASON_ID;
+    function getCurrentSeason() {
+      return STICKER_SEASONS.find(s => s.id === currentSeasonId) || STICKER_SEASONS[0];
+    }
+    function getSeasonStickers() {
+      return getCurrentSeason().stickers.map(id => CUSTOM_STICKERS.find(s => s.id === id)).filter(Boolean);
+    }
+    function initSeasonSelect() {
+      const sel = document.getElementById('seasonSelect');
+      if (!sel) return;
+      STICKER_SEASONS.forEach(s => {
+        if (s.stickers.length !== SEASON_STICKER_COUNT) {
+          console.warn(`[STICKER_SEASONS] ซีซัน "${s.id}" มี ${s.stickers.length} ชิ้น แต่ควรมี ${SEASON_STICKER_COUNT} ชิ้นเท่ากันทุกซีซัน`);
+        }
+      });
+      sel.innerHTML = STICKER_SEASONS.map(s => `<option value="${s.id}">✦ ${s.title} · ${s.period}</option>`).join('');
+      sel.value = getCurrentSeason().id;
+      updateSeasonDesc();
+    }
+    function updateSeasonDesc() {
+      const el = document.getElementById('seasonDesc');
+      if (el) el.textContent = getCurrentSeason().desc;
+    }
+    function setStickerSeason(id) {
+      currentSeasonId = id;
+      updateSeasonDesc();
+      renderStickerButtons();
+    }
 
     // 4. ตั้งค่ารายละเอียดสินค้า Studio Shop (สัดส่วนภาพ 1:1 เหมือน IG, ชิ้นแรกสุดมีป้าย NEW)
     const INSTAGRAM_DEFAULT_URL = 'https://instagram.com';
@@ -1438,6 +1564,7 @@
       applyTextSettings();
       applyConfiguredImages();
       preloadCustomStickers();
+      initSeasonSelect();
       renderStickerButtons();
       renderStudioShop('all');
       initQuiz();
@@ -1555,7 +1682,7 @@ snow: `<svg class="text-black" viewBox="0 0 24 24" fill="none" stroke="currentCo
       `;
 
       const buttons = [calendarBtnHtml];
-      CUSTOM_STICKERS.forEach(sticker => {
+      getSeasonStickers().forEach(sticker => {
         const displayLabel = sticker.label || sticker.id;
 
         const previewVisual = sticker.png
@@ -1619,6 +1746,8 @@ snow: `<svg class="text-black" viewBox="0 0 24 24" fill="none" stroke="currentCo
 
     function filterShopCategory(cat) {
       currentShopCategory = cat;
+      const shopSel = document.getElementById('shopCategorySelect');
+      if (shopSel) shopSel.value = cat;
       document.querySelectorAll('.shop-tab').forEach(btn => {
         btn.className = 'shop-tab px-5 py-2 rounded-full text-sm font-medium bg-cream text-black border border-espresso/15 hover:bg-creamDark transition';
       });
@@ -2126,6 +2255,14 @@ snow: `<svg class="text-black" viewBox="0 0 24 24" fill="none" stroke="currentCo
         ? (SITE_IMAGES.freebiePhonePng || document.getElementById('freebiePhoneImg')?.getAttribute('src'))
         : (SITE_IMAGES.freebieIpadPng || document.getElementById('freebieIpadImg')?.getAttribute('src'));
 
+      if (customSrc && isTouchDevice()) {
+        const fname = type === 'mobile' ? 'cryingg-home-mobile-freebie.png' : 'cryingg-home-ipad-freebie.png';
+        fetch(customSrc).then(r => r.blob())
+          .then(b => saveImageToAlbum(b, fname, 'บันทึกวอลเปเปอร์ประจำเดือนเรียบร้อยแล้ว!'))
+          .catch(() => openSaveSheet(customSrc));
+        return;
+      }
+
       if (customSrc) {
         const link = document.createElement('a');
         link.download = type === 'mobile' ? 'cryingg-home-mobile-freebie.png' : 'cryingg-home-ipad-freebie.png';
@@ -2318,8 +2455,11 @@ snow: `<svg class="text-black" viewBox="0 0 24 24" fill="none" stroke="currentCo
       const list = document.getElementById('layerList');
       if (!panel || !list) return;
       if (!state.items.length) {
-        panel.classList.add('hidden');
-        layerPanelKey = '';
+        if (layerPanelKey !== 'empty') {
+          layerPanelKey = 'empty';
+          list.innerHTML = '<span class="text-[12px] text-black/50 py-1 whitespace-nowrap">ยังไม่มีชิ้นงาน · เพิ่มสติกเกอร์หรือข้อความได้เลย</span>';
+        }
+        updateLayerButtons();
         return;
       }
       updateLayerButtons();
@@ -2334,7 +2474,7 @@ snow: `<svg class="text-black" viewBox="0 0 24 24" fill="none" stroke="currentCo
           ? 'bg-espresso text-white border-espresso'
           : 'bg-white text-black border-espresso/15 hover:bg-cream';
         const label = getItemLabel(it).replace(/</g, '&lt;');
-        return `<button type="button" onclick="selectItemById(${it.id})" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg border text-[13px] ${cls}"><span class="opacity-60 mr-1">${i + 1}</span>${label}</button>`;
+        return `<button type="button" onclick="selectItemById(${it.id})" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg border text-[12px] ${cls}"><span class="opacity-60 mr-1">${i + 1}</span>${label}</button>`;
       }).join('');
     }
 
@@ -3074,6 +3214,37 @@ snow: `<svg class="text-black" viewBox="0 0 24 24" fill="none" stroke="currentCo
     // =========================================================================
     // HIGH-RESOLUTION PNG EXPORT & TOAST HELPER
     // =========================================================================
+    // ---- มือถือ/ไอแพด: ส่งรูปเข้าหน้าต่างแชร์ของเครื่อง → เลือก "บันทึกรูปภาพ" เพื่อเก็บลงอัลบั้ม (คอมใช้ดาวน์โหลดเหมือนเดิม) ----
+    function isTouchDevice() {
+      const ua = navigator.userAgent || '';
+      return /iPhone|iPad|iPod|Android/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+    function canvasToBlob(c) {
+      return new Promise(resolve => c.toBlob(b => resolve(b), 'image/png'));
+    }
+    async function saveImageToAlbum(blob, filename, okMsg) {
+      try {
+        const file = new File([blob], filename, { type: blob.type || 'image/png' });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: 'cryingg.home wallpaper' });
+          showToast(okMsg);
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;   // ผู้ใช้กดยกเลิกเอง
+      }
+      openSaveSheet(URL.createObjectURL(blob));
+    }
+    function openSaveSheet(src) {
+      const img = document.getElementById('saveSheetImg');
+      if (!img) return;
+      img.src = src;
+      document.getElementById('saveSheet').classList.remove('hidden');
+    }
+    function closeSaveSheet() {
+      document.getElementById('saveSheet').classList.add('hidden');
+    }
+
     function downloadWallpaper() {
       const spec = getCurrentModelSpec();
       const exportCanvas = document.createElement('canvas');
@@ -3082,6 +3253,13 @@ snow: `<svg class="text-black" viewBox="0 0 24 24" fill="none" stroke="currentCo
       const exportCtx = exportCanvas.getContext('2d');
 
       drawScene(exportCtx, spec.width, spec.height, false);
+
+      if (isTouchDevice()) {
+        canvasToBlob(exportCanvas).then(blob => {
+          if (blob) saveImageToAlbum(blob, `cryingg-home-${spec.id}-wallpaper.png`, `บันทึกวอลเปเปอร์ ${spec.name} เรียบร้อยแล้ว!`);
+        });
+        return;
+      }
 
       const link = document.createElement('a');
       link.download = `cryingg-home-${spec.id}-wallpaper.png`;
