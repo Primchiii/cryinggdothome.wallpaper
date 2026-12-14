@@ -276,7 +276,43 @@
     ::-webkit-scrollbar-thumb { background: #DEC8B0; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #543A28; }
 
-    /* ===== ความเสถียร: กันหน้าเว็บกระตุก/ขยับตอนมีป็อปอัพ ===== */
+    /* ===== แผงเลือกรุ่นแบบกะทัดรัด ===== */
+    #deviceControls #deviceModelSelect { padding-top: 5px; padding-bottom: 5px; }
+    @media (pointer: coarse) {
+      #studio #deviceControls button:not([title]), #studio #deviceControls select { min-height: 34px; }
+      #studio #deviceControls select { font-size: 16px; }
+    }
+
+    /* ===== ช่องข้อความ: ขนาดคงที่ ไม่ยืด/หดตอนพิมพ์ + ตัวอย่างจางๆ ===== */
+    #quoteInput { height: 62px; line-height: 1.35; resize: none; overflow-y: auto; }
+    #quoteInput::placeholder { color: rgba(0,0,0,.30); font-style: italic; }
+    #quoteInput.nudge { border-color: #C0504D !important; box-shadow: 0 0 0 3px rgba(192,80,77,.18) !important; }
+    #textEditModeBadge.hidden { display: inline-block !important; visibility: hidden; }
+
+    /* ปุ่มฟอนต์เฉพาะร้าน (ปักหมุดไว้บนสุด) */
+    #brandFontBtn { background: linear-gradient(135deg, #FFFFFF 0%, #FBF6EA 100%); border: 1.5px solid rgba(84,58,40,.42); }
+    #brandFontBtn[data-on="1"] { background: #543A28; border-color: #543A28; color: #F5F1EB; }
+    #brandFontBtn[data-on="1"] .brand-tag { color: #DEC8B0; }
+    #brandFontBtn[data-on="1"] #brandFontState { background: #F5F1EB; color: #543A28; }
+    #brandFontBtn:not([data-on="1"]) #brandFontState { background: #543A28; color: #fff; }
+
+    /* มือถือ: ป้องกันล้นกรอบ + ไม่ซูมอัตโนมัติตอนโฟกัสช่องพิมพ์ + ไม่กระตุกจาก hover ค้าง */
+    #studioRight [data-panel="text"] { overflow-x: hidden; }
+    #studioRight [data-panel="text"] :is(select, textarea, input) { max-width: 100%; box-sizing: border-box; }
+    #studioRight [data-panel="text"] :is(.grid, .flex) > * { min-width: 0; }
+    @media (max-width: 1023px) {
+      #studio #quoteInput, #studio #quoteFont { font-size: 16px !important; }
+      #studioRight [data-panel="text"] { contain: layout paint; }
+    }
+    @media (hover: none) {
+      #studio button:hover:not(:disabled), #studio label.cursor-pointer:hover {
+        transform: none;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 2px 0 rgba(84,58,40,.14), 0 4px 10px rgba(84,58,40,.08);
+      }
+      #studio button:active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 1px 2px rgba(84,58,40,.16), 0 1px 2px rgba(84,58,40,.08); }
+    }
+
+    /* ===== ความเสถียร: กันหน้าเว็บกระตุก/ขยับตอนมีป็อปอัพ ===== 
     html { scrollbar-gutter: stable; }
     body.scroll-locked { position: fixed; left: 0; right: 0; width: 100%; overflow: hidden; }
     #layerList { min-height: 32px; }
@@ -777,25 +813,25 @@
         
         <!-- LEFT: Live Interactive Device Preview (5 cols) -->
         <div id="studioLeft" class="lg:col-span-5 flex flex-col items-center w-full lg:sticky lg:top-20 z-30 bg-white pb-2 lg:self-start">
-          <div id="deviceControls" class="w-full space-y-1.5 mb-2 md:space-y-2.5 md:mb-4 bg-cream p-2 md:p-3 rounded-2xl border border-espresso/10">
-            <div class="grid grid-cols-3 gap-1 bg-white/80 p-1 rounded-xl border border-espresso/10">
-              <button onclick="selectCategory('iphone')" id="catIphoneBtn" class="py-1.5 rounded-lg text-sm font-medium bg-espresso text-white transition">
+          <div id="deviceControls" class="w-full space-y-1 mb-1.5 md:space-y-1.5 md:mb-3 bg-cream p-1.5 md:p-2 rounded-xl border border-espresso/10">
+            <div class="grid grid-cols-3 gap-0.5 bg-white/80 p-0.5 rounded-lg border border-espresso/10">
+              <button onclick="selectCategory('iphone')" id="catIphoneBtn" class="py-1 rounded-md text-sm font-medium bg-espresso text-white transition">
                 iPhone
               </button>
-              <button onclick="selectCategory('android')" id="catAndroidBtn" class="py-1.5 rounded-lg text-sm font-medium text-black hover:bg-cream transition">
+              <button onclick="selectCategory('android')" id="catAndroidBtn" class="py-1 rounded-md text-sm font-medium text-black hover:bg-cream transition">
                 Android
               </button>
-              <button onclick="selectCategory('ipad')" id="catIpadBtn" class="py-1.5 rounded-lg text-sm font-medium text-black hover:bg-cream transition">
+              <button onclick="selectCategory('ipad')" id="catIpadBtn" class="py-1 rounded-md text-sm font-medium text-black hover:bg-cream transition">
                 iPad &amp; Tablet
               </button>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <select id="deviceModelSelect" onchange="setDeviceModel(this.value)" class="flex-1 min-w-[180px] px-3 py-1.5 rounded-xl bg-white border border-espresso/15 text-sm font-medium text-black focus:outline-none focus:border-espresso"></select>
+            <div class="flex items-center gap-1.5">
+              <select id="deviceModelSelect" onchange="setDeviceModel(this.value)" class="flex-1 min-w-0 px-2.5 py-1 rounded-lg bg-white border border-espresso/15 text-sm font-medium text-black focus:outline-none focus:border-espresso"></select>
 
-              <label class="flex items-center gap-1.5 text-[13px] text-black cursor-pointer px-1.5 select-none">
+              <label class="flex items-center gap-1 text-[12px] text-black cursor-pointer px-1 select-none shrink-0" title="จำลองหน้าจอล็อก">
                 <input type="checkbox" id="toggleLockscreen" checked onchange="renderCanvas()" class="accent-espresso rounded">
-                <span>จำลองหน้าจอล็อก</span>
+                <span>หน้าจอล็อก</span>
               </label>
             </div>
           </div>
@@ -989,19 +1025,29 @@
               <span id="textEditModeBadge" class="hidden text-[11px] px-2.5 py-0.5 rounded-full bg-espresso text-cream font-medium">กำลังแก้ไขข้อความที่เลือก</span>
             </div>
 
-            <!-- กล่องพิมพ์ข้อความ + ปุ่มเพิ่มข้อความใหม่ -->
-            <div class="flex flex-col sm:flex-row gap-2">
-              <textarea id="quoteInput" rows="2" oninput="syncTextFromEditor()" placeholder="พิมพ์ข้อความ เช่น soft days ahead, cryingg.home... (ขึ้นบรรทัดใหม่ได้)" class="flex-1 min-w-0 px-3.5 py-2 rounded-xl bg-white border border-espresso/15 text-sm text-black focus:outline-none focus:border-espresso resize-none"></textarea>
-              <button type="button" onclick="addTextItem()" class="sm:w-auto px-4 py-2 rounded-xl bg-espresso text-white text-sm font-medium hover:bg-espressoDark transition whitespace-nowrap self-stretch sm:self-auto flex items-center justify-center">
-                + เพิ่มข้อความใหม่
+            <!-- กล่องพิมพ์ข้อความ (ว่างเปล่า มีตัวอย่างจางๆ) + ปุ่มเพิ่มข้อความใหม่ -->
+            <div class="flex items-stretch gap-2">
+              <textarea id="quoteInput" rows="2" oninput="syncTextFromEditor()" placeholder="ตัวอย่าง: soft days ahead" maxlength="400" class="flex-1 min-w-0 px-3.5 py-2 rounded-xl bg-white border border-espresso/15 text-sm text-black focus:outline-none focus:border-espresso"></textarea>
+              <button type="button" onclick="addTextItem()" class="shrink-0 w-[84px] px-2 rounded-xl bg-espresso text-white text-sm font-medium hover:bg-espressoDark transition leading-tight text-center flex items-center justify-center">
+                + เพิ่ม<br>ข้อความ
               </button>
             </div>
+            <p class="text-[11px] text-black/55 -mt-1.5 leading-snug">พิมพ์ข้อความของคุณเอง แล้วกด “+ เพิ่มข้อความ” • แตะข้อความบนภาพเพื่อแก้ไข</p>
 
-            <!-- เลือกฟอนต์ (รวมฟอนต์ร้าน primfontver1 และ Google Fonts ไทยฟรี) -->
+            <!-- ฟอนต์เฉพาะร้าน ปักหมุดไว้บนสุดให้เด่น -->
+            <button type="button" id="brandFontBtn" data-on="1" onclick="useBrandFont()" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left">
+              <span class="min-w-0 flex-1">
+                <span class="brand-tag block text-[10px] tracking-[0.18em] font-semibold uppercase text-espresso">✦ ฟอนต์เฉพาะร้าน cryingg.home</span>
+                <span class="block truncate" style="font-family:'primfontver1','Mali','Prompt',sans-serif;font-size:19px;line-height:1.25">cryingg.home • ลายมือของร้าน</span>
+              </span>
+              <span id="brandFontState" class="shrink-0 text-[11px] font-medium px-2.5 py-1 rounded-full">กำลังใช้</span>
+            </button>
+
+            <!-- เลือกฟอนต์อื่นๆ (รวมฟอนต์ร้าน primfontver1 และ Google Fonts ไทยฟรี) -->
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
               <div class="sm:col-span-7">
-                <label class="block text-[11px] font-semibold text-black/70 mb-1">แบบอักษร (Font Family)</label>
-                <select id="quoteFont" onchange="syncTextStyle('font', this.value)" class="w-full px-3 py-2 rounded-xl bg-white border border-espresso/15 text-sm text-black">
+                <label class="block text-[11px] font-semibold text-black/70 mb-1">ฟอนต์อื่นๆ (Font Family)</label>
+                <select id="quoteFont" onchange="syncTextStyle('font', this.value); refreshBrandFontChip()" class="w-full px-3 py-2 rounded-xl bg-white border border-espresso/15 text-sm text-black">
                   <optgroup label="✦ ฟอนต์เฉพาะของร้าน cryingg.home">
                     <option value="primfontver1">primfontver1 (ฟอนต์ลายมือเฉพาะของร้าน)</option>
                   </optgroup>
@@ -1541,7 +1587,14 @@
         if (need > 0) window.scrollBy({ top: Math.min(need, rect.top - topLimit), behavior: 'smooth' });
       }));
     }
-    window.addEventListener('resize', () => { fitPreview(); renderCanvas(); });
+    let lastViewportW = window.innerWidth;
+    window.addEventListener('resize', () => {
+      // มือถือ: คีย์บอร์ดเด้ง/แถบเบราว์เซอร์ซ่อน-โชว์ จะเปลี่ยนแค่ความสูง -> ไม่ย่อ/ขยายพรีวิวใหม่ ภาพจะได้ไม่สั่น
+      const widthChanged = window.innerWidth !== lastViewportW;
+      lastViewportW = window.innerWidth;
+      if (!widthChanged && window.matchMedia('(pointer: coarse)').matches) return;
+      fitPreview(); renderCanvas();
+    });
 
     const SITE_IMAGES = {
       brandLogoPng: '',
@@ -1784,6 +1837,7 @@
 
     function init() {
       applyContent();
+      refreshBrandFontChip();
       applyTextSettings();
       applyConfiguredImages();
       preloadCustomStickers();
@@ -2392,6 +2446,51 @@
     }
 
     // อ่านค่าจากแผงเครื่องมือข้อความปัจจุบัน
+    // ===== ข้อความใหม่: ช่องว่างเสมอ + ตัวอย่างจางๆ หมุนเวียน =====
+    const TEXT_PLACEHOLDERS = ['ตัวอย่าง: soft days ahead', 'ตัวอย่าง: little joys in every day', 'ตัวอย่าง: วันนี้ใจดีกับตัวเองนะ', 'ตัวอย่าง: dear diary, take it slow', 'ตัวอย่าง: ค่อยๆ ไปก็ถึงเอง', 'ตัวอย่าง: romanticize your life'];
+    let placeholderIdx = 0;
+    let freshTextId = null;     // ข้อความที่เพิ่งเพิ่ม (ช่องพิมพ์ยังว่าง รอพิมพ์ข้อความถัดไป)
+    let editingTextId = null;   // ข้อความที่กำลังแก้ไขผ่านช่องพิมพ์
+
+    function nextTextPlaceholder() {
+      placeholderIdx = (placeholderIdx + 1) % TEXT_PLACEHOLDERS.length;
+      document.getElementById('quoteInput').placeholder = TEXT_PLACEHOLDERS[placeholderIdx];
+    }
+
+    function nudgeQuoteInput() {
+      const input = document.getElementById('quoteInput');
+      input.classList.add('nudge');
+      try { input.focus({ preventScroll: true }); } catch (_) { input.focus(); }
+      clearTimeout(window.__nudgeTimer);
+      window.__nudgeTimer = setTimeout(() => input.classList.remove('nudge'), 1200);
+    }
+
+    function ensureStageVisible() {
+      const st = document.getElementById('deviceStage');
+      if (!st) return;
+      const r = st.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (r.top < 56 || r.bottom > vh - 16) {
+        const top = window.scrollY + r.top - Math.max(64, (vh - r.height) / 2);
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+    }
+
+    function useBrandFont() {
+      document.getElementById('quoteFont').value = 'primfontver1';
+      syncTextStyle('font', 'primfontver1');
+      refreshBrandFontChip();
+    }
+
+    function refreshBrandFontChip() {
+      const btn = document.getElementById('brandFontBtn');
+      const st = document.getElementById('brandFontState');
+      if (!btn || !st) return;
+      const on = document.getElementById('quoteFont').value === 'primfontver1';
+      btn.dataset.on = on ? '1' : '0';
+      st.textContent = on ? 'กำลังใช้' : 'ใช้ฟอนต์นี้';
+    }
+
     function readEditorTextProps() {
       const input = document.getElementById('quoteInput');
       const font = document.getElementById('quoteFont').value;
@@ -2404,7 +2503,7 @@
       const glowBlur = Number(document.getElementById('sliderGlow').value) || 0;
 
       return createDefaultTextProps({
-        text: input.value.trim() || 'cryingg.home',
+        text: input.value.trim(),
         font,
         color,
         align: editorTextState.align,
@@ -2432,13 +2531,26 @@
     };
 
     function addTextItem() {
+      const input = document.getElementById('quoteInput');
+      if (!input.value.trim()) {          // ไม่มีคำค้างให้ ต้องพิมพ์เองก่อน
+        nudgeQuoteInput();
+        showToast('พิมพ์ข้อความของคุณก่อน แล้วกดเพิ่มได้เลย');
+        return;
+      }
       const id = Date.now() + Math.random();
       const props = readEditorTextProps();
       state.items.push({ id, type: 'text', ...props });
       state.selectedId = id;
+      freshTextId = id;
       syncEditorWithSelection();
+      input.value = '';                   // เคลียร์ช่อง พร้อมพิมพ์ข้อความถัดไป
+      nextTextPlaceholder();
       renderCanvas();
       showToast('เพิ่มข้อความลงบนวอลเปเปอร์แล้ว');
+      if (window.innerWidth < 1024) {
+        input.blur();
+        setTimeout(ensureStageVisible, 280);   // ปิดคีย์บอร์ดก่อน แล้วค่อยพาไปดูผลลัพธ์ครั้งเดียว
+      }
     }
 
     function getSelectedItem() {
@@ -2453,10 +2565,16 @@
         else closeCalendarEditor();
       }
       const badge = document.getElementById('textEditModeBadge');
+      const quoteEl = document.getElementById('quoteInput');
+      const isFresh = Boolean(item && item.type === 'text' && item.id === freshTextId);
+      if (!(item && item.type === 'text') && editingTextId !== null) quoteEl.value = '';   // เลิกแก้ข้อความ -> ไม่ทิ้งคำค้างในช่อง
+      if (!(item && item.type === 'text')) freshTextId = null;
+      editingTextId = (item && item.type === 'text' && !isFresh) ? item.id : null;
       if (item && item.type === 'text') {
-        if (badge) badge.classList.remove('hidden');
-        document.getElementById('quoteInput').value = item.text || '';
+        if (badge) { if (isFresh) badge.classList.add('hidden'); else badge.classList.remove('hidden'); }
+        if (!isFresh) quoteEl.value = item.text || '';
         document.getElementById('quoteFont').value = item.font || 'Prompt';
+        refreshBrandFontChip();
         document.getElementById('textColorWheel').value = item.color || '#543A28';
         document.getElementById('textColorPreviewDot').style.background = item.color || '#543A28';
 
@@ -2515,7 +2633,7 @@
 
     function syncTextFromEditor() {
       const item = getSelectedItem();
-      if (item && item.type === 'text') {
+      if (item && item.type === 'text' && item.id !== freshTextId) {
         item.text = document.getElementById('quoteInput').value;
         renderCanvas();
       }
@@ -2613,14 +2731,19 @@
         return;
       }
       if (item.type === 'text') {
+        if (item.id === freshTextId) freshTextId = null;
         syncEditorWithSelection();
-        if (window.innerWidth < 1024) {
-          setPhoneTab('text', true);
-        }
+        const mobile = window.innerWidth < 1024;
+        if (mobile) setPhoneTab('text', true);
         const panel = document.querySelector('[data-panel="text"]');
         const input = document.getElementById('quoteInput');
-        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        setTimeout(() => { if (input) { input.focus(); input.select(); } }, 180);
+        // คอม: เลื่อนนุ่มๆ ครั้งเดียว | มือถือ: ให้เบราว์เซอร์พาไปที่ช่องพิมพ์เอง (ไม่เลื่อนซ้อน)
+        if (panel && !mobile) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        setTimeout(() => {
+          if (!input) return;
+          try { input.focus({ preventScroll: !mobile }); } catch (_) { input.focus(); }
+          input.select();
+        }, mobile ? 40 : 180);
         return;
       }
       // สำหรับสติกเกอร์เวกเตอร์ทั่วไป สลับโทนสีของร้าน
@@ -2648,6 +2771,7 @@
     function selectItemById(id) {
       if (!state.items.some(it => it.id === id)) return;
       state.selectedId = id;
+      if (id === freshTextId) freshTextId = null;
       syncEditorWithSelection();
       renderCanvas();
     }
@@ -2655,6 +2779,7 @@
     function getItemLabel(item) {
       if (item.type === 'text') {
         const t = (item.text || '').replace(/\n/g, ' ');
+        if (!t.trim()) return 'ข้อความว่าง';
         return t.length > 14 ? t.slice(0, 14) + '…' : t;
       }
       if (item.subtype === 'calendar') { const cd = getCalData(item); return `ปฏิทิน ${CAL_MONTHS_EN[cd.month].slice(0, 3)} ${cd.year}`; }
@@ -2711,6 +2836,7 @@
     // VECTOR & PNG DRAWING ENGINE (PREVIEW & HD EXPORT)
     // =========================================================================
     function drawScene(targetCtx, width, height, showSelectionBox = false) {
+      PREVIEW_DRAW = !!showSelectionBox;
       targetCtx.save();
 
       if (state.bgImage) {
@@ -3524,7 +3650,42 @@
     // =========================================================================
     // ระบบวาดข้อความแบบละเอียด (รองรับหลายบรรทัด, ลิสต์, ระยะห่าง, B/I/U/AA, เงา & ส่องแสง)
     // =========================================================================
+    let PREVIEW_DRAW = false;
+
+    // ตัดบรรทัดอัตโนมัติ (รองรับภาษาไทยที่ไม่มีช่องว่าง) เพื่อไม่ให้ข้อความล้นกรอบวอลเปเปอร์
+    function wrapTextLine(c, text, maxW) {
+      if (!text || c.measureText(text).width <= maxW) return [text];
+      let tokens;
+      if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+        try { tokens = Array.from(new Intl.Segmenter('th', { granularity: 'word' }).segment(text), x => x.segment); } catch (_) {}
+      }
+      if (!tokens) tokens = text.split(/(\s+)/);
+      const out = [];
+      let cur = '';
+      for (const tk of tokens) {
+        if (!tk) continue;
+        if (c.measureText(cur + tk).width <= maxW) { cur += tk; continue; }
+        if (cur) { out.push(cur.trimEnd()); cur = ''; }
+        const piece = tk.trimStart();
+        if (c.measureText(piece).width <= maxW) { cur = piece; continue; }
+        let part = '';
+        for (const ch of piece) {
+          if (part && c.measureText(part + ch).width > maxW) { out.push(part); part = ch; } else part += ch;
+        }
+        cur = part;
+      }
+      if (cur) out.push(cur);
+      return out.length ? out : [text];
+    }
+
     function drawTextVector(c, item, canvasWidth) {
+      let srcText = item.text || '';
+      let ghost = false;
+      if (!srcText.trim()) {              // ข้อความว่าง: โชว์ตัวอย่างจางๆ เฉพาะตอนพรีวิว ไม่ติดไปในไฟล์ดาวน์โหลด
+        if (!PREVIEW_DRAW) return { w: 0, h: 0 };
+        srcText = 'พิมพ์ข้อความ…';
+        ghost = true;
+      }
       const sizeScale = (item.fontSizePct || 100) / 100;
       const baseFontSize = canvasWidth * 0.052 * SITE_TEXT_SETTINGS.wallpaperQuoteScale * sizeScale;
       const fontKey = item.font || 'Prompt';
@@ -3554,7 +3715,7 @@
       }
 
       c.save();
-      c.globalAlpha = item.opacity != null ? item.opacity : 1.0;
+      c.globalAlpha = (item.opacity != null ? item.opacity : 1.0) * (ghost ? 0.35 : 1);
       c.font = `${fontStyle}${fontWeight}${effectiveFontSize}px ${fontFamily}`;
       c.fillStyle = item.color || '#543A28';
       c.textBaseline = 'middle';
@@ -3565,12 +3726,13 @@
       }
 
       // เตรียมข้อความแต่ละบรรทัด (รองรับลิสต์ Bullet / ลำดับข้อ และตัวพิมพ์ใหญ่ AA)
-      const rawLines = (item.text || 'cryingg.home').split('\n');
-      const lines = rawLines.map((line, idx) => {
+      const maxLineW = Math.max(canvasWidth * 0.3, canvasWidth * 0.86 / (item.scale || 1));
+      const lines = [];
+      srcText.split('\n').forEach((line, idx) => {
         let t = item.uppercase ? line.toUpperCase() : line;
         if (item.listType === 'bullet') t = `•  ${t}`;
         else if (item.listType === 'number') t = `${idx + 1}.  ${t}`;
-        return t;
+        wrapTextLine(c, t, maxLineW).forEach(x => lines.push(x));
       });
 
       const lineHeightPx = effectiveFontSize * (item.lineHeight || 1.3);
@@ -3839,6 +4001,7 @@
       const hit = pickItemAt(p);
       if (hit) {
         state.selectedId = hit.id;
+        if (hit.id === freshTextId) freshTextId = null;
         syncEditorWithSelection();
         interaction = {
           type: 'move',
