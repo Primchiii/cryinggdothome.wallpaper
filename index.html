@@ -250,6 +250,27 @@
       #studio #resolutionRow, #studio #resolutionRow span { font-size: 9.5px !important; }
     }
 
+
+    /* ===== แผงลำดับชั้น: แถวเดียว แคบและกระชับ ===== */
+    #studio #layerPanel { display: flex !important; align-items: center; gap: 6px; padding: 0 2px !important; margin: 0 !important; background: transparent; border: 0; }
+    #layerPanel > div:first-child { display: contents; }
+    #layerPanel > div:first-child > span { order: 1; flex: none; font-size: 10.5px !important; white-space: nowrap; }
+    #layerPanel #layerList { order: 2; flex: 1 1 0; min-width: 0; min-height: 24px; padding-bottom: 0 !important; align-items: center; }
+    #layerPanel > div:first-child > div { order: 3; flex: none; gap: 2px !important; }
+    #layerPanel .lyr-btn { width: 24px; height: 22px; font-size: 12px; border-radius: 7px; }
+    #layerPanel #layerList button { padding: 2px 8px !important; font-size: 10.5px !important; border-radius: 8px; line-height: 1.3; }
+    #layerPanel #layerList > span { font-size: 10.5px !important; padding: 0 !important; }
+
+    /* ===== ป็อปอัพปฏิทินแนวนอน (มือถือ/ไอแพด): จัดกลางจอ พอดีกรอบ ไม่ล้น ===== */
+    #calEditorBody { max-width: 100%; box-sizing: border-box; }
+    #calEditor[data-mode="float"] #calEditorBody { max-height: calc(100dvh - 20px); }
+    @media (orientation: landscape) and (max-height: 700px) {
+      #calEditor[data-mode="sheet"] { left: 50%; right: auto; bottom: 8px; transform: translateX(-50%); width: min(680px, calc(100vw - 16px)); }
+      #calEditor[data-mode="sheet"] #calEditorBody { max-height: calc(100dvh - 16px); border-radius: 18px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)) !important; }
+      #calEditor #calPreview { width: 150px !important; height: 120px !important; margin-bottom: 8px; }
+      #calEditor .space-y-3 > * + * { margin-top: 8px !important; }
+    }
+
     /* แผงลำดับชั้น */
     #layerPanel .lyr-btn { width: 28px; height: 26px; font-size: 13px; border-radius: 8px; }
     #layerList { scrollbar-width: thin; }
@@ -851,10 +872,9 @@
               <select id="deviceModelSelect" class="hidden" aria-hidden="true" tabindex="-1"></select>
               <div id="deviceModelButtons" role="listbox" class="hidden absolute left-0 right-0 top-full mt-1 z-50 bg-white border border-espresso/20 rounded-xl shadow-xl p-1 max-h-60 overflow-y-auto"></div>
             </div>
-          </div>
 
-          <!-- ลำดับชั้น -->
-          <div id="layerPanel" class="w-full mb-2 md:mb-3 bg-cream/80 border border-espresso/10 rounded-xl px-2 py-1.5">
+            <!-- ลำดับชั้น (รวมอยู่ในกล่องเดียวกับปุ่มเลือกเครื่อง) -->
+          <div id="layerPanel" class="w-full">
             <div class="flex items-center justify-between gap-1.5 mb-1">
               <span class="text-[12px] font-semibold text-black leading-tight" data-t="layers.title"></span>
               <div class="flex gap-0.5 shrink-0">
@@ -865,6 +885,8 @@
               </div>
             </div>
             <div id="layerList" class="flex gap-1 overflow-x-auto pb-0.5"></div>
+          </div>
+
           </div>
 
           <!-- Device Frame Container -->
@@ -3302,6 +3324,8 @@
       setCalVisible(true);
     }
 
+    ['resize', 'orientationchange'].forEach(ev => window.addEventListener(ev, () => setTimeout(() => { if (typeof positionCalEditor === 'function') positionCalEditor(); }, 120)));
+
     function closeCalendarEditor() {
       calEditor.open = false;
       setCalVisible(false);
@@ -3314,7 +3338,7 @@
       const it = getCalItem();
       const arrow = document.getElementById('calArrow');
       if (!it) return;
-      if (window.innerWidth < 1024) {
+      if (window.innerWidth < 1024 || window.innerHeight < 480) {
         el.dataset.mode = 'sheet';
         el.style.left = ''; el.style.top = '';
         arrow.style.display = 'none';
