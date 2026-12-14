@@ -187,6 +187,45 @@
       #studioRight [data-panel="bg"] .pat-btn { padding: 7px 12px; font-size: 12.5px; }
     }
 
+
+    /* ===== ปุ่มเลือกรุ่นอุปกรณ์ ===== */
+    #deviceModelButtons .model-chip {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left;
+      padding: 8px 10px; border-radius: 8px; font-size: 13px; font-weight: 500; color: #000; background: transparent; border: 0; box-shadow: none;
+    }
+    #deviceModelButtons .model-chip .model-dim { font-size: 11px; opacity: .55; font-weight: 400; white-space: nowrap; }
+    #deviceModelButtons .model-chip:hover { background: #F5F1EB; }
+    #deviceModelButtons .model-chip.active { background: #543A28; color: #fff; }
+
+    /* ===== ล็อกหน้าเว็บไม่ให้เลื่อนขณะปรับแต่ง ===== */
+    html.studio-locked, html.studio-locked body { overscroll-behavior: none; }
+    input[type="range"].studio-range { touch-action: none; }
+
+    /* ===== มือถือ: UI ข้อความ 2 คอลัมน์ กระชับพื้นที่ ===== */
+    @media (max-width: 767px) {
+      #studioRight [data-panel="text"] { gap: 0; padding: 10px !important; }
+      #studioRight [data-panel="text"].space-y-3\.5 > * + * { margin-top: 8px !important; }
+      #studioRight [data-panel="text"] .grid.sm\:grid-cols-3,
+      #studioRight [data-panel="text"] .grid.sm\:grid-cols-2,
+      #studioRight [data-panel="text"] .grid.sm\:grid-cols-12 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px 8px !important;
+      }
+      #studioRight [data-panel="text"] .sm\:col-span-7,
+      #studioRight [data-panel="text"] .sm\:col-span-5 { grid-column: span 1 / span 1 !important; }
+      #studioRight [data-panel="text"] #textInputRow { flex-direction: column !important; gap: 8px !important; }
+      #studioRight [data-panel="text"] #quoteInput { width: 100%; min-height: 64px; padding: 10px 12px; line-height: 1.5; }
+      #studioRight [data-panel="text"] #textInputRow > button { width: 100%; min-height: 42px !important; padding: 9px 14px !important; border-radius: 12px; }
+      #studioRight [data-panel="text"] #textSliderGrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px 14px !important; padding: 10px 12px !important; }
+      #studioRight [data-panel="text"] #textSliderGrid input[type="range"] { width: 100%; }
+      #studioRight [data-panel="text"] label.block { margin-bottom: 2px; font-size: 10.5px; }
+      #studioRight [data-panel="text"] .grid > div > .flex.justify-between { font-size: 10.5px; margin-bottom: 2px; }
+      #studioRight [data-panel="text"] select { padding: 6px 8px !important; font-size: 12px; min-height: 34px !important; }
+      #studioRight [data-panel="text"] .rounded-xl.p-2\.5 { padding: 8px !important; }
+      #studioRight [data-panel="text"] button:not([title]) { min-height: 32px !important; padding-top: 4px; padding-bottom: 4px; }
+      #deviceModelButtons .model-chip { padding: 7px 9px; font-size: 12.5px; }
+      #deviceControls { padding: 6px !important; }
+    }
+
     /* แผงลำดับชั้น */
     #layerPanel .lyr-btn { width: 28px; height: 26px; font-size: 13px; border-radius: 8px; }
     #layerList { scrollbar-width: thin; }
@@ -765,6 +804,7 @@
   <!-- =====================================================================
        5. INTERACTIVE WALLPAPER STUDIO
        ===================================================================== -->
+  <span aria-hidden="true" style="position:absolute;left:-9999px;top:0;font-family:'primfontver1';visibility:hidden;pointer-events:none">กขค ABC abc</span>
   <section id="studio" class="py-14 sm:py-20 px-3 sm:px-8 max-w-6xl mx-auto">
     <div id="studioHead" class="text-center max-w-xl mx-auto mb-6 sm:mb-8">
       <p class="text-[12px] uppercase tracking-[0.22em] text-black font-semibold mb-1.5"><span data-t="studio.eyebrow">INTERACTIVE WALLPAPER MAKER</span></p>
@@ -791,7 +831,14 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <select id="deviceModelSelect" onchange="setDeviceModel(this.value)" class="flex-1 min-w-[180px] px-3 py-1.5 rounded-xl bg-white border border-espresso/15 text-sm font-medium text-black focus:outline-none focus:border-espresso"></select>
+              <select id="deviceModelSelect" onchange="setDeviceModel(this.value)" class="hidden" aria-hidden="true" tabindex="-1"></select>
+              <div id="modelDropdown" class="relative flex-1 min-w-0 w-full">
+                <button type="button" id="modelDropdownBtn" onclick="toggleModelDropdown(event)" aria-haspopup="listbox" aria-expanded="false" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-white border border-espresso/15 text-sm font-medium text-black text-left">
+                  <span id="modelDropdownLabel" class="truncate">เลือกรุ่น</span>
+                  <svg class="w-4 h-4 shrink-0 transition-transform" id="modelDropdownCaret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div id="deviceModelButtons" role="listbox" class="hidden absolute left-0 right-0 top-full mt-1 z-50 bg-white border border-espresso/20 rounded-xl shadow-xl p-1 max-h-56 overflow-y-auto"></div>
+              </div>
 
               <label class="flex items-center gap-1.5 text-[13px] text-black cursor-pointer px-1.5 select-none">
                 <input type="checkbox" id="toggleLockscreen" checked onchange="renderCanvas()" class="accent-espresso rounded">
@@ -990,7 +1037,7 @@
             </div>
 
             <!-- กล่องพิมพ์ข้อความ + ปุ่มเพิ่มข้อความใหม่ -->
-            <div class="flex flex-col sm:flex-row gap-2">
+            <div id="textInputRow" class="flex flex-col sm:flex-row gap-2">
               <textarea id="quoteInput" rows="2" oninput="syncTextFromEditor()" placeholder="พิมพ์ข้อความ เช่น soft days ahead, cryingg.home... (ขึ้นบรรทัดใหม่ได้)" class="flex-1 min-w-0 px-3.5 py-2 rounded-xl bg-white border border-espresso/15 text-sm text-black focus:outline-none focus:border-espresso resize-none"></textarea>
               <button type="button" onclick="addTextItem()" class="sm:w-auto px-4 py-2 rounded-xl bg-espresso text-white text-sm font-medium hover:bg-espressoDark transition whitespace-nowrap self-stretch sm:self-auto flex items-center justify-center">
                 + เพิ่มข้อความใหม่
@@ -1001,9 +1048,9 @@
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
               <div class="sm:col-span-7">
                 <label class="block text-[11px] font-semibold text-black/70 mb-1">แบบอักษร (Font Family)</label>
-                <select id="quoteFont" onchange="syncTextStyle('font', this.value)" class="w-full px-3 py-2 rounded-xl bg-white border border-espresso/15 text-sm text-black">
+                <select id="quoteFont" onchange="loadStudioFonts(this.value === 'primfontver1' ? 'primfontver1' : undefined); syncTextStyle('font', this.value)" class="w-full px-3 py-2 rounded-xl bg-white border border-espresso/15 text-sm text-black">
                   <optgroup label="✦ ฟอนต์เฉพาะของร้าน cryingg.home">
-                    <option value="primfontver1">primfontver1 (ฟอนต์ลายมือเฉพาะของร้าน)</option>
+                    <option value="primfontver1" style="font-family:'primfontver1'">primfontver1 (ฟอนต์ลายมือเฉพาะของร้าน)</option>
                   </optgroup>
                   <optgroup label="ฟอนต์ภาษาไทย (Google Fonts ฟรี)">
                     <option value="Prompt">Prompt (โมเดิร์นมินิมอล)</option>
@@ -1087,14 +1134,28 @@
               </div>
             </div>
 
-            <!-- สไลเดอร์ปรับขนาดตัวอักษร (TT), ระยะห่างบรรทัด, ระยะห่างตัวอักษร -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-white/75 rounded-xl p-2.5 border border-espresso/10">
+            <!-- สไลเดอร์ปรับแต่งข้อความ (จับคู่ 2 ต่อแถว) -->
+            <div id="textSliderGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-2.5 bg-white/75 rounded-xl p-2.5 border border-espresso/10">
               <div>
                 <div class="flex justify-between text-[11px] font-semibold text-black mb-1">
-                  <span>ขนาดตัวอักษร (TT)</span>
+                  <span>ขนาดตัวอักษร</span>
                   <span id="valFontSize">100%</span>
                 </div>
                 <input type="range" id="sliderFontSize" min="40" max="260" value="100" oninput="setTextSlider('fontSizePct', this.value)" class="w-full studio-range">
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold text-black mb-1">
+                  <span>ความทึบแสง</span>
+                  <span id="valOpacity">100%</span>
+                </div>
+                <input type="range" id="sliderOpacity" min="15" max="100" value="100" oninput="setTextSlider('opacity', this.value / 100)" class="w-full studio-range">
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold text-black mb-1">
+                  <span>ระยะห่างตัวอักษร</span>
+                  <span id="valLetterSpacing">0px</span>
+                </div>
+                <input type="range" id="sliderLetterSpacing" min="-2" max="18" value="0" oninput="setTextSlider('letterSpacing', this.value)" class="w-full studio-range">
               </div>
               <div>
                 <div class="flex justify-between text-[11px] font-semibold text-black mb-1">
@@ -1105,24 +1166,6 @@
               </div>
               <div>
                 <div class="flex justify-between text-[11px] font-semibold text-black mb-1">
-                  <span>ระยะห่างตัวอักษร</span>
-                  <span id="valLetterSpacing">0px</span>
-                </div>
-                <input type="range" id="sliderLetterSpacing" min="-2" max="18" value="0" oninput="setTextSlider('letterSpacing', this.value)" class="w-full studio-range">
-              </div>
-            </div>
-
-            <!-- สไลเดอร์เอฟเฟกต์ข้อความ: ความทึบแสง, เงา, ส่องแสง (Glow) -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-white/75 rounded-xl p-2.5 border border-espresso/10">
-              <div>
-                <div class="flex justify-between text-[11px] font-semibold text-black mb-1">
-                  <span>ความทึบแสง</span>
-                  <span id="valOpacity">100%</span>
-                </div>
-                <input type="range" id="sliderOpacity" min="15" max="100" value="100" oninput="setTextSlider('opacity', this.value / 100)" class="w-full studio-range">
-              </div>
-              <div>
-                <div class="flex justify-between text-[11px] font-semibold text-black mb-1">
                   <span>เงาข้อความ</span>
                   <span id="valShadow">0</span>
                 </div>
@@ -1130,7 +1173,7 @@
               </div>
               <div>
                 <div class="flex justify-between text-[11px] font-semibold text-black mb-1">
-                  <span>ส่องแสง (Glow)</span>
+                  <span>เรืองแสง</span>
                   <span id="valGlow">0</span>
                 </div>
                 <input type="range" id="sliderGlow" min="0" max="30" value="0" oninput="setTextSlider('glowBlur', this.value)" class="w-full studio-range">
@@ -1795,8 +1838,9 @@
       selectCategory('iphone');
       applyPreset('coquette');
 
+      loadStudioFonts();
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => renderCanvas());
+        document.fonts.ready.then(() => { loadStudioFonts(); renderCanvas(); });
       }
     }
 
@@ -2142,11 +2186,45 @@
     // =========================================================================
     // DEVICE CATEGORY & MODEL SELECTION
     // =========================================================================
+    // บังคับโหลดฟอนต์ก่อนวาดลงแคนวาส (มือถือจะไม่โหลดฟอนต์เองถ้าไม่มี element ใช้งานจริง)
+    const STUDIO_FONTS = ['primfontver1','Prompt','Mali','Kanit','Sarabun','Noto Serif Thai','IBM Plex Sans Thai','Cormorant Garamond','Pinyon Script','Plus Jakarta Sans'];
+    function loadStudioFonts(only) {
+      if (!document.fonts || !document.fonts.load) return Promise.resolve();
+      const list = only ? [only] : STUDIO_FONTS;
+      const jobs = [];
+      list.forEach(f => {
+        ['400','500','700'].forEach(w => jobs.push(document.fonts.load(`${w} 32px "${f}"`, 'กขคABCabc').catch(() => {})));
+        jobs.push(document.fonts.load(`italic 400 32px "${f}"`, 'กขคABCabc').catch(() => {}));
+      });
+      return Promise.all(jobs).then(() => { if (typeof renderCanvas === 'function') renderCanvas(); });
+    }
+
+    function toggleModelDropdown(e) {
+      if (e) e.stopPropagation();
+      const list = document.getElementById('deviceModelButtons');
+      const open = list.classList.toggle('hidden') === false;
+      document.getElementById('modelDropdownBtn').setAttribute('aria-expanded', open);
+      document.getElementById('modelDropdownCaret').style.transform = open ? 'rotate(180deg)' : '';
+      if (open) { const a = list.querySelector('.active'); if (a) a.scrollIntoView({ block: 'nearest' }); }
+    }
+    function closeModelDropdown() {
+      const list = document.getElementById('deviceModelButtons');
+      if (!list) return;
+      list.classList.add('hidden');
+      document.getElementById('modelDropdownBtn').setAttribute('aria-expanded', 'false');
+      document.getElementById('modelDropdownCaret').style.transform = '';
+    }
+    document.addEventListener('click', e => { if (!e.target.closest('#modelDropdown')) closeModelDropdown(); });
+
     function selectCategory(cat) {
       state.category = cat;
       const models = DEVICE_MODELS[cat];
       const select = document.getElementById('deviceModelSelect');
       select.innerHTML = models.map(m => `<option value="${m.id}">${m.name} (${m.width}×${m.height})</option>`).join('');
+      const mbox = document.getElementById('deviceModelButtons');
+      if (mbox) {
+        mbox.innerHTML = models.map(m => `<button type="button" role="option" data-model="${m.id}" onclick="setDeviceModel('${m.id}'); closeModelDropdown()" class="model-chip"><span>${m.name}</span><span class="model-dim">${m.width}×${m.height}</span></button>`).join('');
+      }
 
       ['iphone', 'android', 'ipad'].forEach(c => {
         const btn = document.getElementById('cat' + c.charAt(0).toUpperCase() + c.slice(1) + 'Btn');
@@ -2168,6 +2246,13 @@
     function setDeviceModel(modelId) {
       state.modelId = modelId;
       const spec = getCurrentModelSpec();
+      const selEl = document.getElementById('deviceModelSelect');
+      if (selEl) selEl.value = modelId;
+      document.querySelectorAll('#deviceModelButtons .model-chip').forEach(b => {
+        b.classList.toggle('active', b.dataset.model === modelId);
+      });
+      const lbl = document.getElementById('modelDropdownLabel');
+      if (lbl) lbl.textContent = spec.name;
 
       canvas.width = spec.previewW * 2;
       canvas.height = spec.previewH * 2;
@@ -3553,6 +3638,13 @@
         effectiveFontSize = baseFontSize * 1.08;
       }
 
+      if (document.fonts && document.fonts.check && !window.__fontLoading) {
+        const probe = fontKey === 'primfontver1' ? 'primfontver1' : null;
+        if (probe && !document.fonts.check('32px "primfontver1"')) {
+          window.__fontLoading = true;
+          loadStudioFonts('primfontver1').finally(() => { window.__fontLoading = false; });
+        }
+      }
       c.save();
       c.globalAlpha = item.opacity != null ? item.opacity : 1.0;
       c.font = `${fontStyle}${fontWeight}${effectiveFontSize}px ${fontFamily}`;
@@ -3932,6 +4024,23 @@
       }
     }
 
+
+    // ล็อกการเลื่อนหน้าเว็บขณะลาก/ปรับแต่งบนแคนวาสหรือสไลเดอร์
+    (function setupStudioScrollLock() {
+      let locked = false;
+      const root = document.documentElement;
+      const blocker = e => { if (locked && e.cancelable) e.preventDefault(); };
+      document.addEventListener('touchmove', blocker, { passive: false });
+      const lockOn = () => { locked = true; root.classList.add('studio-locked'); };
+      const lockOff = () => { locked = false; root.classList.remove('studio-locked'); };
+      const targets = () => [document.getElementById('wallpaperCanvas'), ...document.querySelectorAll('#studio input[type="range"]')];
+      targets().forEach(el => {
+        if (!el) return;
+        el.addEventListener('touchstart', lockOn, { passive: true });
+        el.addEventListener('pointerdown', lockOn);
+      });
+      ['touchend', 'touchcancel', 'pointerup', 'pointercancel'].forEach(ev => window.addEventListener(ev, lockOff, { passive: true }));
+    })();
     canvas.addEventListener('pointerdown', onPointerDown);
     canvas.addEventListener('pointermove', onPointerMove);
     canvas.addEventListener('pointerup', onPointerUp);
