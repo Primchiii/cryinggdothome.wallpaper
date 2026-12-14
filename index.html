@@ -198,9 +198,25 @@
     #deviceModelButtons .model-chip:hover { background: #F5F1EB; }
     #deviceModelButtons .model-chip.active { background: #543A28; color: #fff; }
 
+
+    /* ติ้กจำลองหน้าจอล็อก มุมขวาบนของกล่องเครื่อง */
+    #deviceStage .lock-tick {
+      position: absolute; top: 5px; right: 6px; z-index: 20; display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10.5px; color: rgba(0,0,0,.7); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+      background: rgba(255,255,255,.7); padding: 3px 7px 3px 5px; border-radius: 999px; border: 1px solid rgba(84,58,40,.12);
+    }
+    #deviceStage .lock-tick input {
+      -webkit-appearance: none; appearance: none; width: 14px; height: 14px; margin: 0; border-radius: 4px;
+      border: 1.5px solid rgba(84,58,40,.45); background: #fff; display: grid; place-content: center; cursor: pointer;
+    }
+    #deviceStage .lock-tick input::after { content: ''; width: 8px; height: 8px; transform: scale(0); transition: .12s;
+      background: #fff; clip-path: polygon(14% 44%, 0 62%, 40% 100%, 100% 16%, 84% 0, 40% 66%); }
+    #deviceStage .lock-tick input:checked { background: #543A28; border-color: #543A28; }
+    #deviceStage .lock-tick input:checked::after { transform: scale(1); }
+    #deviceStage .lock-tick, #deviceStage .lock-tick * { box-shadow: none !important; min-height: 0 !important; }
+
     /* ===== ล็อกหน้าเว็บไม่ให้เลื่อนขณะปรับแต่ง ===== */
     html.studio-locked, html.studio-locked body { overscroll-behavior: none; }
-    input[type="range"].studio-range { touch-action: none; }
 
     /* ===== มือถือ: UI ข้อความ 2 คอลัมน์ กระชับพื้นที่ ===== */
     @media (max-width: 767px) {
@@ -225,6 +241,13 @@
       #studioRight [data-panel="text"] button:not([title]) { min-height: 32px !important; padding-top: 4px; padding-bottom: 4px; }
       #deviceModelButtons .model-chip { padding: 7px 9px; font-size: 12.5px; }
       #deviceControls { padding: 6px !important; }
+    }
+
+
+    /* ตัวหนังสือใต้ภาพเครื่อง (รุ่น/ขนาดไฟล์/คำอธิบายมุม) ให้เล็กลง */
+    #studio #resolutionRow, #studio #resolutionRow span { font-size: 10.5px !important; line-height: 1.3; opacity: .8; }
+    @media (max-width: 767px) {
+      #studio #resolutionRow, #studio #resolutionRow span { font-size: 9.5px !important; }
     }
 
     /* แผงลำดับชั้น */
@@ -828,11 +851,6 @@
               <select id="deviceModelSelect" class="hidden" aria-hidden="true" tabindex="-1"></select>
               <div id="deviceModelButtons" role="listbox" class="hidden absolute left-0 right-0 top-full mt-1 z-50 bg-white border border-espresso/20 rounded-xl shadow-xl p-1 max-h-60 overflow-y-auto"></div>
             </div>
-
-            <label class="flex items-center justify-center gap-1.5 text-[13px] text-black cursor-pointer px-1.5 select-none">
-              <input type="checkbox" id="toggleLockscreen" checked onchange="renderCanvas()" class="accent-espresso rounded">
-              <span>จำลองหน้าจอล็อก</span>
-            </label>
           </div>
 
           <!-- ลำดับชั้น -->
@@ -851,6 +869,10 @@
 
           <!-- Device Frame Container -->
           <div id="deviceStage" class="relative flex items-start justify-center px-3 bg-cream/60 rounded-3xl border border-dashed border-espresso/20 w-full overflow-hidden">
+            <label id="lockTickLabel" class="lock-tick" title="จำลองหน้าจอล็อก">
+              <input type="checkbox" id="toggleLockscreen" checked onchange="renderCanvas()">
+              <span>จอล็อก</span>
+            </label>
             <div id="deviceBezel" data-kind="iphone" class="relative bg-neutral-900 p-2.5 rounded-[38px] shadow-2xl transition-all duration-300 max-w-full" style="width: 256px;">
               <div id="frontCam" class="hidden absolute left-1/2 -translate-x-1/2 top-[4px] w-1.5 h-1.5 rounded-full bg-[#1b1b2a] border border-[#34344a] z-10"></div>
               <div id="canvasWrapper" class="relative w-full overflow-hidden rounded-[29px] bg-cream shadow-inner">
@@ -891,9 +913,8 @@
             </div>
           </div>
 
-          <div id="resolutionRow" class="w-full flex items-center justify-between text-[13px] text-black mt-2.5 px-1">
+          <div id="resolutionRow" class="w-full flex items-center justify-center text-[13px] text-black mt-2.5 px-1">
             <span id="resolutionLabel">ขนาดไฟล์: 1320 × 2868 px</span>
-            <span class="hidden md:inline">↖ ลบ • ↗ หมุน • ↙ แก้ไข • ↘ ย่อ/ขยาย</span>
           </div>
 
           <button id="downloadWallpaperBtn" onclick="downloadWallpaper()" class="mt-2 md:mt-3.5 w-full py-2.5 md:py-3.5 px-6 rounded-full bg-espresso hover:bg-espressoDark text-cream font-medium text-base shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2.5 group">
@@ -2635,11 +2656,27 @@
     }
 
     function syncTextStyle(prop, val) {
-      const item = getSelectedItem();
-      if (item && item.type === 'text') {
+      let item = getSelectedItem();
+      if (!item || item.type !== 'text') {
+        // ยังไม่ได้เลือกข้อความ: ใช้ข้อความล่าสุดบนภาพให้อัตโนมัติ
+        const texts = state.items.filter(it => it.type === 'text');
+        if (!texts.length) {
+          if (!window.__noTextToast && typeof showToast === 'function') {
+            window.__noTextToast = true;
+            showToast('กด "+ เพิ่มข้อความใหม่" ก่อน แล้วค่อยปรับแต่งได้เลย');
+            setTimeout(() => { window.__noTextToast = false; }, 2500);
+          }
+          return;
+        }
+        item = texts[texts.length - 1];
+        state.selectedId = item.id;
         item[prop] = val;
+        syncEditorWithSelection();
         renderCanvas();
+        return;
       }
+      item[prop] = val;
+      renderCanvas();
     }
 
     function toggleTextFormat(key) {
@@ -4056,11 +4093,11 @@
     (function setupStudioScrollLock() {
       let locked = false;
       const root = document.documentElement;
-      const blocker = e => { if (locked && e.cancelable) e.preventDefault(); };
+      const blocker = e => { if (locked && e.cancelable && !(e.target && e.target.closest && e.target.closest('input[type="range"]'))) e.preventDefault(); };
       document.addEventListener('touchmove', blocker, { passive: false });
       const lockOn = () => { locked = true; root.classList.add('studio-locked'); };
       const lockOff = () => { locked = false; root.classList.remove('studio-locked'); };
-      const targets = () => [document.getElementById('wallpaperCanvas'), ...document.querySelectorAll('#studio input[type="range"]')];
+      const targets = () => [document.getElementById('wallpaperCanvas')];
       targets().forEach(el => {
         if (!el) return;
         el.addEventListener('touchstart', lockOn, { passive: true });
