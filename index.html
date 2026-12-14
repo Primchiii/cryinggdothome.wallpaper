@@ -271,6 +271,23 @@
       #calEditor .space-y-3 > * + * { margin-top: 8px !important; }
     }
 
+
+    /* ===== ป็อปอัพปฏิทินบนไอแพดแนวนอน: แคบลง กระชับ ไม่ล้นกรอบ ===== */
+    #calEditorBody { overflow-x: hidden; }
+    #calEditorBody * { max-width: 100%; }
+    @media (orientation: landscape) and (max-height: 900px) and (min-width: 1024px) {
+      #calEditor[data-mode="float"] { width: min(290px, calc(100vw - 20px)); }
+      #calEditor[data-mode="float"] #calEditorBody { padding: 10px 12px !important; max-height: calc(100dvh - 20px); border-radius: 16px; }
+      #calEditor[data-mode="float"] #calPreview { width: 132px !important; height: 106px !important; margin-bottom: 6px; }
+      #calEditor[data-mode="float"] .space-y-3 > * + * { margin-top: 7px !important; }
+      #calEditor[data-mode="float"] h3 { font-size: 13px; }
+      #calEditor[data-mode="float"] button[class*="w-9"] { width: 30px; height: 30px; }
+      #calEditor[data-mode="float"] select, #calEditor[data-mode="float"] input[type="number"] { padding-top: 5px; padding-bottom: 5px; font-size: 13px; }
+      #calEditor[data-mode="float"] #calYearHint { display: none; }
+      #calEditor[data-mode="float"] #calDayGrid { gap: 2px; }
+      #calEditor[data-mode="float"] #calDayGrid .cal-day { height: 27px; font-size: 12px; border-radius: 8px; }
+    }
+
     /* แผงลำดับชั้น */
     #layerPanel .lyr-btn { width: 28px; height: 26px; font-size: 13px; border-radius: 8px; }
     #layerList { scrollbar-width: thin; }
