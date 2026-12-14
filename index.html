@@ -264,12 +264,6 @@
     /* ===== ป็อปอัพปฏิทินแนวนอน (มือถือ/ไอแพด): จัดกลางจอ พอดีกรอบ ไม่ล้น ===== */
     #calEditorBody { max-width: 100%; box-sizing: border-box; }
     #calEditor[data-mode="float"] #calEditorBody { max-height: calc(100dvh - 20px); }
-    @media (orientation: landscape) and (max-height: 700px) {
-      #calEditor[data-mode="sheet"] { left: 50%; right: auto; bottom: 8px; transform: translateX(-50%); width: min(680px, calc(100vw - 16px)); }
-      #calEditor[data-mode="sheet"] #calEditorBody { max-height: calc(100dvh - 16px); border-radius: 18px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)) !important; }
-      #calEditor #calPreview { width: 150px !important; height: 120px !important; margin-bottom: 8px; }
-      #calEditor .space-y-3 > * + * { margin-top: 8px !important; }
-    }
 
 
     /* ===== ป็อปอัพปฏิทินบนไอแพดแนวนอน: แคบลง กระชับ ไม่ล้นกรอบ ===== */
@@ -396,6 +390,37 @@
     #calDayGrid .cal-day.on { background: #543A28; color: #fff; border-color: #543A28; }
     #calDayGrid .cal-day.off { visibility: hidden; pointer-events: none; }
 
+    /* ===== ป็อปอัพปฏิทินแนวนอน (ไอแพด/แท็บเล็ต): กว้างขึ้น 2 คอลัมน์ เตี้ยลง ไม่ล้นกรอบ ===== */
+    .cal-cols { display: block; }
+    .cal-col-b { margin-top: .75rem; }
+    @media (orientation: landscape) and (min-width: 640px) {
+      #calEditor[data-mode="sheet"] {
+        left: 50%; right: auto; top: 50%; bottom: auto;
+        transform: translate(-50%, -50%);
+        width: min(840px, calc(100vw - 24px));
+      }
+      #calEditor[data-mode="sheet"] #calEditorBody {
+        max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+        border-radius: 20px;
+        padding: 12px 18px !important;
+      }
+      #calEditor[data-mode="sheet"] .cal-cols {
+        display: grid;
+        grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+        gap: 18px;
+        align-items: start;
+      }
+      #calEditor[data-mode="sheet"] .cal-col-b { margin-top: 0; }
+      #calEditor[data-mode="sheet"] #calPreview { width: 190px !important; height: 152px !important; margin-bottom: 10px; }
+      #calEditor[data-mode="sheet"] .space-y-3 > * + * { margin-top: 9px !important; }
+      #calEditor[data-mode="sheet"] #calDayGrid { gap: 3px; }
+      #calEditor[data-mode="sheet"] #calDayGrid .cal-day { height: 30px; }
+    }
+    @media (orientation: landscape) and (max-height: 520px) {
+      #calEditor[data-mode="sheet"] #calPreview { width: 130px !important; height: 104px !important; margin-bottom: 6px; }
+      #calEditor[data-mode="sheet"] #calDayGrid .cal-day { height: 26px; font-size: 12px; }
+    }
+
     #wallpaperCanvas {
       touch-action: none;
       cursor: grab;
@@ -454,6 +479,8 @@
         <button type="button" onclick="closeCalendarEditor()" class="w-8 h-8 rounded-full bg-white border border-espresso/20 text-black text-lg leading-none" aria-label="ปิด">×</button>
       </div>
 
+      <div class="cal-cols">
+      <div class="cal-col cal-col-a">
       <canvas id="calPreview" width="600" height="480" class="block mx-auto rounded-xl border border-espresso/10 mb-3" style="width:200px;height:160px"></canvas>
 
       <div class="space-y-3 text-black">
@@ -494,6 +521,10 @@
           </label>
         </div>
 
+      </div>
+      </div>
+      <div class="cal-col cal-col-b">
+      <div class="space-y-3 text-black">
         <div>
           <div class="flex items-center justify-between mb-1">
             <div class="text-[12px] font-semibold text-black/75">ไฮไลต์วันที่ (เลือกได้หลายวัน)</div>
@@ -526,6 +557,8 @@
         </div>
 
         <button type="button" onclick="closeCalendarEditor()" class="w-full py-2.5 rounded-full bg-espresso text-white text-[14px] font-medium">เสร็จสิ้น</button>
+      </div>
+      </div>
       </div>
     </div>
     <div id="calArrow" data-side="right"></div>
@@ -3355,7 +3388,9 @@
       const it = getCalItem();
       const arrow = document.getElementById('calArrow');
       if (!it) return;
-      if (window.innerWidth < 1024 || window.innerHeight < 480) {
+      // จอแนวนอนทุกชนิด (คอม/ไอแพด/แท็บเล็ต) ใช้ป็อปอัพกว้างกลางจอแบบเดียวกัน
+      const landscape = window.innerWidth > window.innerHeight;
+      if (window.innerWidth < 1024 || window.innerHeight < 480 || landscape) {
         el.dataset.mode = 'sheet';
         el.style.left = ''; el.style.top = '';
         arrow.style.display = 'none';
