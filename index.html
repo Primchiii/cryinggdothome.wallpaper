@@ -5062,7 +5062,7 @@ if(d){const mq=matchMedia('(max-width:1023px)'),r=document.getElementById('studi
   mq.addEventListener('change',move);new MutationObserver(move).observe(r,{attributes:true,attributeFilter:['data-tab']});move()}
 
 /* จัดปุ่มลบรอย + แต่งต่อ ให้เป็นคู่สมดุลกัน */
-if(C&&W){const u=document.getElementById('useDraw'),bar=document.createElement('div');bar.id='drawBar';W.before(bar);bar.append(W,u);
+if(C&&W){const u=document.getElementById('useDraw'),bar=document.createElement('div');bar.id='drawBar';const box=document.getElementById('heroPhoneImg').parentElement.parentElement.parentElement;box.parentElement.style.flexWrap='wrap';box.after(bar);bar.append(u,W);if(typeof ensureStoreFont==='function')ensureStoreFont();
   const icon=p=>`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
   W.innerHTML=icon('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3')+'<span>ลบรอยดินสอ</span>';
   u.innerHTML=icon('M4 20l4-1L19 8a2.1 2.1 0 0 0-3-3L5 16zM14 7l3 3')+'<span>แต่งต่อในสตูดิโอ</span>'}
@@ -5083,6 +5083,11 @@ if(C&&W){const u=document.getElementById('useDraw'),bar=document.createElement('
   #studio #textMore #textSliderGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-top:4px;padding:10px;max-height:34dvh;overflow-y:auto}
   #studio #textMore input[type=range]{width:100%}
 }
+</style>
+<style id="fxBarBelow">
+#home #drawBar{position:relative;left:auto;bottom:auto;transform:none;flex:0 0 100%;width:100%;max-width:none;display:flex;justify-content:center;gap:10px;margin-top:22px}
+#home #drawBar #wipe,#home #drawBar #useDraw{flex:0 1 180px;font-family:'primfontver1','PrimBlessing',sans-serif;font-size:19px;line-height:1}
+#home #drawBar [hidden]{display:flex!important;visibility:hidden}
 </style>
 </body>
 </html>
