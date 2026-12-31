@@ -1470,7 +1470,7 @@
     <div class="max-w-3xl mx-auto">
       <div class="bg-white/95 backdrop-blur-sm rounded-3xl shadow-md border border-espresso/15 px-4 py-4 sm:px-7 sm:py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 overflow-hidden">
         <div class="w-16 h-16 sm:w-[70px] sm:h-[70px] shrink-0 bg-cream/90 border border-dashed border-espresso/25 rounded-xl p-1 flex items-center justify-center overflow-hidden relative">
-          <img id="donateQrImg" src="" alt="PromptPay QR Code" class="hidden w-full h-full object-contain z-10 rounded-lg" />
+          <img id="donateQrImg" src="" alt="QR สำหรับโอนเงิน" class="hidden w-full h-full object-contain z-10 rounded-lg" />
           <div id="donateQrPlaceholder" class="w-full h-full flex flex-col items-center justify-center text-center bg-white rounded-lg">
             <span class="text-[7px] font-bold tracking-widest text-[#1A3C6E] uppercase leading-none mb-0.5">THAI QR</span>
             <svg viewBox="0 0 100 100" class="w-11 h-11 text-black" fill="currentColor">
@@ -1490,17 +1490,15 @@
         <div class="w-full sm:w-auto flex-1 min-w-0 text-center sm:text-left">
           <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <h2 class="font-serif text-xl sm:text-2xl text-black font-medium leading-tight"><span data-t="donate.title">กล่องเติมกำลังใจให้ CRYINGG.HOME</span></h2>
-            <span id="donateAccountName" class="max-w-full break-words text-[12px] px-2.5 py-0.5 rounded-full bg-butter border border-espresso/10 text-black font-medium">
-              cryingg.home studio
-            </span>
           </div>
           <p id="donateMessageText" class="text-[13px] text-black font-light mt-1 leading-relaxed whitespace-normal break-words">ทุกกำลังใจเล็ก ๆ คือพลังให้เราได้วาดรูป พัฒนาเว็บไซต์ และสร้างสรรค์สิ่งใหม่ ๆ ให้บ้านหลังนี้เติบโตต่อไป ขอบคุณที่เป็นส่วนหนึ่งของ CRYINGG.HOME นะคะ ♡</p>
         </div>
 
         <div class="w-full sm:w-auto max-w-full bg-cream/90 border border-espresso/15 rounded-full pl-4 pr-1.5 py-1.5 flex items-center justify-between gap-2.5 sm:shrink-0">
           <div class="text-left leading-tight">
-            <span id="donateAccountType" class="text-[9px] uppercase tracking-wider text-black font-semibold block">PROMPTPAY</span>
+            <span id="donateAccountType" class="text-[11px] uppercase tracking-wider text-black font-semibold block">หมายเลขบัญชี ไทยพาณิชย์</span>
             <span id="donateAccountNumber" class="font-mono text-sm sm:text-base font-bold text-black tracking-wide whitespace-nowrap">089-123-4567</span>
+<span id="donateAccountName" class="block text-[12px] text-black break-words">ชื่อบัญชี สมหญิง ใจดี</span>
           </div>
           <button id="copyDonateBtn" onclick="copyDonateNumber()" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-espresso hover:bg-espressoDark text-cream text-[13px] font-medium transition">
             คัดลอกเลข
@@ -1814,9 +1812,9 @@
 
     const DONATE_CONFIG = {
       qrImage: 'pp.jpg',
-      accountType: 'PROMPTPAY',
+      accountType: 'หมายเลขบัญชี ไทยพาณิชย์',
       accountNumber: '421-099503-1',
-      accountName: 'cryingg.home studio',
+      accountName: 'สมหญิง ใจดี', // ชื่อสมมุติ เปลี่ยนเป็นชื่อบัญชีจริงตรงนี้
       message: 'ทุกกำลังใจเล็ก ๆ คือพลังให้เราได้วาดรูป พัฒนาเว็บไซต์ และสร้างสรรค์สิ่งใหม่ ๆ\nให้บ้านหลังนี้เติบโตต่อไป ขอบคุณที่เป็นส่วนหนึ่งของ CRYINGG.HOME นะคะ ♡'
     };
 
@@ -2267,7 +2265,7 @@
     function initDonateSection() {
       document.getElementById('donateAccountType').textContent = DONATE_CONFIG.accountType;
       document.getElementById('donateAccountNumber').textContent = DONATE_CONFIG.accountNumber;
-      document.getElementById('donateAccountName').textContent = DONATE_CONFIG.accountName;
+      document.getElementById('donateAccountName').textContent = 'ชื่อบัญชี ' + DONATE_CONFIG.accountName;
       document.getElementById('donateMessageText').textContent = DONATE_CONFIG.message;
       if (DONATE_CONFIG.qrImage) {
         const qrImg = document.getElementById('donateQrImg');
@@ -4703,7 +4701,7 @@ once(document.querySelectorAll('h1,h2'),h=>{let n=0;h.querySelectorAll('span.ita
 <div id="tip" role="dialog" aria-label="กล่องเติมกำลังใจให้ CRYINGG.HOME">
   <b style="font-size:15px">ได้วอลเปเปอร์แล้ว เย้!</b>
   <p><b>กล่องเติมกำลังใจให้ CRYINGG.HOME</b><br>ทุกกำลังใจเล็ก ๆ คือพลังให้เราได้วาดรูป พัฒนาเว็บไซต์ และสร้างสรรค์สิ่งใหม่ ๆ ให้บ้านหลังนี้เติบโตต่อไป ขอบคุณที่เป็นส่วนหนึ่งของ CRYINGG.HOME นะคะ ♡</p>
-  <img id="tipQr" alt="QR พร้อมเพย์">
+  <img id="tipQr" alt="QR สำหรับโอนเงิน">
   <p id="tipNo" style="font-weight:600"></p>
   <button type="button" class="main" id="tipCopy">คัดลอกเลข</button>
   <button type="button" id="tipClose">ไว้คราวหน้านะ</button>
@@ -4712,7 +4710,7 @@ once(document.querySelectorAll('h1,h2'),h=>{let n=0;h.querySelectorAll('span.ita
 (()=>{
 const tip=document.getElementById('tip'),qr=document.getElementById('tipQr');
 let skip=false,timer;
-document.getElementById('tipNo').textContent='พร้อมเพย์ '+DONATE_CONFIG.accountNumber;
+document.getElementById('tipNo').textContent=DONATE_CONFIG.accountType+' '+DONATE_CONFIG.accountNumber+' · '+DONATE_CONFIG.accountName;
 qr.onerror=()=>qr.hidden=true;
 const pop=()=>{if(skip)return;clearTimeout(timer);timer=setTimeout(()=>{if(!qr.getAttribute('src'))qr.src=DONATE_CONFIG.qrImage;tip.classList.add('on')},1500)};
 ['downloadWallpaper','downloadMonthlyFreebie'].forEach(n=>{const f=window[n];if(f)window[n]=function(...a){const r=f.apply(this,a);pop();return r}});
@@ -5136,12 +5134,14 @@ section h1,section h2,section h3,section p{overflow-wrap:normal!important;word-b
 </style>
 <script>
 /* กันคำไทยถูกตัดกลางคำ */
-(()=>{const re=/(วอลเปเปอร์|กำลังใจ|สติกเกอร์|สตูดิโอ|คอลเลกชัน|สำหรับ|ประจำเดือน|ประจำร้าน|แจกฟรี|สายแต่งจอ|สายละมุน|แบบไหน|สมุดภาพ|มุมน่ารัก|น่ารัก|หน้าจอ|มือถือ|คู่ใจ|ของคุณ|พื้นหลัง|ลวดลาย|ของตกแต่ง|ตกแต่ง|ปรับแต่ง|ข้อความ|ตัวอักษร|ออกแบบ|ดาวน์โหลด|เว็บไซต์|สร้างสรรค์|พื้นที่|เทมเพลต|ริบบิ้น)/;
+(()=>{const re=/(วอลเปเปอร์|กำลังใจ|สติกเกอร์|สตูดิโอ|คอลเลกชัน|สำหรับ|ประจำเดือน|ประจำร้าน|แจกฟรี|สายแต่งจอ|สายละมุน|แบบไหน|สมุดภาพ|มุมน่ารัก|น่ารัก|หน้าจอ|มือถือ|คู่ใจ|ของคุณ|พื้นหลัง|ลวดลาย|ของตกแต่ง|ตกแต่ง|ปรับแต่ง|ข้อความ|ตัวอักษร|ออกแบบ|ดาวน์โหลด|เว็บไซต์|สร้างสรรค์|พื้นที่|เทมเพลต|ริบบิ้น|แพลนเนอร์|ปฏิทิน|โปร่งใส|ทั้งเดือน)/;
 const sel='section :is(h1,h2,h3,p)';
 const fix=()=>document.querySelectorAll(sel).forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),list=[];let n;
   while(n=w.nextNode())if(re.test(n.data)&&!n.parentElement.closest('.nw')&&!/flex|grid/.test(getComputedStyle(n.parentElement).display))list.push(n);
   list.forEach(t=>{const f=document.createDocumentFragment();t.data.split(new RegExp(re,'g')).forEach((x,i)=>{if(!x)return;if(i%2){const e=document.createElement('span');e.className='nw';e.textContent=x;f.append(e)}else f.append(x)});t.replaceWith(f)})});
-fix();
+addEventListener('DOMContentLoaded',()=>{const desc=document.querySelector('[data-t="studio.desc"]');
+if(desc)desc.innerHTML=desc.textContent.trim().replace('แพลนเนอร์ทั้งเดือนแบบ','แพลนเนอร์|ทั้งเดือน|แบบ').split(' ').map(g=>g.split('|').map(x=>`<span class="nw">${x}</span>`).join('<wbr>')).join(' ');
+fix();});
 const q=document.getElementById('vibe-check');if(q)new MutationObserver(fix).observe(q,{childList:true,subtree:true});
 
 /* มือถือ/ไอแพด: กดเพิ่มข้อความแล้วเลื่อนกลับไปที่จอที่กำลังแต่ง */
@@ -5165,6 +5165,9 @@ if(btn)btn.addEventListener('click',()=>{if(!matchMedia('(max-width:1023px)').ma
   #studio#studio#studio [data-panel="bg"] label.ml-auto{margin-left:auto}
   #studio#studio#studio [data-panel="bg"] .pat-btn{padding:6px 12px;font-size:13px}
 }
+</style>
+<style id="fxAcct">
+#donate#donate>div>div>div:last-child{border-radius:20px;padding:10px 10px 10px 18px}
 </style>
 </body>
 </html>
