@@ -1644,8 +1644,8 @@
       const b = document.getElementById('deviceBezel'), st = document.getElementById('deviceStage');
       if (!b || !st) return;
       b.style.transform = 'none';
-      st.style.height = ''; st.style.paddingTop = '8px';
-      const byH = (st.clientHeight - 18) / b.offsetHeight;
+      st.style.height = ''; const top = innerWidth < 1024 ? 36 : 8; st.style.paddingTop = top + 'px';
+      const byH = (st.clientHeight - top - 10) / b.offsetHeight;
       const byW = (st.clientWidth - 14) / b.offsetWidth;
       previewScale = Math.max(0.2, Math.min(1.2, byH, byW));
       b.style.transformOrigin = 'top center';
@@ -3269,6 +3269,7 @@
     function capitalizeWord(t) { return t.charAt(0) + t.slice(1).toLowerCase(); }
 
     function drawCalendar(c, item, size, color) {
+      const isLightInk = /^#[0-9a-f]{6}$/i.test(color) && [1,3,5].reduce((t,k,n)=>t+parseInt(color.substr(k,2),16)*[.299,.587,.114][n],0) > 150;
       const d = getCalData(item);
       const th = d.lang === 'th';
       const w = size * 2.15, h = size * 1.75;
@@ -4993,6 +4994,94 @@ if(W)W.addEventListener('click',()=>{drew=false;hide()});
 #donate>div>div{flex-direction:row;gap:28px;padding:30px 36px}
 #donate>div>div>div:first-child{width:96px;height:96px}
 #donate>div>div>div:nth-child(2){flex:1;width:auto}
+}
+</style>
+<style id="fxMobile">
+#fxMute{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:72;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(63,120,170,.25);font-size:18px}
+#useDraw{position:absolute;right:12px;bottom:44px;z-index:47;font-size:13px;padding:8px 14px;border-radius:999px;background:#543a28;color:#fff}
+#useDraw[hidden]{display:none}
+.fx-bit{position:fixed;z-index:90;pointer-events:none;font-size:18px}
+@media (max-width:1023px){
+  html,body{overflow-x:clip}
+  img,video{max-width:100%}
+  input[type=text],textarea,select{font-size:16px!important}
+  #studio#studio #studioGrid{height:auto!important}
+  #studio#studio #deviceStage{height:clamp(340px,52dvh,660px);flex:none}
+  #studio#studio #studioRight>[data-panel]{height:auto!important;max-height:max(300px,42dvh);overflow-y:auto!important;overflow-x:hidden}
+  #studio#studio [data-panel="text"]>*{flex-shrink:0}
+  #studio#studio #textInputRow{position:static}
+  #studio#studio #textMore input[type=range]{height:32px;touch-action:pan-y}
+  #calEditor{max-width:100vw;max-height:85dvh;overflow:auto}
+}
+</style>
+<button type="button" id="fxMute" aria-label="เปิดหรือปิดเสียง">🔊</button>
+<script>
+(()=>{
+let off=false; try{off=localStorage.getItem('fxOff')==='1'}catch(e){}
+const raw=window.softTone;
+window.softTone=(...a)=>{if(!off)raw(...a)};
+const notes=(f,gap,dur,v)=>f.forEach((n,i)=>softTone(n,n*1.01,dur,v,i*gap));
+const fx={tap:()=>softTone(620,380,.08,.08),pick:()=>notes([660,990],.07,.14,.1),
+  win:()=>{notes([523,659,784,1047],.09,.25,.12);notes([1568,2093,2637],.06,.18,.05)}};
+const burst=el=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=el.getBoundingClientRect();
+  for(let i=0;i<14;i++){const b=document.createElement('span');b.className='fx-bit';b.textContent=['✨','⭐','🤍','🎉'][i%4];
+  b.style.left=r.left+r.width/2+'px';b.style.top=r.top+r.height/2+'px';document.body.append(b);
+  const a=i/14*6.283;b.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*130}px,${Math.sin(a)*100}px) scale(.5)`,opacity:0}],{duration:900,easing:'ease-out'}).onfinish=()=>b.remove()}};
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a,summary,label,[role=button]');
+  if(!t||t.id==='fxMute'||t.closest('#stickerButtonsGrid'))return;
+  const h=t.getAttribute('onclick')||'';
+  if(h.startsWith('answerQuiz')){quizFinished?(fx.win(),burst(document.getElementById('quizResultView'))):fx.pick()}
+  else if(/applyPreset|loadCollection|applyQuiz/.test(h))notes([440,587,880],.06,.16,.1);
+  else fx.tap();
+});
+['blessing','tip'].forEach(id=>{const el=document.getElementById(id);if(!el)return;let was=false;
+  new MutationObserver(()=>{const on=el.classList.contains('on');if(on&&!was){fx.win();setTimeout(()=>burst(el),250)}was=on}).observe(el,{attributes:true,attributeFilter:['class']})});
+const m=document.getElementById('fxMute');m.textContent=off?'🔇':'🔊';
+m.onclick=()=>{off=!off;m.textContent=off?'🔇':'🔊';try{localStorage.setItem('fxOff',off?'1':'0')}catch(e){}fx.tap()};
+
+/* เอาลายเส้นที่วาดไปแต่งต่อในสตูดิโอ */
+const C=document.getElementById('scribble'),W=document.getElementById('wipe');
+if(C&&W){const u=document.createElement('button');u.type='button';u.id='useDraw';u.textContent='เอาลายนี้ไปแต่งต่อ';u.hidden=W.hidden;W.after(u);
+  new MutationObserver(()=>u.hidden=W.hidden).observe(W,{attributes:true,attributeFilter:['hidden']});
+  u.onclick=()=>{const d=C.getContext('2d').getImageData(0,0,C.width,C.height).data;let x0=C.width,y0=C.height,x1=0,y1=0;
+    for(let y=0;y<C.height;y+=2)for(let x=0;x<C.width;x+=2)if(d[(y*C.width+x)*4+3]>20){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+    if(x1<=x0&&y1<=y0)return;
+    const o=document.createElement('canvas');x0=Math.max(0,x0-8);y0=Math.max(0,y0-8);o.width=Math.min(C.width,x1+8)-x0;o.height=Math.min(C.height,y1+8)-y0;
+    o.getContext('2d').drawImage(C,x0,y0,o.width,o.height,0,0,o.width,o.height);
+    const img=new Image();img.onload=()=>{const k='draw'+Date.now();loadedStickerImages[k]=img;
+      state.items.push({id:Date.now(),type:'sticker',subtype:k,x:.5,y:.55,scale:2,rotation:0,color:'#543A28'});
+      state.selectedId=state.items.at(-1).id;syncEditorWithSelection();renderCanvas();scrollToStudio();showToast('เพิ่มลายวาดของคุณเข้าสตูดิโอแล้ว ลาก ย่อ หมุนได้เลย')};
+    img.src=o.toDataURL()};}
+
+/* แถบปรับละเอียด: มือถือ/ไอแพดอยู่เหนือจอตัวอย่าง จอคอมอยู่บนสุดของแผงตัวอักษร */
+const d=document.getElementById('textMore');
+if(d){const mq=matchMedia('(max-width:1023px)'),r=document.getElementById('studioRight');
+  const move=()=>{if(mq.matches){document.getElementById('deviceStage').before(d);d.hidden=r.dataset.tab!=='text'}
+    else{document.querySelector('[data-panel="text"]').prepend(d);d.hidden=false}};
+  mq.addEventListener('change',move);new MutationObserver(move).observe(r,{attributes:true,attributeFilter:['data-tab']});move()}
+
+/* จัดปุ่มลบรอย + แต่งต่อ ให้เป็นคู่สมดุลกัน */
+if(C&&W){const u=document.getElementById('useDraw'),bar=document.createElement('div');bar.id='drawBar';W.before(bar);bar.append(W,u);
+  const icon=p=>`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
+  W.innerHTML=icon('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3')+'<span>ลบรอยดินสอ</span>';
+  u.innerHTML=icon('M4 20l4-1L19 8a2.1 2.1 0 0 0-3-3L5 16zM14 7l3 3')+'<span>แต่งต่อในสตูดิโอ</span>'}
+})();
+</script>
+<style id="fxPolish">
+#studio#studio #deviceControls{position:relative;z-index:40}
+#studio #deviceModelButtons{z-index:60}
+#drawBar{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:47;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;width:max-content;max-width:calc(100% - 24px)}
+#drawBar #wipe,#drawBar #useDraw{position:static;display:flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap;border:1px solid rgba(84,58,40,.18)!important;background:rgba(255,255,255,.88);color:#543a28;box-shadow:0 6px 18px rgba(63,100,140,.14);backdrop-filter:blur(8px);transition:transform .2s}
+#drawBar #useDraw{background:#543a28;color:#fff;border-color:#543a28!important}
+#drawBar button:hover{transform:translateY(-2px)}
+#drawBar [hidden]{display:none!important}
+#studio #textMore{order:2;width:100%;max-width:640px;align-self:center}
+#studio #textMore[hidden]{display:none}
+#studio #textMore>summary{border:1px solid rgba(84,58,40,.15);margin:0}
+@media(max-width:1023px){
+  #studio #textMore #textSliderGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-top:4px;padding:10px;max-height:34dvh;overflow-y:auto}
+  #studio #textMore input[type=range]{width:100%}
 }
 </style>
 </body>
