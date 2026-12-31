@@ -3279,7 +3279,7 @@
       const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
       const isLight = rgb[0] * 0.299 + rgb[1] * 0.587 + rgb[2] * 0.114 > 165;
       const band = hex, bandInk = isLight ? '#3B2A1E' : '#FFFFFF';
-      color = '#3B2A1E';
+      color = hex;
       const sundayColor = '#C0453B';
       const sans = th ? '"Prompt", "Plus Jakarta Sans", sans-serif' : '"Plus Jakarta Sans", sans-serif';
       const serif = th ? '"Prompt", "Cormorant Garamond", serif' : '"Cormorant Garamond", serif';
@@ -3303,13 +3303,8 @@
         c.arcTo(x0 - pad, y0 + h + pad, x0 - pad, y0 - pad, rad);
         c.arcTo(x0 - pad, y0 - pad, x0 + w + pad, y0 - pad, rad); c.closePath();
       };
-      c.save(); c.shadowColor = 'rgba(60,40,20,.3)'; c.shadowBlur = size * 0.18; c.shadowOffsetY = size * 0.05;
-      c.fillStyle = '#FFFDF8'; card(); c.fill(); c.restore();
-      c.save(); card(); c.clip();
-      c.fillStyle = band; c.fillRect(x0 - pad, y0 - pad, cardW, h * 0.25 + pad); c.restore();
-      c.strokeStyle = 'rgba(84,58,40,.22)'; c.lineWidth = size * 0.012; card(); c.stroke();
-      c.fillStyle = 'rgba(222,200,176,.85)'; c.fillRect(-w * 0.13, y0 - pad - h * 0.04, w * 0.26, h * 0.08);
-      c.fillStyle = bandInk; c.strokeStyle = bandInk;
+  c.fillStyle = hex; c.strokeStyle = hex;
+      if (c.canvas.id === 'calPreview') c.canvas.style.background = isLight ? '#543A28' : '#FFFFFF';
       c.textBaseline = 'middle';
       const titleY = y0 + h * 0.125;
       const dividerY = y0 + h * 0.21;
@@ -5037,8 +5032,8 @@ document.addEventListener('click',e=>{
 });
 ['blessing','tip'].forEach(id=>{const el=document.getElementById(id);if(!el)return;let was=false;
   new MutationObserver(()=>{const on=el.classList.contains('on');if(on&&!was){fx.win();setTimeout(()=>burst(el),250)}was=on}).observe(el,{attributes:true,attributeFilter:['class']})});
-const m=document.getElementById('fxMute');m.textContent=off?'🔇':'🔊';
-m.onclick=()=>{off=!off;m.textContent=off?'🔇':'🔊';try{localStorage.setItem('fxOff',off?'1':'0')}catch(e){}fx.tap()};
+const m=document.getElementById('fxMute');const spk=()=>m.innerHTML=`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z ${off?'M16 9l6 6M22 9l-6 6':'M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12'}"/></svg>`;spk();
+m.onclick=()=>{off=!off;spk();try{localStorage.setItem('fxOff',off?'1':'0')}catch(e){}fx.tap()};
 
 /* เอาลายเส้นที่วาดไปแต่งต่อในสตูดิโอ */
 const C=document.getElementById('scribble'),W=document.getElementById('wipe');
@@ -5054,12 +5049,13 @@ if(C&&W){const u=document.createElement('button');u.type='button';u.id='useDraw'
       state.selectedId=state.items.at(-1).id;syncEditorWithSelection();renderCanvas();scrollToStudio();showToast('เพิ่มลายวาดของคุณเข้าสตูดิโอแล้ว ลาก ย่อ หมุนได้เลย')};
     img.src=o.toDataURL()};}
 
-/* แถบปรับละเอียด: มือถือ/ไอแพดอยู่เหนือจอตัวอย่าง จอคอมอยู่บนสุดของแผงตัวอักษร */
+/* แถบปรับละเอียด: มือถือ/ไอแพดอยู่ใต้ช่องเพิ่มข้อความและเปิดเองเมื่อพิมพ์ จอคอมอยู่บนสุดของแผง */
 const d=document.getElementById('textMore');
-if(d){const mq=matchMedia('(max-width:1023px)'),r=document.getElementById('studioRight');
-  const move=()=>{if(mq.matches){document.getElementById('deviceStage').before(d);d.hidden=r.dataset.tab!=='text'}
-    else{document.querySelector('[data-panel="text"]').prepend(d);d.hidden=false}};
-  mq.addEventListener('change',move);new MutationObserver(move).observe(r,{attributes:true,attributeFilter:['data-tab']});move()}
+if(d){const mq=matchMedia('(max-width:1023px)'),panel=document.querySelector('[data-panel="text"]'),row=document.getElementById('textInputRow'),input=document.getElementById('quoteInput');
+  const move=()=>mq.matches?row.after(d):panel.prepend(d);mq.addEventListener('change',move);move();
+  const pop=()=>{if(!mq.matches||d.open)return;d.open=true;
+    requestAnimationFrame(()=>panel.scrollBy({top:row.getBoundingClientRect().top-panel.getBoundingClientRect().top-8,behavior:'smooth'}))};
+  input.addEventListener('input',pop);row.querySelector('button')?.addEventListener('click',pop)}
 
 /* จัดปุ่มลบรอย + แต่งต่อ ให้เป็นคู่สมดุลกัน */
 if(C&&W){const u=document.getElementById('useDraw'),bar=document.createElement('div');bar.id='drawBar';const box=document.getElementById('heroPhoneImg').parentElement.parentElement.parentElement;box.parentElement.style.flexWrap='wrap';box.after(bar);bar.append(u,W);if(typeof ensureStoreFont==='function')ensureStoreFont();
@@ -5089,5 +5085,32 @@ if(C&&W){const u=document.getElementById('useDraw'),bar=document.createElement('
 #home #drawBar #wipe,#home #drawBar #useDraw{flex:0 1 180px;font-family:'primfontver1','PrimBlessing',sans-serif;font-size:19px;line-height:1}
 #home #drawBar [hidden]{display:flex!important;visibility:hidden}
 </style>
+<style id="fxRound4">
+#fxMute#fxMute{left:auto;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(84,58,40,.16);background:rgba(255,255,255,.88);color:#543a28;box-shadow:0 4px 12px rgba(63,100,140,.14);backdrop-filter:blur(8px)}
+@media(min-width:640px){#fxMute#fxMute{right:24px;bottom:96px}}
+@media(max-width:1023px){
+  #studio#studio [data-panel="text"]{max-height:max(380px,50dvh)}
+  #studio #textMore{max-width:none;flex:none}
+  #studio#studio #textMore #textSliderGrid{max-height:none;overflow:visible}
+  #donate#donate{padding:40px 16px!important}
+  #donate#donate>div{max-width:440px;margin:0 auto}
+  #donate#donate>div>div{display:flex;flex-direction:column;align-items:center;gap:16px;padding:28px 22px;border-radius:28px;text-align:center}
+  #donate#donate>div>div>div:first-child{width:128px;height:128px}
+  #donate#donate>div>div>div:nth-child(2){width:100%;text-align:center}
+  #donate#donate>div>div>div:nth-child(2)>div{flex-direction:column;justify-content:center;gap:10px}
+  #donate#donate h2{font-size:20px!important;line-height:1.5;text-wrap:balance}
+  #donate#donate #donateMessageText{font-size:14px;line-height:1.85;margin-top:12px;white-space:normal;text-wrap:pretty}
+  #donate#donate>div>div>div:last-child{width:100%;max-width:320px;justify-content:space-between;padding:8px 8px 8px 20px}
+  #donate#donate #copyDonateBtn{min-height:40px;padding:0 18px}
+}
+</style>
+<script>
+/* เปิดเว็บแล้วเริ่มที่หน้าปกเสมอ */
+(()=>{if('scrollRestoration' in history)history.scrollRestoration='manual';
+let touched=false;['touchstart','wheel','pointerdown','keydown'].forEach(n=>addEventListener(n,()=>touched=true,{once:true,passive:true}));
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+const top=()=>{if(!touched)scrollTo({top:0,left:0,behavior:'instant'})};
+top();addEventListener('load',()=>{top();setTimeout(top,300)});addEventListener('pageshow',top)})();
+</script>
 </body>
 </html>
