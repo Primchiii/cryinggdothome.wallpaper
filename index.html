@@ -5126,5 +5126,32 @@ top();addEventListener('load',()=>{top();setTimeout(top,300)});addEventListener(
 /* ล็อกความสูงไว้ ไม่ให้เปลี่ยนตอนคีย์บอร์ดเด้งขึ้น (อัปเดตเมื่อหมุนจอเท่านั้น) */
 (()=>{let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;document.documentElement.style.setProperty('--appvh',innerHeight+'px')};set();addEventListener('resize',set)})();
 </script>
+<style id="fxThai">
+.nw{white-space:nowrap}
+section h1,section h2,section h3,section p{overflow-wrap:normal!important;word-break:normal!important;line-break:strict}
+@media(max-width:639px){
+  #home h1{font-size:clamp(26px,7.8vw,34px)!important;line-height:1.35!important}
+  section#collections h2,section#vibe-check h2,section#studio#studio h2,section#shop h2,section#impressive h2,section#gallery h2,section#donate#donate h2{font-size:clamp(21px,6.2vw,26px)!important}
+}
+</style>
+<script>
+/* กันคำไทยถูกตัดกลางคำ */
+(()=>{const re=/(วอลเปเปอร์|กำลังใจ|สติกเกอร์|สตูดิโอ|คอลเลกชัน|สำหรับ|ประจำเดือน|ประจำร้าน|แจกฟรี|สายแต่งจอ|สายละมุน|แบบไหน|สมุดภาพ|มุมน่ารัก|น่ารัก|หน้าจอ|มือถือ|คู่ใจ|ของคุณ|พื้นหลัง|ลวดลาย|ของตกแต่ง|ตกแต่ง|ปรับแต่ง|ข้อความ|ตัวอักษร|ออกแบบ|ดาวน์โหลด|เว็บไซต์|สร้างสรรค์|พื้นที่|เทมเพลต|ริบบิ้น)/;
+const sel='section :is(h1,h2,h3,p)';
+const fix=()=>document.querySelectorAll(sel).forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),list=[];let n;
+  while(n=w.nextNode())if(re.test(n.data)&&!n.parentElement.closest('.nw')&&!/flex|grid/.test(getComputedStyle(n.parentElement).display))list.push(n);
+  list.forEach(t=>{const f=document.createDocumentFragment();t.data.split(new RegExp(re,'g')).forEach((x,i)=>{if(!x)return;if(i%2){const e=document.createElement('span');e.className='nw';e.textContent=x;f.append(e)}else f.append(x)});t.replaceWith(f)})});
+fix();
+const q=document.getElementById('vibe-check');if(q)new MutationObserver(fix).observe(q,{childList:true,subtree:true});
+
+/* มือถือ/ไอแพด: กดเพิ่มข้อความแล้วเลื่อนกลับไปที่จอที่กำลังแต่ง */
+const row=document.getElementById('textInputRow'),btn=row&&row.querySelector('button');
+if(btn)btn.addEventListener('click',()=>{if(!matchMedia('(max-width:1023px)').matches||!quoteInput.value.trim())return;
+  quoteInput.blur();
+  setTimeout(()=>{quoteInput.blur();const st=document.getElementById('deviceStage'),panel=document.querySelector('[data-panel="text"]'),d=document.getElementById('textMore');
+    st.style.scrollMarginTop='calc(var(--navh, 0px) + 8px)';st.scrollIntoView({behavior:'smooth',block:'start'});
+    if(d){d.open=true;panel.scrollTop+=d.getBoundingClientRect().top-panel.getBoundingClientRect().top-8}},350)});
+})();
+</script>
 </body>
 </html>
