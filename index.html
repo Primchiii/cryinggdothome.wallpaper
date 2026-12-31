@@ -5052,7 +5052,7 @@ if(C&&W){const u=document.createElement('button');u.type='button';u.id='useDraw'
 /* แถบปรับละเอียด: มือถือ/ไอแพดอยู่ใต้ช่องเพิ่มข้อความและเปิดเองเมื่อพิมพ์ จอคอมอยู่บนสุดของแผง */
 const d=document.getElementById('textMore');
 if(d){const mq=matchMedia('(max-width:1023px)'),panel=document.querySelector('[data-panel="text"]'),row=document.getElementById('textInputRow'),input=document.getElementById('quoteInput');
-  const move=()=>mq.matches?row.after(d):panel.prepend(d);mq.addEventListener('change',move);move();
+  row.after(d);
   const pop=()=>{if(!mq.matches||d.open)return;d.open=true;
     };
   input.addEventListener('input',pop);row.querySelector('button')?.addEventListener('click',pop)}
@@ -5153,5 +5153,18 @@ if(btn)btn.addEventListener('click',()=>{if(!matchMedia('(max-width:1023px)').ma
     if(d){d.open=true;panel.scrollTop+=d.getBoundingClientRect().top-panel.getBoundingClientRect().top-8}},350)});
 })();
 </script>
+<style id="fxSameAsDesktop">
+/* มือถือ/ไอแพด: แผงเทมเพลต พื้นหลัง สติกเกอร์ จัดวางแบบเดียวกับจอคอม */
+@media(max-width:1023px){
+  #studio#studio{--k:.9}
+  #studio#studio#studio #studioRight>[data-panel]:is([data-panel="templates"],[data-panel="bg"],[data-panel="stickers"]){padding:14px!important;border-radius:22px!important;width:100%;max-width:560px;margin:0 auto!important;align-self:center}
+  #studio#studio#studio [data-panel]:is([data-panel="templates"],[data-panel="bg"]) h3{text-align:left}
+  #studio#studio#studio [data-panel="templates"]>div:first-child{flex-direction:row;justify-content:space-between;text-align:left;gap:8px}
+  #studio#studio#studio [data-panel="templates"] .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #studio#studio#studio [data-panel="bg"] .flex-wrap{justify-content:flex-start}
+  #studio#studio#studio [data-panel="bg"] label.ml-auto{margin-left:auto}
+  #studio#studio#studio [data-panel="bg"] .pat-btn{padding:6px 12px;font-size:13px}
+}
+</style>
 </body>
 </html>
