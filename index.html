@@ -1096,6 +1096,10 @@
                 <input type="file" accept="image/*" onchange="handleBgUpload(event)" class="sr-only">
               </label>
             </div>
+
+            <!-- รูปถ่ายของร้าน 5 ช่อง (ใส่ที่อยู่รูปใน MY_PHOTOS) -->
+            <p class="text-[12px] font-semibold text-black/75 mt-3 mb-1.5">รูปถ่ายของเรา</p>
+            <div id="myPhotoGrid" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px"></div>
           </div>
 
           <!-- Step 3: Stickers -->
@@ -1669,6 +1673,35 @@
       impressivePng: ['', '', '', '', '']
     };
 
+    // ✎ ใส่รูปถ่ายของตัวเองตรงนี้ เช่น 'photos/1.jpg' (เว้น '' ไว้ = ช่องว่าง)
+    const MY_PHOTOS = [
+      'photo-output.jpeg', // รูปที่ 1
+      'photo-output 2.jpeg', // รูปที่ 2
+      'photo-output 3.jpeg', // รูปที่ 3
+      'photo-output.jpeg', // รูปที่ 4
+      'photo-output.jpeg', // รูปที่ 5
+    ];
+    MY_PHOTOS.forEach((src, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'ใช้รูปถ่ายที่ ' + (i + 1) + ' เป็นพื้นหลัง');
+      btn.style.cssText = 'aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:1px dashed rgba(84,58,40,.35);background:rgba(255,255,255,.5);color:#543a28;font-size:12px';
+      btn.textContent = 'รูป ' + (i + 1);
+      document.getElementById('myPhotoGrid').append(btn);
+      if (!src) { btn.onclick = () => showToast('ช่องนี้ยังไม่มีรูป'); return; }
+      const img = new Image();
+      if (/^https?:\/\//i.test(src)) img.crossOrigin = 'anonymous';
+      img.alt = '';
+      img.style.cssText = 'width:100%;height:100%;object-fit:cover';
+      img.onload = () => {
+        btn.replaceChildren(img);
+        btn.style.borderStyle = 'solid';
+        btn.onclick = () => { state.bgImage = img; renderCanvas(); };
+      };
+      btn.onclick = () => showToast('โหลดรูปไม่ได้ ตรวจชื่อไฟล์อีกครั้ง');
+      img.src = src;
+    });
+
     const CUSTOM_STICKERS = [
       { id: 'bow',      label: 'Ribbon Bow',    png: 'emoji/1.png' },
       { id: 'stamp',    label: 'CH 26 Stamp',   png: 'emoji/2.png' },
@@ -2042,18 +2075,17 @@
       if (!grid) return;
 
       const calendarBtnHtml = `
-        <button onclick="addSticker('calendar')" title="ปฏิทินทั้งเดือน" aria-label="ปฏิทินทั้งเดือน" class="sticker-tile calendar-tile aspect-square p-2 rounded-2xl flex items-center justify-center transition active:scale-95">
-          <svg class="w-full h-full" viewBox="0 0 28 28">
-            <rect x="3" y="4" width="22" height="21" rx="3.5" fill="#FFFDF8" stroke="#543A28" stroke-width="1"/>
-            <path d="M3 11V7.5A3.5 3.5 0 016.5 4h15A3.5 3.5 0 0125 7.500V11z" fill="#B5432F"/>
-            <text x="14" y="9.6" text-anchor="middle" font-size="4.800" font-weight="700" fill="#fff">JAN</text>
-            <g text-anchor="middle" font-size="3.600" font-weight="700" fill="#3B2A1E"><text x="7.0" y="16.0">1</text><text x="11.7" y="16.0">2</text><text x="16.4" y="16.0">3</text><text x="21.1" y="16.0">4</text><text x="7.0" y="20.4">5</text><text x="11.7" y="20.4">6</text><text x="16.4" y="20.4">7</text><text x="21.1" y="20.4">8</text><text x="7.0" y="24.8">9</text><text x="11.7" y="24.8">10</text><text x="16.4" y="24.8">11</text><text x="21.1" y="24.8">12</text></g>
+        <button onclick="addSticker('calendar')" aria-label="ปฏิทินทั้งเดือน" class="sticker-tile calendar-tile aspect-square p-2 rounded-2xl flex items-center justify-center transition active:scale-95">
+          <svg viewBox="0 0 28 28" fill="none" stroke="#543A28" stroke-width="1.100" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="6" width="18" height="17" rx="3"/>
+            <path d="M5 11.500h18M10 4v4M18 4v4"/>
+            <path d="M9.500 15.500h.010M14 15.500h.010M18.500 15.500h.010M9.500 19.200h.010M14 19.200h.010M18.500 19.200h.010" stroke-width="1.700"/>
           </svg>
         </button>
       `;
 
       const buttons = [calendarBtnHtml];
-      getSeasonStickers().slice(0, 19).forEach((sticker, n) => {
+      getSeasonStickers().slice(0, 14).forEach((sticker, n) => {
         const displayLabel = 'สติกเกอร์ ' + (n + 1);
         const previewVisual = sticker.png
           ? `<img src="${sticker.png}" alt="${displayLabel}" class="w-4/5 h-4/5 object-contain opacity-90 group-hover:opacity-100 transition" />`
@@ -2485,20 +2517,28 @@
       reader.readAsDataURL(file);
     }
 
+    // วัดความสว่างของภาพจริงบริเวณนาฬิกา ถ้ามืดให้ตัวอักษรเป็นสีขาว
+    const toneProbe = document.createElement('canvas');
+    toneProbe.width = toneProbe.height = 12;
+    const toneCtx = toneProbe.getContext('2d', { willReadFrequently: true });
     function updateLockscreenContrast() {
-      const isDark = state.bgColor.toLowerCase() === '#543a28' || state.bgColor.toLowerCase() === '#3e2a1c';
-      const overlay = document.getElementById('lockscreenOverlay');
-      const dateEl = document.getElementById('lockDate');
-      const timeEl = document.getElementById('lockTime');
-      if (isDark) {
-        overlay.classList.add('text-cream');
-        dateEl.className = 'text-[12px] font-medium tracking-wide text-cream/85';
-        timeEl.className = 'text-5xl font-serif font-semibold leading-none tracking-tight text-cream';
-      } else {
-        overlay.classList.remove('text-cream');
-        dateEl.className = 'text-[12px] font-medium tracking-wide text-black';
-        timeEl.className = 'text-5xl font-serif font-semibold leading-none tracking-tight text-black';
+      let light;
+      try {
+        toneCtx.drawImage(canvas, canvas.width * 0.15, canvas.height * 0.06, canvas.width * 0.7, canvas.height * 0.22, 0, 0, 12, 12);
+        light = toneCtx.getImageData(0, 0, 12, 12).data;
+      } catch (e) {
+        // อ่านภาพไม่ได้ (เช่น เปิดไฟล์จากเครื่อง) ให้ดูจากสีพื้นแทน
+        light = [1, 3, 5].map(n => parseInt(state.bgColor.slice(n, n + 2), 16)).concat(255);
       }
+      let sum = 0;
+      for (let n = 0; n < light.length; n += 4) sum += 0.299 * light[n] + 0.587 * light[n + 1] + 0.114 * light[n + 2];
+      const isDark = sum / (light.length / 4) < 135;
+      const color = isDark ? '#FFFFFF' : '#000000';
+      ['lockscreenOverlay', 'statusBar', 'lockDate', 'lockTime'].forEach(id => {
+        const el = document.getElementById(id);
+        el.style.setProperty('color', color, 'important');
+        el.style.textShadow = isDark ? '0 1px 4px rgba(0,0,0,.35)' : 'none';
+      });
     }
 
     function applyPreset(name) {
@@ -2628,10 +2668,18 @@
         o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + 0.02);
       } catch (e) {}
     }
-    // เสียงแปะแบบละมุน: "ปุ๊บ" นุ่มๆ สองจังหวะ
+    // เสียงวางสติกเกอร์: ฟองสบู่ "ป๊อก" แล้วตามด้วยประกาย "ปิ๊งๆ"
     function playStickSound() {
-      softTone(420, 210, 0.14, 0.12);
-      softTone(640, 520, 0.18, 0.04, 0.05);
+      softTone(360, 920, 0.09, 0.11);
+      softTone(1319, 1340, 0.12, 0.045, 0.08);
+      softTone(1760, 1790, 0.2, 0.04, 0.16);
+    }
+    // เสียงตอนลาก: โน้ตใสๆ ไล่ขึ้นลงเหมือนกล่องดนตรี
+    const DRAG_NOTES = [784, 880, 1047, 1175, 1319, 1175, 1047, 880];
+    let dragStep = 0;
+    function playDragSound() {
+      const f = DRAG_NOTES[dragStep++ % DRAG_NOTES.length];
+      softTone(f * 0.92, f, 0.09, 0.035);
     }
 
     function addSticker(subtype) {
@@ -2699,6 +2747,7 @@
       const id = Date.now() + Math.random();
       const props = readEditorTextProps();
       state.items.push({ id, type: 'text', ...props });
+      playStickSound();
       state.selectedId = id;
       syncEditorWithSelection();
       renderCanvas();
@@ -3971,6 +4020,7 @@
       overlay.style.display = showLock ? 'flex' : 'none';
 
       drawScene(ctx, canvas.width, canvas.height, true);
+      updateLockscreenContrast();
       renderLayerPanel();
     }
 
@@ -4519,12 +4569,12 @@ body { overflow-x: clip; }
 
   const cv = document.getElementById('wallpaperCanvas');
   let from = null, moved = false, last = 0;
-  const isSticker = () => state.items.some(i => i.id === state.selectedId && i.type === 'sticker');
+  const hasPick = () => state.items.some(i => i.id === state.selectedId);
   cv.addEventListener('pointerdown', e => { from = [e.clientX, e.clientY]; moved = false; });
   cv.addEventListener('pointermove', e => {
-    if (!from || !isSticker() || Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 6) return;
+    if (!from || !hasPick() || Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 6) return;
     moved = true;
-    if (performance.now() - last > 110) { last = performance.now(); softTone(300, 340, 0.1, 0.025); }
+    if (performance.now() - last > 130) { last = performance.now(); playDragSound(); }
   });
   ['pointerup', 'pointercancel'].forEach(n => window.addEventListener(n, () => { if (from && moved) playStickSound(); from = null; }));
 
@@ -4684,7 +4734,7 @@ once(document.querySelectorAll('h1,h2'),h=>{let n=0;h.querySelectorAll('span.ita
 #home#home#home div.sketching{background:transparent!important;border-color:transparent!important}
 #home#home#home div.sketching::after{opacity:0}
 #home#home#home div.sketching>div{opacity:0;filter:grayscale(1)}
-.sketch{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:40;pointer-events:none;transition:opacity 1s}
+.sketch{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:40;pointer-events:none;transition:opacity .25s}
 /* รูปเต็มกรอบ */
 #impressive [id^="impressiveImg"]{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;border-radius:20px}
 #impressive div:has(>[id^="impressiveImg"]){overflow:hidden;padding:0!important;border-radius:20px}
@@ -4757,35 +4807,36 @@ const NS='http://www.w3.org/2000/svg';
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
 const anim=(ms,fn)=>new Promise(done=>{let t0;const step=t=>{t0??=t;const k=Math.min((t-t0)/ms,1);fn(k);k<1?requestAnimationFrame(step):done()};requestAnimationFrame(step)});
 const hold=(pen,x,y,lift,tilt)=>{pen.setAttribute('transform',`translate(${x} ${y-lift}) rotate(${tilt})`);pen.style.filter=`drop-shadow(${2+lift*.5}px ${3+lift*.8}px ${1+lift*.2}px rgba(40,30,20,.3))`};
-let at=null;
 const draw=async(path,pen,ms)=>{const L=path.getTotalLength(),a=path.getPointAtLength(0);
- if(at){const from=at;await anim(130,k=>hold(pen,from.x+(a.x-from.x)*k,from.y+(a.y-from.y)*k,Math.sin(Math.PI*k)*14,0))}
+ if(pen.at){const from=pen.at;await anim(40,k=>hold(pen,from.x+(a.x-from.x)*k,from.y+(a.y-from.y)*k,Math.sin(Math.PI*k)*14,0))}
  await anim(ms,k=>{const e=k<.5?2*k*k:1-2*(1-k)*(1-k),u=(k+e)/2,p=path.getPointAtLength(L*u);path.style.strokeDashoffset=L*(1-u);path.style.opacity=1;hold(pen,p.x,p.y,0,Math.sin(k*ms/55)*3.5)});
- at=path.getPointAtLength(L)};
+ pen.at=path.getPointAtLength(L)};
 /* ทำเส้นตรงให้สั่นนิดๆ แบบลายมือ */
 const rough=(svg,d)=>{const t=el('path',{d,fill:'none'},svg),L=t.getTotalLength();let out='';for(let u=0;;u+=9){const p=t.getPointAtLength(Math.min(u,L));out+=(u?'L':'M')+(p.x+(Math.random()-.5)*1.7).toFixed(1)+' '+(p.y+(Math.random()-.5)*1.7).toFixed(1);if(u>=L)break}t.remove();return out};
 const settle=()=>{ready=true;P.style.transition='';P.style.opacity=1;place(...rest(),8);showHint()};
 if(calm){settle();return}
 frames.forEach(f=>f.classList.add('sketching'));
 (async()=>{let end;try{
+  /* วาดทีละจอ ใช้ดินสอแท่งเดียวต่อเนื่องกัน */
+  const pen=document.createElementNS(NS,'g');
+  el('image',{href:P.src,x:-TX,y:0,width:18.4,height:130,transform:'rotate(-145)'},pen);
  for(const f of frames){
   const w=f.offsetWidth,h=f.offsetHeight,r=24;
   const svg=el('svg',{class:'sketch',viewBox:`0 0 ${w} ${h}`,'aria-hidden':'true'},f);
   const line=d=>{const p=el('path',{d:rough(svg,d),fill:'none',stroke:'#3b2d24','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'},svg);const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.style.opacity=0;return p};
-  const paths=[[line(`M${r} 1H${w-r}Q${w-1} 1 ${w-1} ${r}V${h-r}Q${w-1} ${h-1} ${w-r} ${h-1}H${r}Q1 ${h-1} 1 ${h-r}V${r}Q1 1 ${r} 1`),1100],
-   [line(`M${w*.12} ${h*.72}L${w*.36} ${h*.5}L${w*.52} ${h*.64}L${w*.68} ${h*.46}L${w*.9} ${h*.72}Q${w*.5} ${h*.76} ${w*.12} ${h*.72}`),550],
-   [line(`M${w*.62} ${h*.25}a${w*.12} ${w*.12} 0 1 0 ${w*.24} 0a${w*.12} ${w*.12} 0 1 0 ${-w*.24} 0`)  ,330],
-   [line(`M${w*.2} ${h*.84}q${w*.1} -12 ${w*.2} 0t${w*.2} 0t${w*.2} 0`),330]];
-  const pen=el('g',{},svg);
-  el('image',{href:P.src,x:-TX,y:0,width:18.4,height:130,transform:'rotate(-145)'},pen);
-  at=null;for(const[p,ms]of paths)await draw(p,pen,ms);
+  const paths=[[line(`M${r} 1H${w-r}Q${w-1} 1 ${w-1} ${r}V${h-r}Q${w-1} ${h-1} ${w-r} ${h-1}H${r}Q1 ${h-1} 1 ${h-r}V${r}Q1 1 ${r} 1`),280],
+   [line(`M${w*.12} ${h*.72}L${w*.36} ${h*.5}L${w*.52} ${h*.64}L${w*.68} ${h*.46}L${w*.9} ${h*.72}Q${w*.5} ${h*.76} ${w*.12} ${h*.72}`),150],
+   [line(`M${w*.62} ${h*.25}a${w*.12} ${w*.12} 0 1 0 ${w*.24} 0a${w*.12} ${w*.12} 0 1 0 ${-w*.24} 0`),100],
+   [line(`M${w*.2} ${h*.84}q${w*.1} -12 ${w*.2} 0t${w*.2} 0t${w*.2} 0`),100]];
+  svg.append(pen);pen.at=null;
+  for(const[p,ms]of paths)await draw(p,pen,ms);
   const q=paths[3][0].getPointAtLength(paths[3][0].getTotalLength()),box=f.getBoundingClientRect();
   end=local(box.left+q.x,box.top+q.y);
-  pen.remove();f.classList.remove('sketching');svg.style.opacity=0;setTimeout(()=>svg.remove(),1100);
+  pen.remove();f.classList.remove('sketching');svg.style.opacity=0;setTimeout(()=>svg.remove(),300);
  }
 }finally{
  frames.forEach(f=>f.classList.remove('sketching'));
- if(end){P.style.transition='none';place(...end,-145);P.style.opacity=1;P.offsetWidth;P.style.transition='all .9s cubic-bezier(.4,0,.2,1)';place(...rest(),8);setTimeout(()=>{ready=true;P.style.transition='';showHint()},950)}else settle();
+ if(end){P.style.transition='none';place(...end,-145);P.style.opacity=1;P.offsetWidth;P.style.transition='all .4s cubic-bezier(.4,0,.2,1)';place(...rest(),8);setTimeout(()=>{ready=true;P.style.transition='';showHint()},450)}else settle();
 }})();
 })();
 </script>
@@ -4807,7 +4858,7 @@ frames.forEach(f=>f.classList.add('sketching'));
 <script>
 (()=>{
 /* รายละเอียดของแต่ละคอลเลกชันสติกเกอร์ */
-window.updateSeasonDesc=()=>{const e=document.getElementById('seasonDesc'),c=getCurrentSeason();if(e)e.textContent=`${c.title} (${c.period}) 19 ชิ้น: ${c.desc}`};
+window.updateSeasonDesc=()=>{const e=document.getElementById('seasonDesc'),c=getCurrentSeason();if(e)e.textContent=`${c.title} (${c.period}) 14 ชิ้น: ${c.desc}`};
 updateSeasonDesc();
 })();
 </script>
@@ -4847,6 +4898,10 @@ updateSeasonDesc();
 /* สติกเกอร์ขอบใส */
 #studio#studio#studio #stickerButtonsGrid .sticker-tile:not(.calendar-tile){background:rgba(255,255,255,.2)!important;border:1px solid rgba(255,255,255,.4)!important;box-shadow:none!important}
 #studio#studio#studio #stickerButtonsGrid .sticker-tile:not(.calendar-tile):hover{background:rgba(255,255,255,.6)!important}
+/* โชว์ตัวสติกเกอร์ล้วนๆ ไม่มีกรอบและขอบขาว */
+#studio#studio#studio #stickerButtonsGrid .sticker-tile:not(.calendar-tile),
+#studio#studio#studio #stickerButtonsGrid .sticker-tile:not(.calendar-tile):hover{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#studio#studio#studio #stickerButtonsGrid .sticker-tile>*{filter:none!important}
 /* ปุ่มขาวไม่มีขอบฟ้า */
 :is(#home,#collections,#shop,#vibe-check,footer)#_none,:is(#home,#collections,#shop,#vibe-check,footer) :is(a,button)[class*="rounded-full"]:not([class*="bg-espresso "]):not([class$="bg-espresso"]){border-color:transparent!important;box-shadow:0 4px 14px rgba(63,100,140,.16)}
 #tip,#tip button{border:0!important}
@@ -5022,7 +5077,7 @@ const burst=el=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return
   const a=i/14*6.283;b.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*130}px,${Math.sin(a)*100}px) scale(.5)`,opacity:0}],{duration:900,easing:'ease-out'}).onfinish=()=>b.remove()}};
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,a,summary,label,[role=button]');
-  if(!t||t.id==='fxMute'||t.closest('#stickerButtonsGrid'))return;
+  if(!t||t.id==='fxMute'||t.id==='useDraw'||t.closest('#stickerButtonsGrid')||/addTextItem/.test(t.getAttribute('onclick')||''))return;
   const h=t.getAttribute('onclick')||'';
   if(h.startsWith('answerQuiz')){quizFinished?(fx.win(),burst(document.getElementById('quizResultView'))):fx.pick()}
   else if(/applyPreset|loadCollection|applyQuiz/.test(h))notes([440,587,880],.06,.16,.1);
@@ -5044,6 +5099,7 @@ if(C&&W){const u=document.createElement('button');u.type='button';u.id='useDraw'
     o.getContext('2d').drawImage(C,x0,y0,o.width,o.height,0,0,o.width,o.height);
     const img=new Image();img.onload=()=>{const k='draw'+Date.now();loadedStickerImages[k]=img;
       state.items.push({id:Date.now(),type:'sticker',subtype:k,x:.5,y:.55,scale:2,rotation:0,color:'#543A28'});
+        playStickSound();
       state.selectedId=state.items.at(-1).id;syncEditorWithSelection();renderCanvas();scrollToStudio();showToast('เพิ่มลายวาดของคุณเข้าสตูดิโอแล้ว ลาก ย่อ หมุนได้เลย')};
     img.src=o.toDataURL()};}
 
@@ -5169,5 +5225,33 @@ if(btn)btn.addEventListener('click',()=>{if(!matchMedia('(max-width:1023px)').ma
 <style id="fxAcct">
 #donate#donate>div>div>div:last-child{border-radius:20px;padding:10px 10px 10px 18px}
 </style>
+<style>
+#calTip{position:fixed;z-index:60;pointer-events:none;padding:5px 11px;border-radius:12px;background:#fffdf8;border:1px solid #cbb9aa;color:#543a28;font-size:12px;white-space:nowrap;opacity:0;transform:translate(-50%,-85%);transition:opacity .35s,transform .35s}
+#calTip::after{content:"";position:absolute;left:var(--tail,50%);bottom:-4.5px;width:8px;height:8px;margin-left:-4px;background:inherit;border:solid #cbb9aa;border-width:0 1px 1px 0;transform:rotate(45deg)}
+#calTip.on{opacity:1;transform:translate(-50%,-100%)}
+@media (prefers-reduced-motion:reduce){#calTip{transition:none}}
+</style>
+<script>
+(()=>{
+  const tip=document.createElement('div');tip.id='calTip';tip.textContent='ปฏิทินทั้งเดือน';document.body.append(tip);
+  const start=performance.now();
+  // วนรอบ: โชว์ 5 วินาที พัก 2 วินาที
+  const tick=()=>{
+    const b=document.querySelector('.calendar-tile');
+    let on=(performance.now()-start)%7000<5000;
+    if(b){
+      const r=b.getBoundingClientRect(),icon=(b.querySelector('svg')||b).getBoundingClientRect(),x=r.left+r.width/2,hit=document.elementFromPoint(x,r.top+r.height/2);
+      // ซ่อนเมื่อมองไม่เห็นปุ่ม เช่น เลื่อนพ้นจอ สลับแท็บ หรือมีป็อปอัพบัง
+      if(!r.width||!hit||!b.contains(hit))on=false;
+      else{const half=tip.offsetWidth/2,left=Math.max(half+6,Math.min(innerWidth-half-6,x));
+        tip.style.left=left+'px';tip.style.top=(icon.top+icon.height*4/28-4)+'px';tip.style.setProperty('--tail',(half+x-left)+'px')}
+    }else on=false;
+    tip.classList.toggle('on',on);
+  };
+  setInterval(tick,200);
+  window.addEventListener('scroll',tick,{capture:true,passive:true});
+  window.addEventListener('resize',tick);
+})();
+</script>
 </body>
 </html>
